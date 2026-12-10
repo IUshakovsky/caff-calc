@@ -2185,3 +2185,175 @@
   source_name: DailyMed drug label
   source_url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51ab0ee3-3c94-424d-a30a-2d6c14e3d8ff
   verified: 2026-09-19
+
+- slug: dr-pepper
+  brand: Dr Pepper
+  product: Dr Pepper
+  category: soda
+  featured: true
+  servings:
+  - label: Mini can
+    size_oz: 7.5
+    size_ml: 222
+    caffeine_mg: 26
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 41
+    default: true
+  - size_oz: 16.9
+    size_ml: 500
+    caffeine_mg: 58
+  - label: Bottle
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 68
+  source_name: Keurig Dr Pepper product information
+  source_url: https://www.drpepper.com/
+  verified: 2026-12-10
+  notes: More caffeine than Coke or Pepsi per can, though still short of Mountain
+    Dew. A caffeine-free version exists for the flavour without the stimulant.
+- slug: coke-zero-sugar
+  brand: Coca-Cola
+  product: Coca-Cola Zero Sugar
+  category: soda
+  featured: true
+  servings:
+  - label: Mini can
+    size_oz: 7.5
+    size_ml: 222
+    caffeine_mg: 21
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 34
+    default: true
+  - label: Bottle
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 57
+  source_name: Coca-Cola product information
+  source_url: https://www.coca-cola.com/us/en/brands/coca-cola
+  verified: 2026-12-10
+  notes: Same caffeine as Coca-Cola Classic but no sugar. Not to be confused with
+    Diet Coke, which is a different recipe and noticeably stronger at 46 mg a can.
+- slug: sprite
+  brand: Sprite
+  product: Sprite
+  category: soda
+  featured: true
+  servings:
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 0
+    default: true
+  - label: Bottle
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 0
+  source_name: Coca-Cola product information
+  source_url: https://www.coca-cola.com/us/en/brands/sprite
+  verified: 2026-12-10
+  notes: Caffeine-free like every lemon-lime soda on the market. A frequent wrong
+    guess, probably because colas and Mountain Dew do carry caffeine.
+- slug: barqs-root-beer
+  brand: Barq's
+  product: Barq's Root Beer
+  category: soda
+  featured: true
+  servings:
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 22
+    default: true
+  - label: Bottle
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 37
+  source_name: Coca-Cola product information
+  source_url: https://www.coca-cola.com/us/en/brands/barq-s
+  verified: 2026-12-10
+  notes: The one major root beer with caffeine, which the brand itself plays up as
+    the bite. Barq's Zero Sugar is caffeine-free, and so are A&W and Mug.
+- slug: mountain-dew-zero-sugar
+  brand: Mountain Dew
+  product: Mountain Dew Zero Sugar
+  category: soda
+  featured: true
+  servings:
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 68
+    default: true
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 91
+  - label: Bottle
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 113
+  source_name: PepsiCo Product Facts
+  source_url: https://www.pepsicoproductfacts.com/Home/product?gtin=00012000191466
+  verified: 2026-12-10
+  notes: A quarter more caffeine than regular Mountain Dew, not less. The zero-sugar
+    label hides the strongest mainstream soda per can.
+- slug: mtn-dew-code-red
+  brand: Mountain Dew
+  product: Mountain Dew Code Red
+  category: soda
+  featured: true
+  servings:
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 54
+    default: true
+  - label: Bottle
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 91
+  source_name: PepsiCo Product Facts
+  source_url: https://www.pepsicoproductfacts.com/Home/Product?gtin=00012000000621
+  verified: 2026-12-10
+  notes: Cherry flavour, same caffeine as the original. The red colour says nothing
+    about the stimulant content either way.
+- slug: mtn-dew-baja-blast
+  brand: Mountain Dew
+  product: Mountain Dew Baja Blast
+  category: soda
+  featured: true
+  servings:
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 59
+    default: true
+  - label: Bottle
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 98
+  source_name: PepsiCo Product Facts
+  source_url: https://www.pepsicoproductfacts.com/
+  verified: 2026-12-10
+  notes: Slightly stronger than the original at 59 mg a can, a figure older lists
+    miss because they copy the regular Mountain Dew row. Baja Blast Zero Sugar is
+    68 mg a can.
+- slug: prime-energy
+  brand: Prime
+  product: Prime Energy
+  category: energy-drink
+  featured: true
+  servings:
+  - label: Can
+    size_oz: 12
+    size_ml: 355
+    caffeine_mg: 200
+    default: true
+  source_name: Prime, product page
+  source_url: https://drinkprime.com/products/energy-original
+  verified: 2026-12-10
+  notes: 200 mg with zero sugar, labelled for ages 18 and over. Prime Hydration,
+    the bottled sibling, is caffeine-free and the two are easy to confuse.
