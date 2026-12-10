@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Caffeine Blog"
+seo_title: "Caffeine Blog: Research on Safe Limits, Sleep and Health"
 subtitle: "Latest articles, tips, and insights about caffeine"
 description: "Research-backed articles on caffeine: safe limits, metabolism, sleep, pregnancy, energy drinks and how much is really in your cup."
 permalink: /blog/
@@ -14,6 +15,44 @@ pagination:
 <div class="content-page">
   <div class="row">
     <div class="col-lg-10 mx-auto">
+      {% if paginator.page == 1 %}
+      <section class="card mb-4 blog-intro">
+        <div class="card-body">
+          <p class="lead">Every article here starts from the published research on caffeine: how much is safe, how long it stays in your system, and what it does to sleep, blood pressure, pregnancy and training. Each one ends with something you can use the same day.</p>
+          <p>For numbers rather than reading, the <a href="{{ '/' | relative_url }}">caffeine calculator</a> works out your personal daily limit, the <a href="{{ '/half-life/' | relative_url }}">half-life tool</a> shows when caffeine clears your system, and the <a href="{{ '/caffeine-in/' | relative_url }}">drink database</a> lists how much caffeine is in more than a hundred beverages.</p>
+          <div class="row small">
+            <div class="col-md-6">
+              <h2 class="h6 mt-2">Sleep and timing</h2>
+              <ul class="mb-3">
+                <li><a href="{{ '/blog/caffeine-sleep-timing/' | relative_url }}">When to stop caffeine for better sleep</a></li>
+                <li><a href="{{ '/blog/caffeine-circadian-rhythms-timing/' | relative_url }}">Caffeine and your circadian rhythm</a></li>
+                <li><a href="{{ '/blog/caffeine-apnea-sleep-quality/' | relative_url }}">Caffeine, apnea and sleep quality</a></li>
+              </ul>
+              <h2 class="h6">Pregnancy and life stages</h2>
+              <ul class="mb-3 mb-md-0">
+                <li><a href="{{ '/blog/caffeine-pregnancy-guidelines/' | relative_url }}">Caffeine during pregnancy</a></li>
+                <li><a href="{{ '/blog/caffeine-teens-anxiety-risks-safe-limits/' | relative_url }}">Caffeine, teens and anxiety</a></li>
+                <li><a href="{{ '/blog/caffeine-menopause-managing-symptoms/' | relative_url }}">Caffeine and menopause</a></li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h2 class="h6 mt-2">Safe limits and health</h2>
+              <ul class="mb-3">
+                <li><a href="{{ '/blog/caffeine-weight-sensitivity-guide/' | relative_url }}">Caffeine dosing by body weight</a></li>
+                <li><a href="{{ '/blog/caffeine-blood-pressure-risks-safe-limits/' | relative_url }}">Caffeine and blood pressure</a></li>
+                <li><a href="{{ '/blog/caffeine-liver-health-risks-safe-limits/' | relative_url }}">Caffeine and liver health</a></li>
+              </ul>
+              <h2 class="h6">How caffeine works</h2>
+              <ul class="mb-0">
+                <li><a href="{{ '/blog/caffeine-hormones-response/' | relative_url }}">How caffeine affects hormones</a></li>
+                <li><a href="{{ '/blog/caffeine-genetics-effects/' | relative_url }}">Caffeine genetics: fast and slow metabolizers</a></li>
+                <li><a href="{{ '/blog/caffeine-tolerance-reset-guide/' | relative_url }}">Resetting caffeine tolerance</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      {% endif %}
       {% if paginator.posts.size > 0 %}
         <!-- Blog Posts List -->
         {% for post in paginator.posts %}
