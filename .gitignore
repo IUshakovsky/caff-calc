@@ -49,3 +49,5 @@ _posts/*test*
 .claude/
 
 .devin/
+
+tmp/

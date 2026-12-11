@@ -19,18 +19,18 @@ Drink pages got about 192k impressions but only about 120 clicks in the Oct expo
 
 | Page | Oct clicks | Oct impr | Oct CTR | Oct position | +4 wk clicks | +4 wk impr | +4 wk CTR | +4 wk position | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| `starbucks-caffe-latte` | 3 | 6,873 | 0.04% | — |  |  |  |  |  |
-| `mountain-dew` | 4 | 6,644 | 0.06% | — |  |  |  |  |  |
-| `starbucks-espresso` | 1 | 6,482 | 0.02% | — |  |  |  |  |  |
-| `coca-cola-classic` | 2 | 6,195 | 0.03% | — |  |  |  |  |  |
-| `starbucks-doubleshot-energy` | 1 | 6,194 | 0.02% | — |  |  |  |  |  |
-| `diet-coke` | 3 | 6,083 | 0.05% | — |  |  |  |  |  |
-| `starbucks-caramel-macchiato` | 10 | 6,002 | 0.17% | — |  |  |  |  |  |
-| `pepsi` | 1 | 5,816 | 0.02% | — |  |  |  |  |  |
-| `starbucks-pink-drink` | 1 | 5,707 | 0.02% | — |  |  |  |  |  |
-| `starbucks-chai-latte` | 2 | 5,565 | 0.04% | — |  |  |  |  |  |
-| **Total (10 pages)** | **28** | **61,561** | **0.05%** | |  |  |  |  |  |
-| Control group (all other drink pages) | | | | |  |  |  |  |  |
+| `starbucks-caffe-latte` | 3 | 6,873 | 0.04% | 6.1 | 30 | 38,717 | 0.08% | 6.3 |  |
+| `mountain-dew` | 4 | 6,644 | 0.06% | 6.5 | 36 | 37,319 | 0.10% | 7.6 |  |
+| `starbucks-espresso` | 1 | 6,482 | 0.02% | 6.8 | 28 | 53,275 | 0.05% | 7.3 |  |
+| `coca-cola-classic` | 2 | 6,195 | 0.03% | 8.5 | 10 | 35,146 | 0.03% | 8.9 |  |
+| `starbucks-doubleshot-energy` | 1 | 6,194 | 0.02% | 8.1 | 36 | 36,012 | 0.10% | 6.3 |  |
+| `diet-coke` | 3 | 6,083 | 0.05% | 9.0 | 7 | 30,688 | 0.02% | 8.5 |  |
+| `starbucks-caramel-macchiato` | 10 | 6,002 | 0.17% | 5.9 | 13 | 10,926 | 0.12% | 5.9 |  |
+| `pepsi` | 1 | 5,816 | 0.02% | 8.1 | 17 | 25,117 | 0.07% | 7.6 |  |
+| `starbucks-pink-drink` | 1 | 5,707 | 0.02% | 8.2 | 7 | 20,304 | 0.03% | 7.7 |  |
+| `starbucks-chai-latte` | 2 | 5,565 | 0.04% | 7.2 | 16 | 14,549 | 0.11% | 7.6 |  |
+| **Total (10 pages)** | **28** | **61,561** | **0.05%** | 7.4 | **200** | **302,053** | **0.07%** | 7.4 |  |
+| Control group (all other drink pages) | 334* | 425,765* | 0.08%* | 7.2 | 581 | 672,025 | 0.09% | 7.0 | *full-month Oct, see caveats |
 
 ## Title and description changes
 
@@ -107,3 +107,56 @@ Drink pages got about 192k impressions but only about 120 clicks in the Oct expo
 ## Reverting
 
 Each page's old title and description are above. To roll back, restore `seo_title` and `description` in `_caffeine_in/<slug>.md`, or revert the `oct 3` commit.
+
+
+## Results (measured 2026-12-11, user GSC exports)
+
+Windows compared: baseline Oct 1-13 pre-change (doc's original baseline) vs
+follow-up Nov 10-Dec 7. Positions for October are full-month proxies from the
+Oct export, since the baseline table did not record them.
+
+**Aggregate CTR change:**
+
+| group | baseline CTR | follow-up CTR | relative change |
+|---|---|---|---|
+| treatment (10 pages) | 0.045% | 0.066% | **+46%** |
+| control (91-92 pages) | ~0.078% | 0.086% | +10% |
+
+Difference-in-differences: roughly **+35% relative CTR lift** attributable to
+the new titles. Positions were essentially flat for both groups (treatment
+7.4 to 7.4, control 7.2 to 7.0), so the lift is not a ranking artifact.
+
+**Verdict: weak positive signal, not decisive.** The direction supports the
+hypothesis and nothing got worse on aggregate, but baseline click counts are
+tiny (28 clicks total), per-page variance is large, and the absolute effect is
+small: even +46% relative lifts treatment CTR only to 0.066%, still far below
+any CTR benchmark for positions 6-9. Keep the new titles (no reason to revert),
+but do not expect meaningful traffic from further snippet tuning.
+
+## The bigger finding: the CTR ceiling is structural, not editorial
+
+Query-level data from the same export shows why drink-page CTR is stuck:
+
+| query type | share of impressions | CTR | examples |
+|---|---|---|---|
+| tool intent ("caffeine calculator", "half life calculator") | small | **7-27%** | caffeine calculator 12.0% at p4.2 |
+| lookup intent ("how much caffeine in X") | **62% of all impressions** | **0.12%** | zero-click lookups |
+
+At position 2.5, "what has more caffeine monster or red bull" still converts at
+only 0.70% CTR. The answer is in the SERP itself (featured snippets, knowledge
+panels, AI answers), and the experiment deliberately kept the mg figure in the
+title for user-friendliness. No snippet wording can change that math while the
+number stays visible in the SERP. Hiding the number to force clicks is rejected
+as a dark pattern: it would hurt users and likely lose the featured snippets.
+
+**Strategic consequences (Dec 2026):**
+
+1. Drink pages are zero-click real estate. Their value is database completeness,
+   brand visibility in answers, AI citations, and internal linking — not CTR.
+   Stop optimizing their snippets; the experiment is closed.
+2. Growth lives in tool-intent queries (calculator CTR 12-27% at positions 3-5)
+   and non-lookup informational queries (comparisons, timing, safety). Prioritize
+   rankings work there.
+3. Zero-click makes AI citation the natural monetization of lookup demand:
+   the same users now get the number from AI answers, where being the cited
+   source is the win. This is the ai-seo workstream.

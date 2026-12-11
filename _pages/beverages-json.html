@@ -1,0 +1,31 @@
+---
+permalink: /data/beverages.json
+layout: raw
+sitemap: false
+---
+{
+  "version": "1.0",
+  "generated": "{{ site.time | date: '%Y-%m-%d' }}",
+  "license": "CC BY 4.0 - attribution to caffcalc.com required",
+  "units": {"caffeine": "mg", "size_oz": "US fluid ounces", "size_ml": "millilitres"},
+  "notes": "Drinks with variable caffeine content expose caffeine_mg_low/caffeine_mg_high instead of caffeine_mg.",
+  "beverages": [
+{%- for bev in site.data.beverages %}
+    {
+      "slug": {{ bev.slug | jsonify }},
+      "brand": {{ bev.brand | jsonify }},
+      "product": {{ bev.product | jsonify }},
+      "category": {{ bev.category | jsonify }},
+      "page": "https://caffcalc.com/caffeine-in/{{ bev.slug }}/",
+      "source_name": {{ bev.source_name | jsonify }},
+      "source_url": {{ bev.source_url | jsonify }},
+      "verified": {{ bev.verified | jsonify }},
+      "servings": [
+{%- for s in bev.servings %}
+        {{ '{' }}"size_oz": {{ s.size_oz | jsonify }}, "size_ml": {{ s.size_ml | jsonify }}{% if s.label %}, "label": {{ s.label | jsonify }}{% endif %}{% if s.caffeine_mg %}, "caffeine_mg": {{ s.caffeine_mg }}{% else %}, "caffeine_mg_low": {{ s.caffeine_mg_low }}, "caffeine_mg_high": {{ s.caffeine_mg_high }}{% endif %}{% if s.default %}, "default": true{% endif %}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}

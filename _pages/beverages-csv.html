@@ -1,0 +1,11 @@
+---
+permalink: /data/beverages.csv
+layout: raw
+sitemap: false
+---
+slug,brand,product,category,label,size_oz,size_ml,caffeine_mg,caffeine_mg_low,caffeine_mg_high,source_name,source_url,verified,page
+{%- for bev in site.data.beverages -%}
+{%- for s in bev.servings -%}
+{{ bev.slug }},"{{ bev.brand | replace: '"', '""' }}","{{ bev.product | replace: '"', '""' }}",{{ bev.category }},"{{ s.label }}",{{ s.size_oz }},{{ s.size_ml }},{{ s.caffeine_mg }},{{ s.caffeine_mg_low }},{{ s.caffeine_mg_high }},"{{ bev.source_name | replace: '"', '""' }}",{{ bev.source_url }},{{ bev.verified }},https://caffcalc.com/caffeine-in/{{ bev.slug }}/
+{% endfor -%}
+{% endfor -%}
