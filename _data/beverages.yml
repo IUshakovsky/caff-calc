@@ -2357,3 +2357,113 @@
   verified: 2026-12-10
   notes: 200 mg with zero sugar, labelled for ages 18 and over. Prime Hydration,
     the bottled sibling, is caffeine-free and the two are easy to confuse.
+
+- slug: grinds-coffee-pouches
+  brand: Grinds
+  product: Grinds Coffee Pouches
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch, most flavors
+    caffeine_mg: 25
+    default: true
+  - label: 1 pouch, Red Eye Espresso
+    caffeine_mg: 100
+  - label: 1 pouch, zero-caffeine flavors
+    caffeine_mg: 3
+  source_name: Grinds product pages
+  source_url: https://getgrinds.com/products/black-coffee-pouches
+  verified: 2026-12-10
+  notes: Caffeine varies by flavor from 3 mg to 100 mg a pouch; 25 mg covers most
+    of the line. The original coffee pouch brand, built on ground coffee rather
+    than a pure extract blend.
+- slug: wip-energy-pouches
+  brand: Wip
+  product: Wip Energy Pouches
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch, 100 mg line
+    caffeine_mg: 100
+    default: true
+  - label: 1 pouch, 200 mg line
+    caffeine_mg: 200
+  source_name: Wip product page
+  source_url: https://wip.com/products/15-energy-pouches-mint
+  verified: 2026-12-10
+  notes: Sold in two strengths. The 200 mg pouch matches a whole can of prime
+    energy drink in a fraction of the time, which makes pacing easy to misjudge.
+- slug: mojo-energy-pouches
+  brand: Mojo
+  product: Mojo Energy Pouches
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch, 50 mg line
+    caffeine_mg: 50
+    default: true
+  - label: 1 pouch, 100 mg line
+    caffeine_mg: 100
+  source_name: Mojo product page
+  source_url: https://grabmojo.com/products/100mg/watermelon-mojo-energy-pouches
+  verified: 2026-12-10
+  notes: Adds adaptogens and nootropics (ginseng, rhodiola, L-theanine) to the
+    caffeine, though the maker does not state their amounts.
+- slug: nectr-energy-pouches
+  brand: Nectr
+  product: Nectr Energy Pouches
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch
+    caffeine_mg: 50
+    default: true
+  source_name: Nectr product page
+  source_url: https://nectr.energy/products/caffeine-pouches-fresh-mint-energy
+  verified: 2026-12-10
+  notes: The plain energy line is caffeine only at 50 mg; the Focus+ line keeps
+    the same caffeine and adds disclosed nootropic doses, and Nectr Zero is
+    caffeine-free.
+- slug: roon-caffeine-pouches
+  brand: Roon
+  product: Roon
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch
+    caffeine_mg: 80
+    default: true
+  source_name: Roon product information
+  source_url: https://www.takeroon.com/faq
+  verified: 2026-12-10
+  notes: Stacks the caffeine with L-theanine, methylliberine (Dynamine) and
+    theacrine (TeaCrine), stimulant-adjacent compounds meant to shape the curve.
+- slug: ultra-energy-pouches
+  brand: Ultra
+  product: Ultra Energy Pouches
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch
+    caffeine_mg: 180
+    default: true
+  source_name: Ultra product pages
+  source_url: https://feine.com/pages/nicotine-free-pouches-database
+  verified: 2026-12-10
+  notes: 180 mg per pouch is the high end of the category short of FEINE itself.
+    Ultra also sells caffeine-free Focus (paraxanthine) and Sleep lines.
+- slug: feine-energy-pouches
+  brand: FEINE
+  product: FEINE Energy Pouches
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch
+    caffeine_mg: 200
+    default: true
+  source_name: FEINE product page
+  source_url: https://feine.com/products/feine-energy-pouches
+  verified: 2026-12-10
+  notes: 200 mg is the strongest pouch in the category as of late 2026, paired
+    with L-theanine. FEINE publishes the cross-brand database this entry was
+    cross-checked against.

@@ -1,0 +1,42 @@
+---
+layout: page
+title: "Caffeine in Pouches"
+seo_title: "Caffeine Pouches: mg per Pouch for Every Major Brand"
+subtitle: "Every nicotine-free caffeine pouch brand, caffeine per pouch, sourced"
+description: "How much caffeine is in Grinds, Wip, Mojo, Nectr, Roon, Ultra and FEINE pouches, per pouch, with maker sources for every figure."
+permalink: /caffeine-in/pouches/
+hub_title: "Pouches"
+excerpt_separator: ""
+---
+
+{%- assign in_category = site.data.beverages | where: "category", "pouch" -%}
+
+<div class="content-page">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+
+      <nav aria-label="breadcrumb" class="small mb-3">
+        <a href="{{ '/caffeine-in/' | relative_url }}">Caffeine in drinks</a> &rsaquo; Caffeine pouches
+      </nav>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <p>{{ in_category.size }} nicotine-free pouch brands, with caffeine per pouch taken from each
+            maker's own product pages. Caffeine pouches borrow the oral format of nicotine pouches but
+            deliver caffeine instead, anywhere from 3 mg to 200 mg a pouch depending on brand and line.</p>
+          <p class="mb-0">The format doses faster than a drink and invites constant redosing, which makes
+            the daily total easier to lose track of than with coffee. Add pouches to the
+            <a href="{{ '/' | relative_url }}">caffeine calculator</a> alongside everything else you use.</p>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="card-title h5 mb-3">Pouches, strongest to weakest</h2>
+          {% include caffeine-hub-table.html drinks=in_category %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

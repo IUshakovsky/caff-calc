@@ -25,14 +25,14 @@ layout: default
 {%- assign redbull_serving = redbull.servings | where: "default", true | first -%}
 {%- if drink_mg > daily_cap -%}{%- assign scale = drink_mg -%}{%- else -%}{%- assign scale = daily_cap -%}{%- endif -%}
 {%- comment -%} Category/brand hub pages with a sorted comparison table (Phase 5.1) {%- endcomment -%}
-{%- assign category_hubs = "coffee:Coffee:/caffeine-in/coffee/|tea:Tea:/caffeine-in/tea/|energy-drink:Energy drinks:/caffeine-in/energy-drinks/|soda:Soda:/caffeine-in/sodas/" | split: "|" -%}
+{%- assign category_hubs = "coffee:Coffee:/caffeine-in/coffee/|tea:Tea:/caffeine-in/tea/|energy-drink:Energy drinks:/caffeine-in/energy-drinks/|soda:Soda:/caffeine-in/sodas/|pouch:Caffeine pouches:/caffeine-in/pouches/" | split: "|" -%}
 {%- assign category_hub = category_hubs | where_exp: "h", "h contains bev.category" | first -%}
 {%- comment -%}
   "Useful articles": page.article, then page.articles, then these per-category
   defaults (safe limits by weight, sleep timing, pregnancy and so on), first 3
   that exist. Edit here to change the defaults.
 {%- endcomment -%}
-{%- assign category_articles = "coffee:caffeine-weight-sensitivity-guide,caffeine-sleep-timing,caffeine-pregnancy-guidelines|tea:caffeine-sleep-timing,caffeine-pregnancy-guidelines,caffeine-anxiety-understanding|energy-drink:caffeine-blood-vessel-function,caffeine-teens-anxiety-risks-safe-limits,caffeine-weight-sensitivity-guide|energy-shot:caffeine-pills-supplements,caffeine-blood-vessel-function,caffeine-weight-sensitivity-guide|soda:caffeine-teens-anxiety-risks-safe-limits,caffeine-dental-health,caffeine-sleep-timing|chocolate:weirdest-caffeine-sources,caffeine-sleep-timing,caffeine-pregnancy-guidelines|supplement:caffeine-pills-supplements,caffeine-exercise-performance,caffeine-medication-interactions|medicine:caffeine-medication-interactions,caffeine-headaches-migraines,caffeine-pills-supplements|other:caffeine-sleep-timing,caffeine-weight-sensitivity-guide,caffeine-pregnancy-guidelines" | split: "|" -%}
+{%- assign category_articles = "coffee:caffeine-weight-sensitivity-guide,caffeine-sleep-timing,caffeine-pregnancy-guidelines|tea:caffeine-sleep-timing,caffeine-pregnancy-guidelines,caffeine-anxiety-understanding|energy-drink:caffeine-blood-vessel-function,caffeine-teens-anxiety-risks-safe-limits,caffeine-weight-sensitivity-guide|energy-shot:caffeine-pills-supplements,caffeine-blood-vessel-function,caffeine-weight-sensitivity-guide|soda:caffeine-teens-anxiety-risks-safe-limits,caffeine-dental-health,caffeine-sleep-timing|chocolate:weirdest-caffeine-sources,caffeine-sleep-timing,caffeine-pregnancy-guidelines|supplement:caffeine-pills-supplements,caffeine-exercise-performance,caffeine-medication-interactions|medicine:caffeine-medication-interactions,caffeine-headaches-migraines,caffeine-pills-supplements|other:caffeine-sleep-timing,caffeine-weight-sensitivity-guide,caffeine-pregnancy-guidelines|pouch:caffeine-pills-supplements,caffeine-teens-anxiety-risks-safe-limits,caffeine-sleep-timing" | split: "|" -%}
 {%- assign article_slugs = page.article | default: "" | split: "," -%}
 {%- if page.articles -%}{%- assign article_slugs = article_slugs | concat: page.articles -%}{%- endif -%}
 {%- for pair in category_articles -%}
