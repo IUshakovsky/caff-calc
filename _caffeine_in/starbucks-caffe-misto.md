@@ -2,7 +2,7 @@
 title: "How Much Caffeine Is in a Starbucks Caffè Misto?"
 seo_title: "Starbucks Caffè Misto Caffeine: 150 mg in a Grande"
 description: "A Grande Starbucks Caffè Misto has 150 mg of caffeine, less than half a Grande Pike Place Roast, because half the cup is steamed milk, not coffee."
-related: [starbucks-pike-place-roast, starbucks-caffe-latte, decaf-coffee]
+related: [starbucks-pike-place-roast, starbucks-caffe-latte, decaf-coffee, starbucks-caffe-americano]
 ---
 
 ## Half coffee, half milk, half the caffeine

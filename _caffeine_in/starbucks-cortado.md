@@ -2,7 +2,7 @@
 title: "How Much Caffeine Is in a Starbucks Cortado?"
 seo_title: "Starbucks Cortado Caffeine: 230 mg in 8 oz"
 description: "A Starbucks Cortado has 230 mg of caffeine in a single 8 oz cup, more than a Grande Flat White in half the volume, because it's three ristretto shots."
-related: [starbucks-flat-white, starbucks-espresso, espresso]
+related: [starbucks-flat-white, starbucks-espresso, espresso, starbucks-cappuccino]
 ---
 
 ## Small cup, big dose

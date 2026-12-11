@@ -2,7 +2,7 @@
 title: "How Much Caffeine Is in a Starbucks Caffè Mocha?"
 seo_title: "Starbucks Mocha Caffeine: 175 mg in a Grande"
 description: "A Grande Starbucks Caffè Mocha has 175 mg of caffeine, a little more than a same-size latte, because the mocha sauce itself carries a small amount."
-related: [starbucks-caffe-latte, starbucks-white-chocolate-mocha, hot-chocolate]
+related: [starbucks-caffe-latte, starbucks-white-chocolate-mocha, hot-chocolate, cafe-mocha]
 ---
 
 ## More than a latte, because of the chocolate

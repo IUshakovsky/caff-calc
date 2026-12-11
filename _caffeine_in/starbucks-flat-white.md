@@ -3,7 +3,7 @@ layout: caffeine-in
 title: "How Much Caffeine Is in a Starbucks Flat White?"
 seo_title: "Caffeine in Starbucks Flat White: 195 mg a Grande"
 description: "A Grande Starbucks Flat White has 195 mg of caffeine, more than a Grande Caffè Latte. It uses ristretto shots and velvety steamed milk."
-related: [starbucks-caffe-latte, starbucks-pike-place-roast, espresso]
+related: [starbucks-caffe-latte, starbucks-pike-place-roast, espresso, starbucks-cappuccino]
 article: caffeine-weight-sensitivity-guide
 faq_drinks:
 - starbucks-caffe-latte

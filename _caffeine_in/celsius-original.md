@@ -2,7 +2,7 @@
 title: "How Much Caffeine Is in Celsius?"
 seo_title: "Celsius Caffeine: 200 mg per Can, 270 mg in Essentials"
 description: "A 12 oz can of Celsius has 200 mg of caffeine, half the 400 mg daily limit; Celsius Essentials has 270 mg. What Celsius itself recommends per day."
-related: [red-bull, monster-energy-original, starbucks-cold-brew]
+related: [red-bull, monster-energy-original, starbucks-cold-brew, celsius-on-the-go]
 article: caffeine-thermogenesis-weight
 ---
 

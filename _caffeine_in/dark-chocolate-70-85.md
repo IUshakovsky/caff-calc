@@ -2,7 +2,7 @@
 title: "How Much Caffeine Is in Dark Chocolate?"
 seo_title: "Caffeine in Dark Chocolate: 23 mg per Ounce, 81 mg a Bar"
 description: "An ounce of 70-85% dark chocolate has about 23 mg of caffeine, and a 101 g bar about 81 mg, by USDA's figures. How cacao percentage and milk chocolate compare."
-related: [milk-chocolate, dark-chocolate-covered-coffee-beans, green-tea]
+related: [milk-chocolate, dark-chocolate-covered-coffee-beans, green-tea, mms-milk-chocolate]
 article: weirdest-caffeine-sources
 faq_drinks:
 - milk-chocolate

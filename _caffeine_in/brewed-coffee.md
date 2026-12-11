@@ -2,7 +2,7 @@
 title: "How Much Caffeine Is in a Cup of Coffee?"
 seo_title: "Caffeine in Coffee: 95 mg per 8 oz Cup, and Why It Varies"
 description: "An 8 oz cup of brewed coffee has about 95 mg of caffeine by USDA's figures. Why real cups range far wider, and how many fit in a day."
-related: [starbucks-pike-place-roast, espresso, decaf-coffee]
+related: [starbucks-pike-place-roast, espresso, decaf-coffee, starbucks-caffe-americano]
 article: caffeine-half-life-sleep
 faq_drinks:
 - starbucks-blonde-roast

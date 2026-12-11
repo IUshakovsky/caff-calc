@@ -3,7 +3,7 @@ layout: caffeine-in
 title: "How Much Caffeine Is in Celsius Essentials?"
 seo_title: "Caffeine in Celsius Essentials: 270 mg a Can"
 description: "A 16 oz Celsius Essentials can has 270 mg of caffeine. The brand recommends one can per day of this line."
-related: [celsius-original, alani-nu-energy, monster-energy-original]
+related: [celsius-original, alani-nu-energy, monster-energy-original, celsius-on-the-go]
 article: caffeine-exercise-performance
 faq_drinks:
 - celsius-original

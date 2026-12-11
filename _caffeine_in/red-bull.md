@@ -2,7 +2,7 @@
 title: "How Much Caffeine Is in Red Bull?"
 seo_title: "Red Bull Caffeine: 80 mg per 8.4 oz Can, Every Can Size"
 description: "An 8.4 oz can of Red Bull has 80 mg of caffeine; 12, 16 and 20 oz cans have 114, 151 and 198 mg. How that compares with coffee and other energy drinks."
-related: [monster-energy-original, celsius-original, brewed-coffee]
+related: [monster-energy-original, celsius-original, brewed-coffee, 5-hour-energy-regular]
 article: caffeine-exercise-performance
 faq_drinks:
 - brewed-coffee
