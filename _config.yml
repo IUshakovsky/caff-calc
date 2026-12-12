@@ -96,19 +96,19 @@ navigation:
   - title: "Curfew"
     url: /caffeine-curfew/
     icon: "moon"
-  - title: "Caffeine in Drinks"
+  - title: "Drinks"
     url: /caffeine-in/
     icon: "cup-soda"
   - title: "Blog"
     url: /blog/
     icon: "newspaper"
-  - title: "Caffeine Science"
+  - title: "Science"
     url: /pages/caffeine-science/
     icon: "flask-conical"
-  - title: "Overdose Symptoms"
+  - title: "Overdose"
     url: /pages/overdose-symptoms/
     icon: "triangle-alert"
-  - title: "Health Advice"
+  - title: "Health"
     url: /pages/health-advice/
     icon: "heart-pulse"
 
