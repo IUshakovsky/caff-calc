@@ -1,0 +1,136 @@
+// Caffeine curfew calculator: reverse half-life logic. Given bedtime and dose,
+// when is the latest you can finish the drink. Pure math mirrors the half-life
+// model: gap = max(6h, halfLife * log2(dose / threshold)), cutoff = bedtime - gap.
+// Self-contained; uses the shared custom-dropdown helpers from script.js
+// (renderSizeOptions, renderBeverageOptions, initSelectDropdown).
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var SLEEP_MG_DEFAULT = 100;
+  var SLEEP_MG_PER_KG = 1.4;
+  var MIN_GAP_HOURS = 6;
+
+  var selected = { slug: null, size: 0, dose: 0, weightUnit: 'kg' };
+  var els = {};
+  function $(id) { return document.getElementById(id); }
+
+  function clock(minutes) {
+    var m = ((Math.round(minutes) % 1440) + 1440) % 1440;
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h % 12 || 12) + ':' + (mm < 10 ? '0' : '') + mm + (h < 12 ? ' am' : ' pm');
+  }
+
+  function parseHHMM(v) {
+    var p = (v || '23:00').split(':');
+    return Number(p[0]) * 60 + Number(p[1]);
+  }
+
+  function currentDose() {
+    return selected.dose * (Number(els.qty.value) || 1);
+  }
+
+  function thresholdMg() {
+    var w = parseFloat(els.weight.value);
+    if (!(w > 0)) return SLEEP_MG_DEFAULT;
+    var kg = selected.weightUnit === 'lbs' ? w * 0.453592 : w;
+    return Math.max(20, SLEEP_MG_PER_KG * kg);
+  }
+
+  function update() {
+    var dose = currentDose();
+    if (!selected.slug || !(dose > 0)) {
+      els.result.classList.add('d-none');
+      return;
+    }
+    var hl = Number(els.halfLife.value);
+    var threshold = thresholdMg();
+    var bedtime = parseHHMM(els.bedtime.value);
+    var decay = dose <= threshold ? 0 : hl * (Math.log(dose / threshold) / Math.log(2));
+    var gap = Math.max(MIN_GAP_HOURS, decay);
+    var rule = decay > MIN_GAP_HOURS ? 'threshold' : 'six-hours';
+    var cutoffMin = bedtime - gap * 60;
+
+    els.cutoffTime.textContent = clock(cutoffMin);
+    els.bedtimeEcho.textContent = clock(bedtime);
+
+    var remainingAtBed = dose * Math.pow(0.5, Math.max(0, (bedtime - cutoffMin) / 60) / hl);
+    els.detail.textContent = rule === 'six-hours'
+      ? 'The six-hour rule governs here: at ' + Math.round(dose) + ' mg the dose is modest enough that the Drake et al. six-hour minimum is what matters. About ' + Math.round(remainingAtBed) + ' mg would still be circulating at bedtime.'
+      : 'Your dose needs ' + gap.toFixed(1).replace('.0', '') + ' hours to fall below ' + Math.round(threshold) + ' mg, the level EFSA links to sleep disturbance. Finish by ' + clock(cutoffMin) + ' and about ' + Math.round(threshold) + ' mg remains at bedtime.';
+    els.result.classList.remove('d-none');
+  }
+
+  function selectSize(index, text, doseMg) {
+    selected.size = index;
+    selected.dose = doseMg;
+    els.sizeText.textContent = text;
+    update();
+  }
+
+  function selectDrink(bev) {
+    selected.slug = bev.slug;
+    els.drinkText.textContent = bev.product;
+    els.sizeOptions.textContent = '';
+    renderSizeOptions(els.sizeOptions, bev, function (index, text) {
+      var s = bev.servings[index];
+      var dose = s.caffeine_mg != null ? s.caffeine_mg : Math.round((s.caffeine_mg_low + s.caffeine_mg_high) / 2);
+      selectSize(index, text, dose);
+    });
+    els.sizeButton.disabled = false;
+    var index = Math.max(0, bev.servings.findIndex(function (s) { return s.default; }));
+    var s = bev.servings[index];
+    var dose = s.caffeine_mg != null ? s.caffeine_mg : Math.round((s.caffeine_mg_low + s.caffeine_mg_high) / 2);
+    selectSize(index, els.sizeOptions.children[index].dataset.short, dose);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!$('ccDrinkButton')) return;
+    els = {
+      drinkButton: $('ccDrinkButton'), drinkText: $('ccDrinkButtonText'),
+      drinkOptions: $('ccDrinkOptions'), sizeButton: $('ccSizeButton'),
+      sizeText: $('ccSizeButtonText'), sizeOptions: $('ccSizeOptions'),
+      qty: $('ccQty'), bedtime: $('ccBedtime'), weight: $('ccWeight'),
+      halfLife: $('ccHalfLife'), halfLifeValue: $('ccHalfLifeValue'),
+      result: $('ccResult'), cutoffTime: $('ccCutoffTime'),
+      bedtimeEcho: $('ccBedtimeEcho'), detail: $('ccDetail')
+    };
+
+    var dataSelect = $('beverageData');
+    if (!dataSelect) return;
+    var beverages = [];
+    for (var i = 0; i < dataSelect.options.length; i++) {
+      try { beverages.push(JSON.parse(dataSelect.options[i].dataset.bev)); } catch (e) { }
+    }
+
+    renderBeverageOptions(els.drinkOptions, beverages, function (bev) { selectDrink(bev); });
+    els.drinkButton.disabled = false;
+    els.drinkText.textContent = 'Select drink';
+
+    if (typeof initSelectDropdown === 'function') {
+      initSelectDropdown(els.drinkButton.closest('.custom-select-container'));
+      initSelectDropdown(els.sizeButton.closest('.custom-select-container'));
+    }
+    if (window.renderIcons) window.renderIcons();
+
+    els.halfLife.addEventListener('input', function () {
+      els.halfLifeValue.textContent = els.halfLife.value.replace('.5', '.5') + ' h';
+      update();
+    });
+    ['qty', 'bedtime', 'weight'].forEach(function (k) {
+      els[k].addEventListener('input', update);
+      els[k].addEventListener('change', update);
+    });
+    document.querySelectorAll('[data-cc-unit]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        selected.weightUnit = b.dataset.ccUnit;
+        document.querySelectorAll('[data-cc-unit]').forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        update();
+      });
+    });
+  });
+})();

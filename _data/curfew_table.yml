@@ -1,0 +1,716 @@
+bedtime: 11:00 pm
+half_life_hours: 5
+threshold_mg: 100
+rows:
+- slug: starbucks-pike-place-roast
+  product: Starbucks Pike Place Roast
+  label: Grande
+  dose_mg: 352
+  ranged: true
+  gap_hours: 9.1
+  gap_rule: threshold
+  cutoff: 1:55 pm
+- slug: starbucks-blonde-roast
+  product: Starbucks Blonde Roast (Sunsera)
+  label: Grande
+  dose_mg: 352
+  ranged: true
+  gap_hours: 9.1
+  gap_rule: threshold
+  cutoff: 1:55 pm
+- slug: dark-chocolate-covered-coffee-beans
+  product: Dark chocolate-covered coffee beans
+  label: 28 pieces
+  dose_mg: 336
+  ranged: false
+  gap_hours: 8.7
+  gap_rule: threshold
+  cutoff: 2:15 pm
+- slug: starbucks-nitro-cold-brew
+  product: Starbucks Nitro Cold Brew
+  label: Grande
+  dose_mg: 280
+  ranged: false
+  gap_hours: 7.4
+  gap_rule: threshold
+  cutoff: 3:34 pm
+- slug: celsius-essentials
+  product: Celsius Essentials
+  label: 16 oz
+  dose_mg: 270
+  ranged: false
+  gap_hours: 7.2
+  gap_rule: threshold
+  cutoff: 3:50 pm
+- slug: starbucks-iced-brown-sugar-oatmilk-shaken-espresso
+  product: Starbucks Iced Brown Sugar Oatmilk Shaken Espresso
+  label: Grande
+  dose_mg: 255
+  ranged: false
+  gap_hours: 6.8
+  gap_rule: threshold
+  cutoff: 4:15 pm
+- slug: starbucks-cortado
+  product: Starbucks Cortado
+  label: Short
+  dose_mg: 230
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: threshold
+  cutoff: 5:00 pm
+- slug: starbucks-caffe-americano
+  product: Starbucks Caffè Americano
+  label: Grande
+  dose_mg: 225
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-iced-shaken-espresso
+  product: Starbucks Iced Shaken Espresso
+  label: Grande
+  dose_mg: 225
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-cold-brew
+  product: Starbucks Cold Brew
+  label: Grande
+  dose_mg: 205
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: celsius-original
+  product: Celsius Energy Drink
+  label: 12 oz
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: celsius-on-the-go
+  product: Celsius On-The-Go powder
+  label: 1 packet
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: alani-nu-energy
+  product: Alani Nu Energy Drink
+  label: 12 oz
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: 5-hour-energy-regular
+  product: 5-hour Energy, Regular Strength
+  label: 1.93 oz
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: caffeine-pill
+  product: Caffeine tablet, 200 mg
+  label: 1 tablet
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: nodoz-maximum-strength
+  product: NoDoz Maximum Strength
+  label: 1 caplet
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: vivarin
+  product: Vivarin
+  label: 1 tablet
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: c4-original-pre-workout
+  product: C4 Original pre-workout
+  label: 1 scoop
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: prime-energy
+  product: Prime Energy
+  label: Can
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: feine-energy-pouches
+  product: FEINE Energy Pouches
+  label: 1 pouch
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-flat-white
+  product: Starbucks Flat White
+  label: Grande
+  dose_mg: 195
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-vanilla-sweet-cream-cold-brew
+  product: Starbucks Vanilla Sweet Cream Cold Brew
+  label: Grande
+  dose_mg: 185
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-pumpkin-cream-cold-brew
+  product: Starbucks Pumpkin Cream Cold Brew
+  label: Grande
+  dose_mg: 185
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-iced-coffee
+  product: Starbucks Iced Coffee
+  label: Grande
+  dose_mg: 185
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: ultra-energy-pouches
+  product: Ultra Energy Pouches
+  label: 1 pouch
+  dose_mg: 180
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-caffe-mocha
+  product: Starbucks Caffè Mocha
+  label: Grande
+  dose_mg: 175
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-blonde-vanilla-latte
+  product: Starbucks Blonde Vanilla Latte
+  label: Grande
+  dose_mg: 170
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: monster-energy-original
+  product: Monster Energy Original
+  label: 16 oz
+  dose_mg: 160
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-caffe-misto
+  product: Starbucks Caffè Misto
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-caffe-latte
+  product: Starbucks Caffè Latte
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-iced-caffe-latte
+  product: Starbucks Iced Caffè Latte
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-cappuccino
+  product: Starbucks Cappuccino
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-white-chocolate-mocha
+  product: Starbucks White Chocolate Mocha
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-espresso
+  product: Starbucks Espresso
+  label: Doppio
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-espresso-macchiato
+  product: Starbucks Espresso Macchiato
+  label: Doppio
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-caramel-macchiato
+  product: Starbucks Caramel Macchiato
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-iced-caramel-macchiato
+  product: Starbucks Iced Caramel Macchiato
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-pumpkin-spice-latte
+  product: Starbucks Pumpkin Spice Latte
+  label: Grande
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-doubleshot-energy
+  product: Starbucks Doubleshot Energy, Coffee
+  label: Can
+  dose_mg: 135
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: latte
+  product: Latte
+  label: Small
+  dose_mg: 130
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: cappuccino
+  product: Cappuccino
+  label: Small
+  dose_mg: 130
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: excedrin-extra-strength
+  product: Excedrin Extra Strength
+  label: 1 dose (2 caplets)
+  dose_mg: 130
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: excedrin-migraine
+  product: Excedrin Migraine
+  label: 1 dose (2 caplets)
+  dose_mg: 130
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: excedrin-tension-headache
+  product: Excedrin Tension Headache
+  label: 1 dose (2 caplets)
+  dose_mg: 130
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-strawberry-acai-energy-refresher
+  product: Starbucks Strawberry Açaí Energy Refresher
+  label: Grande
+  dose_mg: 125
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: cafe-mocha
+  product: Café mocha
+  label: Small
+  dose_mg: 123
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: cuban-coffee
+  product: Cuban coffee (cafecito)
+  label: 2 oz
+  dose_mg: 123
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-espresso-and-cream-can
+  product: Starbucks Espresso & Cream (can)
+  label: Can
+  dose_mg: 120
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: midol-complete
+  product: Midol Complete
+  label: 1 dose (2 gelcaps)
+  dose_mg: 120
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: iced-coffee
+  product: Iced coffee
+  label: Small
+  dose_mg: 112
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-frappuccino-bottled-mocha
+  product: Starbucks Frappuccino Mocha (bottle)
+  label: Bottle
+  dose_mg: 105
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-mocha-frappuccino
+  product: Starbucks Mocha Frappuccino
+  label: Grande
+  dose_mg: 100
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: wip-energy-pouches
+  product: Wip Energy Pouches
+  label: 1 pouch, 100 mg line
+  dose_mg: 100
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: brewed-coffee
+  product: Brewed coffee
+  label: 8 oz
+  dose_mg: 95
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: bottled-coffee
+  product: Bottled or canned coffee drink
+  label: 11 oz
+  dose_mg: 95
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-coffee-frappuccino
+  product: Starbucks Coffee Frappuccino
+  label: Grande
+  dose_mg: 95
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: turkish-coffee
+  product: Turkish coffee
+  label: 8 oz
+  dose_mg: 92
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: mtn-dew-kickstart
+  product: Mtn Dew Kickstart
+  label: Can
+  dose_mg: 92
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-caramel-frappuccino
+  product: Starbucks Caramel Frappuccino
+  label: Grande
+  dose_mg: 90
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: macchiato
+  product: Espresso macchiato
+  label: Espresso cup
+  dose_mg: 85
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: red-bull
+  product: Red Bull Energy Drink
+  label: 8.4 oz
+  dose_mg: 80
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: roon-caffeine-pouches
+  product: Roon
+  label: 1 pouch
+  dose_mg: 80
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: iced-tea-brewed
+  product: Iced tea, brewed black, unsweetened
+  label: Small
+  dose_mg: 72
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: mountain-dew-zero-sugar
+  product: Mountain Dew Zero Sugar
+  label: Can
+  dose_mg: 68
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-matcha-latte
+  product: Starbucks Matcha Latte
+  label: Grande
+  dose_mg: 65
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-iced-matcha-latte
+  product: Starbucks Iced Matcha Latte
+  label: Grande
+  dose_mg: 65
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: anacin
+  product: Anacin
+  label: 1 dose (2 tablets)
+  dose_mg: 64
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: espresso
+  product: Espresso
+  label: Single shot
+  dose_mg: 63
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: instant-coffee
+  product: Instant coffee
+  label: 8 oz
+  dose_mg: 62
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-iced-chai-latte
+  product: Starbucks Iced Chai Latte
+  label: Grande
+  dose_mg: 60
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: mtn-dew-baja-blast
+  product: Mountain Dew Baja Blast
+  label: Can
+  dose_mg: 59
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-chai-latte
+  product: Starbucks Chai Latte
+  label: Grande
+  dose_mg: 55
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: pure-leaf-unsweetened-black-tea
+  product: Pure Leaf Unsweetened Black Tea
+  label: Bottle
+  dose_mg: 54
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: mountain-dew
+  product: Mountain Dew
+  label: 12 oz
+  dose_mg: 54
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: diet-mountain-dew
+  product: Diet Mountain Dew
+  label: 12 oz
+  dose_mg: 54
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: mtn-dew-code-red
+  product: Mountain Dew Code Red
+  label: Can
+  dose_mg: 54
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-pink-drink
+  product: Starbucks Pink Drink
+  label: Grande
+  dose_mg: 50
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-strawberry-acai-refresher
+  product: Starbucks Strawberry Açaí Refresher
+  label: Grande
+  dose_mg: 50
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: mojo-energy-pouches
+  product: Mojo Energy Pouches
+  label: 1 pouch, 50 mg line
+  dose_mg: 50
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: nectr-energy-pouches
+  product: Nectr Energy Pouches
+  label: 1 pouch
+  dose_mg: 50
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: black-tea
+  product: Black tea, brewed
+  label: 8 oz
+  dose_mg: 47
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: diet-coke
+  product: Diet Coke
+  label: 12 oz
+  dose_mg: 46
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: bottled-iced-tea
+  product: Bottled iced tea, black
+  label: 16 oz
+  dose_mg: 45
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: diet-cola
+  product: Diet cola (generic)
+  label: Can
+  dose_mg: 43
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: kombucha
+  product: Kombucha
+  label: 12 oz
+  dose_mg: 41
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: dr-pepper
+  product: Dr Pepper
+  label: Can
+  dose_mg: 41
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-london-fog-latte
+  product: Starbucks London Fog Latte
+  label: Grande
+  dose_mg: 40
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-english-breakfast-tea
+  product: Starbucks Royal English Breakfast Tea
+  label: Grande
+  dose_mg: 40
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: starbucks-earl-grey-tea
+  product: Starbucks Earl Grey Tea
+  label: Grande
+  dose_mg: 40
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
