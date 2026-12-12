@@ -93,6 +93,9 @@ navigation:
   - title: "Half-Life"
     url: /half-life/
     icon: "hourglass"
+  - title: "Curfew"
+    url: /caffeine-curfew/
+    icon: "moon"
   - title: "Caffeine in Drinks"
     url: /caffeine-in/
     icon: "cup-soda"
