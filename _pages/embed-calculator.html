@@ -1,0 +1,296 @@
+---
+layout: embed
+permalink: /embed/calculator/
+title: "Caffeine Calculator"
+sitemap: false
+---
+
+<div class="container-fluid">
+    <div class="row calculator-layout">
+      <div class="col-lg-4">
+        <!-- Personal Info Panel -->
+        <div class="panel">
+          <div class="panel-title">
+            <i data-lucide="circle-user" class="me-2" aria-hidden="true"></i>
+            Personal Info & Preferences
+          </div>
+
+      <div class="section-divider" data-title="Units"></div>
+
+      <div class="row g-1 mb-2">
+        <div class="col-6">
+          <div class="d-flex align-items-center gap-1">
+            <span class="small">Vol:</span>
+            <div class="btn-group w-100">
+              <button class="btn btn-outline-secondary btn-xs py-0" data-unit="ml"
+                onclick="updateUnit('volume', 'ml')">mL</button>
+              <button class="btn btn-outline-secondary btn-xs py-0" data-unit="oz"
+                onclick="updateUnit('volume', 'oz')">oz</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="d-flex align-items-center gap-1">
+            <span class="small">Wt:</span>
+            <div class="btn-group w-100">
+              <button class="btn btn-outline-secondary btn-xs py-0" data-unit="kg"
+                onclick="updateUnit('weight', 'kg')">kg</button>
+              <button class="btn btn-outline-secondary btn-xs py-0" data-unit="lbs"
+                onclick="updateUnit('weight', 'lbs')">lb</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider" data-title="Personal"></div>
+      <!-- Age Groups -->
+      <label class="form-label">
+        <i data-lucide="cake" class="me-1 text-secondary" aria-hidden="true"></i>
+        Age Group
+      </label>
+      <div class="btn-group w-100 mb-3" role="group">
+        <button type="button" class="btn btn-outline-primary" data-age-group="child" onclick="setAgeGroup('child')">
+          0-12
+        </button>
+        <button type="button" class="btn btn-outline-primary" data-age-group="teen" onclick="setAgeGroup('teen')">
+          13-17
+        </button>
+        <button type="button" class="btn btn-outline-primary" data-age-group="adult" onclick="setAgeGroup('adult')">
+          18-65
+        </button>
+        <button type="button" class="btn btn-outline-primary" data-age-group="senior" onclick="setAgeGroup('senior')">
+          65+
+        </button>
+      </div>
+
+      <!-- Gender -->
+      <label class="form-label">
+        <i data-lucide="venus-and-mars" class="me-1 text-secondary" aria-hidden="true"></i>
+        Gender
+      </label>
+      <div class="btn-group w-100 mb-3" role="group">
+        <button type="button" class="btn btn-outline-primary" id="maleBtn" onclick="updateGender('Male')">
+          <i data-lucide="mars" aria-hidden="true"></i> Male
+        </button>
+        <button type="button" class="btn btn-outline-primary" id="femaleBtn" onclick="updateGender('Female')">
+          <i data-lucide="venus" aria-hidden="true"></i> Female
+        </button>
+      </div>
+
+      <!-- Health Status Panel -->
+      <div id="femaleHealthPanel" class="health-status-panel d-none mb-3">
+        <div class="card">
+          <div class="card-body p-2">
+            <h6 class="mb-2"><i data-lucide="venus" class="me-1" aria-hidden="true"></i>Female Health Status</h6>
+            <div class="d-flex flex-wrap justify-content-between">
+              <!-- Pregnant Switch -->
+              <div class="form-check form-switch mb-0 me-3">
+                <input class="form-check-input" type="checkbox" id="pregnantSwitch" />
+                <label class="form-check-label" for="pregnantSwitch">
+                  <i data-lucide="baby" class="me-1" aria-hidden="true"></i>Pregnant
+                </label>
+              </div>
+              
+              <!-- Breastfeeding Switch -->
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="breastfeedingSwitch" />
+                <label class="form-check-label" for="breastfeedingSwitch">
+                  <i data-lucide="baby" class="me-1" aria-hidden="true"></i>Breastfeeding
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weight Input -->
+      <label class="form-label">
+        <i data-lucide="scale" class="me-1 text-secondary" aria-hidden="true"></i>
+        Weight (<span id="weightUnit">kg</span>)
+      </label>
+      <input type="number" class="form-control mb-3" id="weightInput" placeholder="Enter your weight" value="70"
+        step="0.1" />
+
+      <!-- Sensitivity Buttons -->
+      <label class="form-label">
+        <i data-lucide="heart-pulse" class="me-1 text-secondary" aria-hidden="true"></i>
+        Caffeine Sensitivity
+        <span class="tooltip-element" tabindex="0" role="note" data-tooltip="Caffeine sensitivity refers to how your body metabolizes and responds to caffeine intake. People with higher sensitivity experience stronger effects from smaller amounts and may feel jittery or anxious more easily. Your age, weight, genetics, and overall health all contribute to your personal sensitivity level.">
+          <i data-lucide="info" class="ms-1 text-muted tooltip-icon" aria-hidden="true"></i>
+        </span>
+      </label>
+      <div class="btn-group w-100 mb-3" role="group">
+        <button type="button" class="btn btn-outline-primary sensitivity-btn" data-value="1"
+          title="slow metabolism">Low</button>
+        <button type="button" class="btn btn-outline-primary sensitivity-btn" data-value="2"
+          title="below average">Moderate</button>
+        <button type="button" class="btn btn-outline-primary sensitivity-btn active" data-value="3"
+          title="average">Medium</button>
+        <button type="button" class="btn btn-outline-primary sensitivity-btn" data-value="4"
+          title="above average">High</button>
+        <button type="button" class="btn btn-outline-primary sensitivity-btn" data-value="5"
+          title="fast metabolism">Extreme</button>
+      </div>
+
+      <!-- Current Safe Limit Display -->
+      <div id="safeLimit" class="safe-limit-display mt-3">
+        <div class="safe-limit-label">Your Safe Caffeine Limit:</div>
+        <div id="safeLimitValue" class="safe-limit-value">400 mg</div>
+      </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <!-- Caffeine Consumption Tracker Panel -->
+        <div class="panel panel-wide">
+          <div class="panel-title">
+            <i data-lucide="coffee" class="me-2" aria-hidden="true"></i>
+            Daily Caffeine Consumption Tracker
+          </div>
+
+      <div class="consumption-controls mb-3">
+        <div class="row g-2">
+          <div class="col-md-5">
+            <label class="form-label small">
+              <i data-lucide="coffee" class="me-1 text-secondary" aria-hidden="true"></i>
+              Beverage Type
+            </label>
+            <div class="custom-select-container">
+              <button id="caffeineButton" class="form-select form-select-sm custom-select-button">
+                <span id="caffeineButtonText">Select beverage</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div id="caffeineDropdown" class="custom-select-dropdown">
+                <div class="custom-select-search">
+                  <input type="text" id="caffeineSearch" class="form-control form-control-sm" placeholder="Search...">
+                </div>
+                <div id="caffeineOptions" class="custom-select-options">
+                  <!-- Populated dynamically from JSON file -->
+                </div>
+                <select id="beverageData" hidden>
+                  {%- for bev in site.data.beverages %}
+                  <option value="{{ bev.slug }}" data-bev="{{ bev | jsonify | escape }}">{{ bev.product }}</option>
+                  {%- endfor %}
+                </select>
+              </div>
+            </div>
+            <input type="hidden" id="caffeineBeverage" value="">
+          </div>
+          <div class="col-md-5 regular-fields">
+            <label class="form-label small">
+              <i data-lucide="ruler" class="me-1 text-secondary" aria-hidden="true"></i>
+              Size
+            </label>
+            <div class="custom-select-container">
+              <button id="caffeineSizeButton" class="form-select form-select-sm custom-select-button" disabled>
+                <span id="caffeineSizeButtonText">Size</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div id="caffeineSizeDropdown" class="custom-select-dropdown">
+                <div id="caffeineSizeOptions" class="custom-select-options">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+            <input type="hidden" id="caffeineSize" value="">
+          </div>
+          <div class="col-md-5 custom-fields d-none">
+            <label class="form-label small">
+              <i data-lucide="flask-conical" class="me-1 text-secondary" aria-hidden="true"></i>
+              Caffeine mg
+            </label>
+            <input type="number" id="customCaffeine" class="form-control form-control-sm" value="0" min="0">
+          </div>
+          <div class="col-md-1">
+            <label class="form-label small">
+              <i data-lucide="hash" class="text-secondary" aria-hidden="true"></i> Qty
+            </label>
+            <input type="number" id="caffeineQuantity" class="form-control form-control-sm" value="1" min="1" max="10"
+              disabled>
+          </div>
+          <div class="col-md-1">
+            <label class="form-label small">&nbsp;</label>
+            <button id="addCaffeineBtn" class="btn btn-primary form-control" disabled>
+              <i data-lucide="plus" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
+        <h6 class="mb-0">Tracked Items</h6>
+        <button id="clearTrackerBtn" class="btn btn-sm btn-outline-secondary">
+          <i data-lucide="trash-2" class="me-1" aria-hidden="true"></i>Clear All
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-hover" id="consumptionTable">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Size</th>
+              <th>Qty</th>
+              <th>Caffeine mg</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Items will be added here dynamically -->
+          </tbody>
+          <tfoot>
+            <tr class="table-active fw-bold">
+              <td colspan="3">Total Caffeine</td>
+              <td id="totalCaffeine">0 mg</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-center my-4">
+        <button id="calculateBtn" class="btn btn-calculate">
+          <i data-lucide="calculator" class="me-2" aria-hidden="true"></i> Calculate Caffeine Intake
+        </button>
+      </div>
+
+      <div id="caffeineMeter" class="caffeine-meter-container mt-3 d-none">
+        <div class="caffeine-meter-label">Your Caffeine Level</div>
+        <div class="caffeine-meter">
+          <div class="caffeine-meter-fill"></div>
+        </div>
+        <div class="caffeine-meter-markers">
+          <span>0</span>
+          <span>Safe</span>
+          <span>Caution</span>
+          <span>Danger</span>
+        </div>
+      </div>
+      
+      <div id="caffeineStatus" class="alert mt-3 d-none" role="alert">
+        <!-- Status message will appear here -->
+      </div>
+      
+
+      <div class="disclaimer mt-3">
+        <i data-lucide="info" class="me-1" aria-hidden="true"></i>
+        Recommendations vary by health status. Consult a doctor for personal advice.
+      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+      <!-- Toast notification for alerts -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+  <div id="notificationToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <i id="toastIcon" data-lucide="info" class="me-2" aria-hidden="true"></i>
+      <strong class="me-auto" id="toastTitle">Notification</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body" id="toastMessage">
+      <!-- Toast message will appear here -->
+    </div>
+  </div>
+</div>

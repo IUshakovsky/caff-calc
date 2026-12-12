@@ -1,0 +1,50 @@
+---
+layout: default
+permalink: /embed/
+title: "Embed the Caffeine Calculator"
+seo_title: "Embed Our Free Caffeine Calculator on Your Site"
+description: "Add the CaffCalc caffeine calculator to your website for free. Copy-paste embed code, automatic resizing, no signup required."
+---
+
+<div class="container main-content py-4">
+  <h1 class="title mb-3">Embed the caffeine calculator</h1>
+  <p class="lead">Your readers can work out their personal safe caffeine limit without leaving your page. Free, no signup, updates automatically when our drink database does.</p>
+
+  <h2 class="mt-4">Copy-paste embed code</h2>
+  <p>Paste this into your page HTML where you want the calculator to appear:</p>
+  <div class="position-relative">
+    <pre class="bg-light border rounded p-3" id="embedCode" style="white-space: pre-wrap; word-break: break-all;"><code>&lt;iframe src="https://caffcalc.com/embed/calculator/" class="caffcalc-iframe" style="width:100%;max-width:820px;border:0;height:760px" title="Caffeine calculator by CaffCalc" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;script&gt;
+window.addEventListener('message', function (e) {
+  if (e.origin !== 'https://caffcalc.com') return;
+  if (e.data &amp;&amp; e.data.type === 'caffcalc-height') {
+    document.querySelectorAll('iframe.caffcalc-iframe').forEach(function (f) { f.style.height = e.data.height + 'px'; });
+  }
+});
+&lt;/script&gt;
+&lt;p style="font-size:13px;color:#666"&gt;Powered by &lt;a href="https://caffcalc.com/"&gt;CaffCalc&lt;/a&gt;&lt;/p&gt;</code></pre>
+    <button class="btn btn-primary btn-sm position-absolute top-0 end-0 m-2" onclick="navigator.clipboard.writeText(document.getElementById('embedCode').innerText).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy code',2000)})">Copy code</button>
+  </div>
+
+  <h2 class="mt-4">Live preview</h2>
+  <iframe src="{{ '/embed/calculator/' | relative_url }}" class="caffcalc-iframe" style="width:100%;max-width:820px;border:1px solid #dee2e6;border-radius:8px;height:760px" title="Caffeine calculator preview" loading="lazy"></iframe>
+  <script>
+    window.addEventListener('message', function (e) {
+      if (!e.data || e.data.type !== 'caffcalc-height') return;
+      document.querySelectorAll('iframe.caffcalc-iframe').forEach(function (f) { f.style.height = e.data.height + 'px'; });
+    });
+  </script>
+
+  <h2 class="mt-4">What you get</h2>
+  <ul>
+    <li>The full personal calculator: weight, age group, pregnancy and breastfeeding adjustments, caffeine sensitivity, and a drink tracker backed by our verified database of 100+ drinks.</li>
+    <li>Automatic height resizing — the iframe grows and shrinks as the user interacts, no scrollbars.</li>
+    <li>No cookies or tracking of your readers beyond a standard page view count.</li>
+  </ul>
+
+  <h2 class="mt-4">Custom branding</h2>
+  <p>Need the calculator in your own colors, or without attribution? Email <a href="mailto:hello@caffcalc.com">hello@caffcalc.com</a> — white-label licensing is available.</p>
+
+  <h2 class="mt-4">Terms of use</h2>
+  <p>Free embeds require keeping the "Powered by CaffCalc" attribution link. Don't wrap the embed in advertising frames or present it as your own tool. We may update or improve the embedded calculator at any time; the embed URL is stable.</p>
+</div>
