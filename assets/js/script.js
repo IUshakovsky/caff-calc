@@ -195,7 +195,8 @@ const beverageCategories = [
   { id: 'other', label: 'Other Drinks', icon: 'glass-water' },
   { id: 'chocolate', label: 'Chocolate', icon: 'candy' },
   { id: 'supplement', label: 'Caffeine Tablets & Pre-workout', icon: 'pill' },
-  { id: 'medicine', label: 'Medicines', icon: 'pill' }
+  { id: 'medicine', label: 'Medicines', icon: 'pill' },
+  { id: 'pouch', label: 'Caffeine Pouches', icon: 'package' }
 ];
 
 // Analytics hooks (docs/analytics-events.md). No-ops until analytics-events.js
