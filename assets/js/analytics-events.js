@@ -91,6 +91,33 @@
     ['click', 'input', 'change'].forEach(function (t) { hlTool.addEventListener(t, onHlStart, true); });
   }
 
+  // --- Curfew calculator start ----------------------------------------------
+  // Same interaction model as half-life: recompute on every input, so first
+  // interaction is the start and the settled result comes from caffeine-curfew.js.
+  var curfewTool = document.querySelector('.curfew-tool');
+  if (curfewTool) {
+    var onCurfewStart = function (e) {
+      if (fired.curfewStart || (e.type === 'click' && !e.target.closest('button, .custom-select-option'))) return;
+      fired.curfewStart = true;
+      track('curfew_start', { entry_point: entryPoint() });
+    };
+    ['click', 'input', 'change'].forEach(function (t) { curfewTool.addEventListener(t, onCurfewStart, true); });
+  }
+
+  // --- Overdose checker start -------------------------------------------------
+  // The checker answers on every input; first interaction is the start and the
+  // settled assessment is sent as od_complete from caffeine-overdose.js. Privacy:
+  // person category and risk zone are never sent anywhere (docs/analytics-events.md).
+  var odTool = document.getElementById('odTool');
+  if (odTool) {
+    var onOdStart = function (e) {
+      if (fired.odStart || (e.type === 'click' && !e.target.closest('button, .custom-select-option'))) return;
+      fired.odStart = true;
+      track('od_start', { entry_point: entryPoint() });
+    };
+    ['click', 'input', 'change'].forEach(function (t) { odTool.addEventListener(t, onOdStart, true); });
+  }
+
   // --- Delegated click tracking ---------------------------------------------
   // Markup: <a data-ga-event="blog_to_calc_click" data-ga-params='{"source_post":"x"}'>
   document.addEventListener('click', function (e) {

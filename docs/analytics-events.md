@@ -56,6 +56,8 @@ evaluated top to bottom; the first match wins.
 | *front matter value* | `content_group:` set in the page's front matter | none yet |
 | `calculator` | `page.url == '/'` | `/` |
 | `half_life` | `page.url == '/half-life/'` | `/half-life/` |
+| `curfew` | `page.url == '/caffeine-curfew/'` | `/caffeine-curfew/` |
+| `embed` | `page.layout == 'embed'` (the layout sets it in its own gtag snippet) | `/embed/calculator/`, `/embed/half-life/` |
 | `drink_hub` | `page.url == '/caffeine-in/'` | `/caffeine-in/` |
 | `drink_page` | `page.collection == 'caffeine_in'` | `/caffeine-in/espresso/` |
 | `comparison` | `page.compare` is present | `/caffeine-in/red-bull-vs-monster/` |
@@ -117,7 +119,43 @@ result 1.2 s after the last input, only once the visitor has changed something
 | | `bedtime_mg` | number | Integer mg remaining at bedtime | | | |
 | | `sleep_status` | string | `above` \| `below` the sleep threshold (100 mg, or 1.4 mg/kg when weight is entered). Weight itself is never sent. | | | |
 
-### Drink pages (`/caffeine-in/`)
+### Curfew calculator (`/caffeine-curfew/`)
+
+Mirrors the half-life instrumentation exactly: recompute-on-input means first
+interaction is the start, the settled result ships 1.2 s after the last input.
+The result only exists once the visitor picks a drink, so every completion is
+user-driven by construction.
+
+| Event | Parameter | Type | Allowed values | Fires when | Frequency | Where |
+|---|---|---|---|---|---|---|
+| `curfew_start` | `entry_point` | string | `blog` \| `drinks` \| `home` \| `direct` | First click on a button or beverage option, or first `input`/`change` inside `.curfew-tool`. | Once per page load | `analytics-events.js`, "Curfew calculator start" |
+| `curfew_complete` | `drink` | string | The `slug` from `_data/beverages.yml` | 1.2 s after the visitor's last input, with the result on screen | Every settled result | `caffeine-curfew.js`, `scheduleTrack()` |
+| | `dose_mg` | number | Integer mg for the selected size × quantity | | | |
+| | `gap_rule` | string | `threshold` \| `six-hours` — which rule produced the cutoff | | | |
+
+### Overdose checker (`/pages/overdose-symptoms/`)
+
+Same start/settled-result shape. **Privacy is stricter here than anywhere else:**
+the person category (adult/teen/child/pregnant) and the risk zone are never sent,
+because they would describe a possible acute health situation. Only the drink and
+the dose leave the browser.
+
+| Event | Parameter | Type | Allowed values | Fires when | Frequency | Where |
+|---|---|---|---|---|---|---|
+| `od_start` | `entry_point` | string | `blog` \| `drinks` \| `home` \| `direct` | First click on a button or beverage option, or first `input`/`change` inside `#odTool`. | Once per page load | `analytics-events.js`, "Overdose checker start" |
+| `od_complete` | `drink` | string | The `slug` from `_data/beverages.yml`, or `none` when only the free-mg field was used | 1.2 s after the visitor's last input, with the assessment on screen | Every settled result | `caffeine-overdose.js`, `scheduleTrack()` |
+| | `dose_mg` | number | Integer total mg entered (drink × qty + extra mg) | | | |
+
+### Embed widgets (`/embed/calculator/`, `/embed/half-life/`)
+
+The embed layout loads no `analytics-events.js`; it carries its own minimal gtag
+snippet with `content_group: 'embed'` hardcoded. The automatic `page_view` is the
+whole point: when a third-party site embeds a widget, the iframe load arrives with
+the embedding page as referrer, which is the only measurement of embed adoption.
+Segment embed traffic by the `embed` content group; never mix it into site
+engagement metrics, since those visitors never saw the site.
+
+### Drink pages (`/caffeine-in/`
 
 | Event | Parameter | Type | Allowed values | Fires when | Frequency | Where |
 |---|---|---|---|---|---|---|
@@ -178,7 +216,10 @@ is never read by the analytics code.
   sensitivity, or any free-text input (including beverage search text) as a
   parameter.
 - `limit_status` and `sleep_status` are the only permitted health-adjacent
-  derived values; the weight used for `sleep_status` is never sent.
+  derived values; the weight used for `sleep_status` is never sent. The overdose
+  checker is stricter still: neither the person category nor the risk zone may
+  ever become a parameter, because either one would describe a possible acute
+  health situation.
 - Custom items send `beverage_name: "custom"`, never user-typed text.
 
 ## Checking events

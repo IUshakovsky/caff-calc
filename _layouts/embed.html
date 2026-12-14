@@ -20,6 +20,14 @@
   {{ content }}
   <div class="embed-branding">Powered by <a href="https://caffcalc.com/" target="_blank" rel="noopener">CaffCalc</a></div>
 
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('set', { content_group: 'embed' });
+    gtag('config', '{{ site.google_analytics }}');
+  </script>
   <script>window.SITE_BASEURL = '{{ site.baseurl }}';</script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
   <script>

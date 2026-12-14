@@ -3,6 +3,8 @@
   {%- if page.content_group -%}{%- assign cg = page.content_group -%}
   {%- elsif page.url == '/' -%}{%- assign cg = 'calculator' -%}
   {%- elsif page.url == '/half-life/' -%}{%- assign cg = 'half_life' -%}
+  {%- elsif page.url == '/caffeine-curfew/' -%}{%- assign cg = 'curfew' -%}
+  {%- elsif page.layout == 'embed' -%}{%- assign cg = 'embed' -%}
   {%- elsif page.url == '/caffeine-in/' -%}{%- assign cg = 'drink_hub' -%}
   {%- elsif page.collection == 'caffeine_in' -%}{%- assign cg = 'drink_page' -%}
   {%- elsif page.compare -%}{%- assign cg = 'comparison' -%}

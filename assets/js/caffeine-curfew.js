@@ -59,6 +59,23 @@
       ? 'The six-hour rule governs here: at ' + Math.round(dose) + ' mg the dose is modest enough that the Drake et al. six-hour minimum is what matters. About ' + Math.round(remainingAtBed) + ' mg would still be circulating at bedtime.'
       : 'Your dose needs ' + gap.toFixed(1).replace('.0', '') + ' hours to fall below ' + Math.round(threshold) + ' mg, the level EFSA links to sleep disturbance. Finish by ' + clock(cutoffMin) + ' and about ' + Math.round(threshold) + ' mg remains at bedtime.';
     els.result.classList.remove('d-none');
+    scheduleTrack(dose, rule);
+  }
+
+  // Result only exists after the visitor picks a drink, so every completion is
+  // user-driven; the debounce collapses rapid input changes into one event.
+  var trackTimer;
+  function scheduleTrack(dose, rule) {
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(function () {
+      if (typeof trackEvent === 'function') {
+        trackEvent('curfew_complete', {
+          drink: selected.slug,
+          dose_mg: Math.round(dose),
+          gap_rule: rule
+        });
+      }
+    }, 1200);
   }
 
   function selectSize(index, text, doseMg) {

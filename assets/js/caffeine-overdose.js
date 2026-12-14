@@ -123,6 +123,23 @@
     els.redFlags.textContent = RED_FLAGS;
     els.result.classList.remove('d-none');
     if (window.renderIcons) window.renderIcons();
+    scheduleTrack(total);
+  }
+
+  // Result only exists after the visitor enters a dose, so every completion is
+  // user-driven. Privacy: the person category and the risk zone are deliberately
+  // NOT sent - they are health-adjacent (docs/analytics-events.md).
+  var trackTimer;
+  function scheduleTrack(total) {
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(function () {
+      if (typeof trackEvent === 'function') {
+        trackEvent('od_complete', {
+          drink: selected.slug || 'none',
+          dose_mg: Math.round(total)
+        });
+      }
+    }, 1200);
   }
 
   function selectSize(index, text, doseMg) {
