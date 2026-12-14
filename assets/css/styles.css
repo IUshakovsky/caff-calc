@@ -740,6 +740,18 @@ i[data-lucide] {
   color: #8c2017;
 }
 
+/* Orange zone for the overdose situation checker: heavier than a warning,
+   short of an emergency. */
+.alert-danger-soft {
+  background-color: #fde8d8;
+  border-color: #e8853d;
+  color: #8a4a08;
+}
+
+.od-zone {
+  font-size: 1.05rem;
+}
+
 .table-responsive {
   max-height: 300px;
   overflow-y: auto;

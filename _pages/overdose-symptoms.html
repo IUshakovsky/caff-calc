@@ -51,6 +51,116 @@ permalink: /pages/overdose-symptoms/
           </div>
         </div>
 
+        <div class="card mb-4 border-primary" id="odTool">
+          <div class="card-body">
+            <h2 class="card-title"><i data-lucide="stethoscope" class="me-2" aria-hidden="true"></i>Check Your Situation</h2>
+            <p>Just had a large amount within the last hour or two? Enter what it was - you get a dose-per-body-weight assessment and what to do next. If your caffeine was spread across the whole day, the <a href="{{ '/' | relative_url }}">daily intake calculator</a> is the right tool instead.</p>
+
+            <div class="alert alert-danger">
+              <i data-lucide="ambulance" class="me-2" aria-hidden="true"></i><strong>Symptoms first, calculator second.</strong> Chest pain, irregular or racing heartbeat that does not settle, confusion, seizures, difficulty breathing or uncontrollable vomiting - call emergency services (911 in the US) now. Do not wait for any number.
+            </div>
+
+            <div class="row g-2 align-items-end mt-2">
+              <div class="col-12 col-md-4">
+                <label class="form-label small">
+                  <i data-lucide="user" class="me-1 text-secondary" aria-hidden="true"></i>
+                  Who is this for?
+                </label>
+                <div class="btn-group btn-group-sm w-100" role="group" aria-label="Person">
+                  <button type="button" class="btn btn-outline-secondary active" data-od-person="adult">Adult</button>
+                  <button type="button" class="btn btn-outline-secondary" data-od-person="teen">Teen 13-17</button>
+                  <button type="button" class="btn btn-outline-secondary" data-od-person="child">Child</button>
+                  <button type="button" class="btn btn-outline-secondary" data-od-person="pregnant">Pregnant</button>
+                </div>
+              </div>
+              <div class="col-8 col-md-3">
+                <label for="odWeight" class="form-label small">
+                  <i data-lucide="weight" class="me-1 text-secondary" aria-hidden="true"></i>
+                  Weight (optional)
+                </label>
+                <input type="number" id="odWeight" class="form-control form-control-sm" placeholder="typical weight used if blank" min="5" max="400">
+              </div>
+              <div class="col-4 col-md-2">
+                <div class="btn-group btn-group-sm w-100" role="group" aria-label="Weight unit">
+                  <button type="button" class="btn btn-outline-secondary active" data-od-unit="kg">kg</button>
+                  <button type="button" class="btn btn-outline-secondary" data-od-unit="lbs">lbs</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-2 align-items-end mt-1">
+              <div class="col-md-5">
+                <label for="odDrinkButton" class="form-label small">
+                  <i data-lucide="coffee" class="me-1 text-secondary" aria-hidden="true"></i>
+                  What was consumed?
+                </label>
+                <div class="custom-select-container">
+                  <button type="button" id="odDrinkButton" class="form-select form-select-sm custom-select-button" disabled>
+                    <span id="odDrinkButtonText">Loading drinks&hellip;</span>
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="custom-select-dropdown">
+                    <div class="custom-select-search">
+                      <input type="text" class="form-control form-control-sm" placeholder="Search..." aria-label="Search drinks">
+                    </div>
+                    <div id="odDrinkOptions" class="custom-select-options"></div>
+                    <select id="beverageData" hidden>
+                      {%- for bev in site.data.beverages %}
+                      <option value="{{ bev.slug }}" data-bev="{{ bev | jsonify | escape }}">{{ bev.product }}</option>
+                      {%- endfor %}
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <label for="odSizeButton" class="form-label small">
+                  <i data-lucide="ruler" class="me-1 text-secondary" aria-hidden="true"></i>
+                  Size
+                </label>
+                <div class="custom-select-container">
+                  <button type="button" id="odSizeButton" class="form-select form-select-sm custom-select-button" disabled>
+                    <span id="odSizeButtonText">Size</span>
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="custom-select-dropdown">
+                    <div id="odSizeOptions" class="custom-select-options"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-2">
+                <label for="odQty" class="form-label small">
+                  <i data-lucide="hash" class="text-secondary" aria-hidden="true"></i> How many
+                </label>
+                <input type="number" id="odQty" class="form-control form-control-sm" value="1" min="1" max="20">
+              </div>
+              <div class="col-12 col-md-2">
+                <label for="odExtra" class="form-label small">
+                  <i data-lucide="pill" class="me-1 text-secondary" aria-hidden="true"></i>
+                  Plus other mg
+                </label>
+                <input type="number" id="odExtra" class="form-control form-control-sm" placeholder="0" min="0" max="5000" aria-label="Additional caffeine in milligrams, e.g. pills or powder">
+              </div>
+            </div>
+            <p class="small text-muted mt-1 mb-3">Had more than one kind of drink, or caffeine pills or powder? Add their caffeine in the last field - the label states the mg.</p>
+
+            <div id="odResult" class="d-none mt-3">
+              <div id="odZoneBanner" class="od-zone alert"></div>
+              <p id="odZoneNumbers" class="small text-muted mb-2"></p>
+              <ul id="odZoneActions" class="mb-3"></ul>
+              <div class="alert alert-danger mb-2">
+                <i data-lucide="triangle-alert" class="me-2" aria-hidden="true"></i><span id="odRedFlags"></span>
+              </div>
+              <div class="alert alert-info mb-0">
+                <i data-lucide="phone" class="me-2" aria-hidden="true"></i><strong>Poison Control (US): <a href="tel:18002221222">1-800-222-1222</a></strong> - free, confidential, staffed 24/7. Most caffeine calls are managed at home with their guidance. Outside the US, call your local poison center or emergency number.
+              </div>
+            </div>
+
+            <p class="small text-muted mt-3 mb-0">
+              <i data-lucide="info" class="me-1" aria-hidden="true"></i>General information, not medical advice. Individual sensitivity varies with medications, heart conditions and metabolism; when in doubt, call Poison Control.
+            </p>
+          </div>
+        </div>
+
         <div class="card mb-4">
           <div class="card-body">
             <h2 class="card-title">Common Symptoms</h2>
@@ -356,3 +466,5 @@ permalink: /pages/overdose-symptoms/
   </div>
 </div>
 
+
+<script src="{{ '/assets/js/caffeine-overdose.js' | relative_url }}" defer></script>
