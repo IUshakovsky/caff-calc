@@ -13,9 +13,9 @@ excerpt_separator: ""
   _data/beverages.yml, so drinks without a page of their own are still here with
   their source; the ones with a page (a file in _caffeine_in/) link to it.
 {%- endcomment -%}
-{%- assign categories = "coffee:Coffee|tea:Tea|energy-drink:Energy drinks|energy-shot:Energy shots|soda:Soda|other:Other drinks|chocolate:Chocolate|supplement:Caffeine tablets and pre-workout|medicine:Medicines|pouch:Caffeine pouches" | split: "|" -%}
+{%- assign categories = "coffee:Coffee|tea:Tea|energy-drink:Energy drinks|energy-shot:Energy shots|soda:Soda|other:Other drinks|chocolate:Chocolate|supplement:Caffeine tablets|preworkout:Pre-workout|medicine:Medicines|pouch:Caffeine pouches" | split: "|" -%}
 {%- comment -%} Category/brand hub pages with their own sorted table (Phase 5.1) {%- endcomment -%}
-{%- assign hub_urls = "coffee:/caffeine-in/coffee/|tea:/caffeine-in/tea/|energy-drink:/caffeine-in/energy-drinks/|soda:/caffeine-in/sodas/|pouch:/caffeine-in/pouches/" | split: "|" -%}
+{%- assign hub_urls = "coffee:/caffeine-in/coffee/|tea:/caffeine-in/tea/|energy-drink:/caffeine-in/energy-drinks/|soda:/caffeine-in/sodas/|preworkout:/caffeine-in/pre-workout/|pouch:/caffeine-in/pouches/" | split: "|" -%}
 
 <div class="content-page">
   <div class="row">
@@ -39,7 +39,8 @@ excerpt_separator: ""
             <a href="{{ '/caffeine-in/coffee/' | relative_url }}">Coffee</a>,
             <a href="{{ '/caffeine-in/tea/' | relative_url }}">Tea</a>,
             <a href="{{ '/caffeine-in/energy-drinks/' | relative_url }}">Energy drinks</a>,
-            <a href="{{ '/caffeine-in/sodas/' | relative_url }}">Soda</a>, or
+            <a href="{{ '/caffeine-in/sodas/' | relative_url }}">Soda</a>,
+            <a href="{{ '/caffeine-in/pre-workout/' | relative_url }}">Pre-workout</a>, or
             <a href="{{ '/caffeine-in/starbucks/' | relative_url }}">Starbucks</a>.</p>
           {%- assign pages_collection = site.collections | where: "label", "pages" | first -%}
           {%- assign comparisons = pages_collection.docs | where_exp: "d", "d.compare" | sort: "hub_title" -%}

@@ -5,6 +5,7 @@ seo_title: "Caffeine in C4 Original: 200 mg per Scoop"
 description: "One scoop of C4 Original pre-workout has 200 mg of caffeine. Two scoops is 400 mg, the full adult daily reference, before anything else you drink."
 related: [caffeine-pill, alani-nu-energy, monster-energy-original]
 article: caffeine-exercise-performance
+last_modified_at: 2026-12-13
 ---
 
 ## 200 mg per scoop, easy to double
@@ -21,4 +22,4 @@ The 200 mg in one scoop is the same caffeine as a [12 oz Alani Nu Energy]({{ '/c
 
 ## Source
 
-The 200 mg per scoop figure is from the [Cellucor C4 Original product page](https://cellucor.com/products/c4-original), checked 19 September 2026.
+The 200 mg per scoop figure is from the [Cellucor C4 Original product page](https://cellucor.com/products/c4-original), checked 13 December 2026.

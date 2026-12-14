@@ -1,0 +1,46 @@
+---
+layout: page
+title: "Caffeine in Pre-Workout"
+seo_title: "Pre-Workout Caffeine: mg per Scoop for Every Major Brand"
+subtitle: "Every major pre-workout powder, caffeine per scoop, sourced"
+description: "How much caffeine is in C4, Total War, Legion Pulse, Pre JYM, Gorilla Mode, Transparent Labs Bulk and Bucked Up, per scoop, with maker sources for every figure."
+permalink: /caffeine-in/pre-workout/
+hub_title: "Pre-workout"
+excerpt_separator: ""
+---
+
+{%- assign in_category = site.data.beverages | where: "category", "preworkout" -%}
+
+<div class="content-page">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+
+      <nav aria-label="breadcrumb" class="small mb-3">
+        <a href="{{ '/caffeine-in/' | relative_url }}">Caffeine in drinks</a> &rsaquo; Caffeine in pre-workout
+      </nav>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <p>{{ in_category.size }} major pre-workout powders, caffeine per scoop taken from each maker's
+            own product page. The category runs from 200 mg to 400 mg a serving - but servings are where
+            the trap sits: some labels define a full serving as two scoops, and some marketing quotes the
+            maximum daily dose rather than the scoop in your hand.</p>
+          <p class="mb-0">Pre-workout caffeine is drunk fast and often late. A 300 mg scoop at 6 pm is
+            still heavily circulating at midnight, which is why timing matters as much as dose: the
+            <a href="{{ '/caffeine-curfew/' | relative_url }}">caffeine curfew calculator</a> gives the latest
+            safe time for any scoop against your bedtime, and the
+            <a href="{{ '/half-life/' | relative_url }}">half-life calculator</a> shows what an already-taken
+            dose leaves in your system hour by hour.</p>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="card-title h5 mb-3">Pre-workout powders, strongest to weakest</h2>
+          {% include caffeine-hub-table.html drinks=in_category %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -18,6 +18,14 @@ rows:
   gap_hours: 9.1
   gap_rule: threshold
   cutoff: 1:55 pm
+- slug: legion-pulse-pre-workout
+  product: Legion Pulse Pre-Workout
+  label: 2 scoops, full serving
+  dose_mg: 350
+  ranged: false
+  gap_hours: 9.0
+  gap_rule: threshold
+  cutoff: 1:58 pm
 - slug: dark-chocolate-covered-coffee-beans
   product: Dark chocolate-covered coffee beans
   label: 28 pieces
@@ -26,6 +34,22 @@ rows:
   gap_hours: 8.7
   gap_rule: threshold
   cutoff: 2:15 pm
+- slug: total-war-pre-workout
+  product: Total War Pre-Workout
+  label: 1 scoop (about 15 g)
+  dose_mg: 320
+  ranged: false
+  gap_hours: 8.4
+  gap_rule: threshold
+  cutoff: 2:37 pm
+- slug: pre-jym-pre-workout
+  product: Pre JYM Pre-Workout
+  label: 1 scoop
+  dose_mg: 300
+  ranged: false
+  gap_hours: 7.9
+  gap_rule: threshold
+  cutoff: 3:05 pm
 - slug: starbucks-nitro-cold-brew
   product: Starbucks Nitro Cold Brew
   label: Grande
@@ -36,7 +60,7 @@ rows:
   cutoff: 3:34 pm
 - slug: celsius-essentials
   product: Celsius Essentials
-  label: 16 oz
+  label: ''
   dose_mg: 270
   ranged: false
   gap_hours: 7.2
@@ -84,7 +108,7 @@ rows:
   cutoff: 5:00 pm
 - slug: celsius-original
   product: Celsius Energy Drink
-  label: 12 oz
+  label: ''
   dose_mg: 200
   ranged: false
   gap_hours: 6.0
@@ -100,7 +124,7 @@ rows:
   cutoff: 5:00 pm
 - slug: alani-nu-energy
   product: Alani Nu Energy Drink
-  label: 12 oz
+  label: ''
   dose_mg: 200
   ranged: false
   gap_hours: 6.0
@@ -108,7 +132,7 @@ rows:
   cutoff: 5:00 pm
 - slug: 5-hour-energy-regular
   product: 5-hour Energy, Regular Strength
-  label: 1.93 oz
+  label: ''
   dose_mg: 200
   ranged: false
   gap_hours: 6.0
@@ -157,6 +181,30 @@ rows:
 - slug: feine-energy-pouches
   product: FEINE Energy Pouches
   label: 1 pouch
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: transparent-labs-bulk-pre-workout
+  product: Transparent Labs Bulk Pre-Workout
+  label: 1 scoop (22.9 g)
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: gorilla-mode-pre-workout
+  product: Gorilla Mode Pre-Workout
+  label: 1 scoop (20.3 g)
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: bucked-up-pre-workout
+  product: Bucked Up Pre-Workout
+  label: 1 scoop
   dose_mg: 200
   ranged: false
   gap_hours: 6.0
@@ -220,7 +268,7 @@ rows:
   cutoff: 5:00 pm
 - slug: monster-energy-original
   product: Monster Energy Original
-  label: 16 oz
+  label: ''
   dose_mg: 160
   ranged: false
   gap_hours: 6.0
@@ -372,7 +420,7 @@ rows:
   cutoff: 5:00 pm
 - slug: cuban-coffee
   product: Cuban coffee (cafecito)
-  label: 2 oz
+  label: ''
   dose_mg: 123
   ranged: false
   gap_hours: 6.0
@@ -428,7 +476,7 @@ rows:
   cutoff: 5:00 pm
 - slug: brewed-coffee
   product: Brewed coffee
-  label: 8 oz
+  label: ''
   dose_mg: 95
   ranged: false
   gap_hours: 6.0
@@ -436,7 +484,7 @@ rows:
   cutoff: 5:00 pm
 - slug: bottled-coffee
   product: Bottled or canned coffee drink
-  label: 11 oz
+  label: ''
   dose_mg: 95
   ranged: false
   gap_hours: 6.0
@@ -452,7 +500,7 @@ rows:
   cutoff: 5:00 pm
 - slug: turkish-coffee
   product: Turkish coffee
-  label: 8 oz
+  label: ''
   dose_mg: 92
   ranged: false
   gap_hours: 6.0
@@ -484,7 +532,7 @@ rows:
   cutoff: 5:00 pm
 - slug: red-bull
   product: Red Bull Energy Drink
-  label: 8.4 oz
+  label: ''
   dose_mg: 80
   ranged: false
   gap_hours: 6.0
@@ -548,7 +596,7 @@ rows:
   cutoff: 5:00 pm
 - slug: instant-coffee
   product: Instant coffee
-  label: 8 oz
+  label: ''
   dose_mg: 62
   ranged: false
   gap_hours: 6.0
@@ -588,7 +636,7 @@ rows:
   cutoff: 5:00 pm
 - slug: mountain-dew
   product: Mountain Dew
-  label: 12 oz
+  label: ''
   dose_mg: 54
   ranged: false
   gap_hours: 6.0
@@ -596,7 +644,7 @@ rows:
   cutoff: 5:00 pm
 - slug: diet-mountain-dew
   product: Diet Mountain Dew
-  label: 12 oz
+  label: ''
   dose_mg: 54
   ranged: false
   gap_hours: 6.0
@@ -644,7 +692,7 @@ rows:
   cutoff: 5:00 pm
 - slug: black-tea
   product: Black tea, brewed
-  label: 8 oz
+  label: ''
   dose_mg: 47
   ranged: false
   gap_hours: 6.0
@@ -652,7 +700,7 @@ rows:
   cutoff: 5:00 pm
 - slug: diet-coke
   product: Diet Coke
-  label: 12 oz
+  label: ''
   dose_mg: 46
   ranged: false
   gap_hours: 6.0
@@ -660,7 +708,7 @@ rows:
   cutoff: 5:00 pm
 - slug: bottled-iced-tea
   product: Bottled iced tea, black
-  label: 16 oz
+  label: ''
   dose_mg: 45
   ranged: false
   gap_hours: 6.0
@@ -676,7 +724,7 @@ rows:
   cutoff: 5:00 pm
 - slug: kombucha
   product: Kombucha
-  label: 12 oz
+  label: ''
   dose_mg: 41
   ranged: false
   gap_hours: 6.0

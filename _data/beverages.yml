@@ -2079,7 +2079,7 @@
 - slug: c4-original-pre-workout
   brand: C4
   product: C4 Original pre-workout
-  category: supplement
+  category: preworkout
   servings:
   - label: 1 scoop
     size_oz: null
@@ -2087,7 +2087,7 @@
     caffeine_mg: 200
   source_name: Cellucor product page
   source_url: https://cellucor.com/products/c4-original
-  verified: 2026-09-19
+  verified: 2026-12-13
   notes: Pre-workouts are easy to double-scoop. Two scoops is 400 mg before anything
     else you drink that day.
   featured: true
@@ -2467,3 +2467,125 @@
   notes: 200 mg is the strongest pouch in the category as of late 2026, paired
     with L-theanine. FEINE publishes the cross-brand database this entry was
     cross-checked against.
+- slug: total-war-pre-workout
+  brand: Redcon1
+  product: Total War Pre-Workout
+  category: preworkout
+  featured: true
+  servings:
+  - label: 1 scoop (about 15 g)
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 320
+    default: true
+  - label: 1/2 scoop, tolerance assessment
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 160
+  source_name: Redcon1 product page
+  source_url: https://redcon1.com/products/redcon1-total-war-pre-workout
+  verified: 2026-12-13
+  notes: 320 mg per scoop split between caffeine anhydrous (250 mg) and di-caffeine
+    malate (70 mg caffeine). Earlier tubs were labeled 350 mg, so older comparisons
+    still quote that figure. Label caps intake at one scoop a day.
+- slug: legion-pulse-pre-workout
+  brand: Legion
+  product: Legion Pulse Pre-Workout
+  category: preworkout
+  featured: true
+  servings:
+  - label: 2 scoops, full serving
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 350
+    default: true
+  - label: 1 scoop
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 175
+  source_name: Legion product page
+  source_url: https://legionathletics.com/products/supplements/pulse-pre-workout/
+  verified: 2026-12-13
+  notes: The full serving is two scoops at 350 mg; the label itself frames one
+    scoop (175 mg) as the tolerance-adjusted option. Also sold caffeinated-free
+    as Pulse Stim-Free.
+- slug: transparent-labs-bulk-pre-workout
+  brand: Transparent Labs
+  product: Transparent Labs Bulk Pre-Workout
+  category: preworkout
+  featured: true
+  servings:
+  - label: 1 scoop (22.9 g)
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 200
+    default: true
+  - label: 1/2 scoop, tolerance assessment
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 100
+  source_name: Transparent Labs product page
+  source_url: https://www.transparentlabs.com/products/bulk-preworkout
+  verified: 2026-12-13
+  notes: 200 mg of caffeine from organic green coffee beans (PurCaf) per scoop,
+    paired with L-theanine in the same formula. Beginners are directed to start
+    at half a scoop.
+- slug: pre-jym-pre-workout
+  brand: JYM
+  product: Pre JYM Pre-Workout
+  category: preworkout
+  featured: true
+  servings:
+  - label: 1 scoop
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 300
+    default: true
+  - label: 1/2 scoop, tolerance assessment
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 150
+  source_name: JYM Supplement Science product page
+  source_url: https://jymsupplementscience.com/products/pre-jym-preworkout
+  verified: 2026-12-13
+  notes: 300 mg per scoop; the label warns not to consume within 6 hours of
+    bedtime and not to exceed one scoop. A stim-free version exists for late
+    training.
+- slug: gorilla-mode-pre-workout
+  brand: Gorilla Mind
+  product: Gorilla Mode Pre-Workout
+  category: preworkout
+  featured: true
+  servings:
+  - label: 1 scoop (20.3 g)
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 200
+    default: true
+  - label: 2 scoops, maximum daily dose
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 400
+  source_name: Gorilla Mind product page
+  source_url: https://gorillamind.com/products/gorilla-mode
+  verified: 2026-12-13
+  notes: Label serving is one scoop at 200 mg; the marketed 400 mg figure is the
+    two-scoop maximum daily dose, which alone reaches the FDA daily reference
+    for healthy adults.
+- slug: bucked-up-pre-workout
+  brand: Bucked Up
+  product: Bucked Up Pre-Workout
+  category: preworkout
+  featured: true
+  servings:
+  - label: 1 scoop
+    size_oz: null
+    size_ml: null
+    caffeine_mg: 200
+    default: true
+  source_name: Bucked Up product page
+  source_url: https://www.buckedup.com/pre-workout-supplement
+  verified: 2026-12-13
+  notes: 200 mg of caffeine anhydrous per scoop in a creatine-free formula.
+    Same brand family as the higher-stim Woke AF and Bamf lines, which are
+    separate products.

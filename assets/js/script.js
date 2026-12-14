@@ -194,7 +194,8 @@ const beverageCategories = [
   { id: 'soda', label: 'Soda', icon: 'cup-soda' },
   { id: 'other', label: 'Other Drinks', icon: 'glass-water' },
   { id: 'chocolate', label: 'Chocolate', icon: 'candy' },
-  { id: 'supplement', label: 'Caffeine Tablets & Pre-workout', icon: 'pill' },
+  { id: 'supplement', label: 'Caffeine Tablets', icon: 'pill' },
+  { id: 'preworkout', label: 'Pre-Workout', icon: 'dumbbell' },
   { id: 'medicine', label: 'Medicines', icon: 'pill' },
   { id: 'pouch', label: 'Caffeine Pouches', icon: 'package' }
 ];
