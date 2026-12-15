@@ -690,6 +690,14 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: cyclone-focus-pouches
+  product: Cyclone Focus Pouches
+  label: 1 pouch
+  dose_mg: 50
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: black-tea
   product: Black tea, brewed
   label: ''

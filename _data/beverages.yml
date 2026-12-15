@@ -2467,6 +2467,21 @@
   notes: 200 mg is the strongest pouch in the category as of late 2026, paired
     with L-theanine. FEINE publishes the cross-brand database this entry was
     cross-checked against.
+- slug: cyclone-focus-pouches
+  brand: Cyclone Pods
+  product: Cyclone Focus Pouches
+  category: pouch
+  featured: true
+  servings:
+  - label: 1 pouch
+    caffeine_mg: 50
+    default: true
+  source_name: Cyclone Pods caffeine pouches page
+  source_url: https://cyclonepods.com/collections/caffeine-pouches
+  verified: 2026-12-15
+  notes: Guarana-derived caffeine at a labeled 50 mg a pouch, plus a nootropic
+    blend. Unusually for the category the maker publishes an independent lab
+    certificate (lot 202605) that measured 39 to 48 mg a pouch by flavor.
 - slug: total-war-pre-workout
   brand: Redcon1
   product: Total War Pre-Workout
