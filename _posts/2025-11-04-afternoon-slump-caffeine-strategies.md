@@ -6,6 +6,7 @@ tags: [afternoon slump, caffeine strategies, sleep, productivity, caffeine timin
 excerpt: "Beat the afternoon drag with science-backed caffeine strategies. Learn when, how much, and what to pair with caffeine to stay alert without wrecking sleep."
 image: "/assets/images/blog/afternoon-slump-caffeine-strategies.jpg"
 redirect_from: /2025/11/04/afternoon-slump-caffeine-strategies/
+curfew_cta: true
 drinks: [green-tea, black-tea]
 ---
 
@@ -57,7 +58,7 @@ The FDA recommends a 400mg daily limit for most healthy adults, but individual v
 
 **How to do it:**
 
-If you sleep at 11 p.m., stop caffeine by 2-3 p.m. maximum. For high sensitivity, try 1 p.m. Track sleep quality for 5-7 days with each cutoff time.
+If you sleep at 11 p.m., stop caffeine by 2-3 p.m. maximum. For high sensitivity, try 1 p.m. Track sleep quality for 5-7 days with each cutoff time. The [caffeine curfew calculator]({{ '/caffeine-curfew/' | relative_url }}) gives a drink-specific latest finish time under the minimum rules; move earlier when sleep quality matters more than afternoon alertness.
 
 If you're a 9-5 worker, your last caffeinated beverage should be around lunch or early afternoon. Night shift workers should adjust accordingly—no caffeine within 6+ hours of your intended sleep time.
 

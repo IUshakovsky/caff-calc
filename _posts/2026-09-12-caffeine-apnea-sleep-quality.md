@@ -8,6 +8,7 @@ image: "/assets/images/blog/caffeine-apnea-sleep-quality.jpg"
 redirect_from: /2026/09/12/caffeine-apnea-sleep-quality/
 drinks: [decaf-coffee, brewed-coffee, espresso, herbal-tea, latte]
 related_posts: [caffeine-circadian-rhythms-timing, caffeine-sleep-timing, caffeine-memory-consolidation]
+curfew_cta: true
 ---
 
 
@@ -73,7 +74,7 @@ These tactics apply whether you're optimizing sleep quality, living with snoring
 
 ### 1) Set a Personal Caffeine "Curfew" (and Stick to It)
 
-Why it works: Controlled studies show sleep disruption even when caffeine is taken 6 hours pre‑bed; newer data suggest measurable changes up to 12 hours at higher doses. If you target a 10:00 p.m. bedtime, aim to stop caffeine by 2:00 p.m. at the latest—noon is even safer for sensitive sleepers.
+Why it works: Controlled studies show sleep disruption even when caffeine is taken 6 hours pre‑bed; newer data suggest measurable changes up to 12 hours at higher doses. If you target a 10:00 p.m. bedtime, aim to stop caffeine by 2:00 p.m. at the latest—noon is even safer for sensitive sleepers. The [caffeine curfew calculator]({{ '/caffeine-curfew/' | relative_url }}) gives the latest finish time for your drink under the minimum rules; move earlier when your sleep is fragile.
 
 ### 2) Cap Your Daily Total—Most Healthy Adults: ≤400 mg
 

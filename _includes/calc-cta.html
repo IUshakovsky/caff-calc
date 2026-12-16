@@ -15,6 +15,7 @@
     </a>
     {%- assign hl_keywords = "sleep,timing,metabolism,half-life,circadian,shift,bedtime,night" | split: "," -%}
     {%- assign show_hl = false -%}
+    {%- assign show_sleep = page.curfew_cta | default: false -%}
     {%- for tag in page.tags -%}
       {%- for kw in hl_keywords -%}
         {%- if tag contains kw -%}
@@ -22,8 +23,13 @@
         {%- endif -%}
       {%- endfor -%}
     {%- endfor -%}
-    {%- if show_hl -%}
-    <p class="mt-3 mb-0">Or see <a href="{{ '/half-life/' | relative_url }}" data-ga-event="blog_to_half_life_click" data-ga-params='{"source_post":"{{ page.slug }}"}'>how much caffeine is left at bedtime</a>.</p>
+    {%- if show_sleep -%}
+    <p class="mt-3 mb-0">Timing caffeine for sleep? See
+      <a href="{{ '/half-life/' | relative_url }}" data-ga-event="blog_to_half_life_click" data-ga-params='{"source_post":"{{ page.slug }}"}'>how much caffeine is left at bedtime</a>
+      or set a <a href="{{ '/caffeine-curfew/' | relative_url }}" data-ga-event="blog_to_curfew_click" data-ga-params='{"source_post":"{{ page.slug }}"}'>caffeine curfew</a>.</p>
+    {%- elsif show_hl -%}
+    <p class="mt-3 mb-0">Or see
+      <a href="{{ '/half-life/' | relative_url }}" data-ga-event="blog_to_half_life_click" data-ga-params='{"source_post":"{{ page.slug }}"}'>how much caffeine is left at bedtime</a>.</p>
     {%- endif -%}
   </div>
 </aside>

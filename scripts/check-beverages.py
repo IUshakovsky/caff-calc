@@ -24,7 +24,7 @@ except ImportError:
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_data", "beverages.yml")
 MIN_ENTRIES = 100
-CATEGORIES = {"coffee", "tea", "energy-drink", "energy-shot", "soda", "chocolate", "supplement", "medicine", "other"}
+CATEGORIES = {"coffee", "tea", "energy-drink", "energy-shot", "soda", "chocolate", "supplement", "medicine", "pouch", "preworkout", "other"}
 REQUIRED = ("slug", "product", "category", "servings", "source_name", "source_url", "verified")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 

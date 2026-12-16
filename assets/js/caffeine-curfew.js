@@ -12,6 +12,8 @@
   var MIN_GAP_HOURS = 6;
 
   var selected = { slug: null, size: 0, dose: 0, weightUnit: 'kg' };
+  var beveragesBySlug = {};
+  var userTouched = false;
   var els = {};
   function $(id) { return document.getElementById(id); }
 
@@ -62,10 +64,12 @@
     scheduleTrack(dose, rule);
   }
 
-  // Result only exists after the visitor picks a drink, so every completion is
-  // user-driven; the debounce collapses rapid input changes into one event.
+  // A drink preselected from a #drink=<slug> link renders the result without
+  // counting as a completion; the first real input does. The debounce collapses
+  // rapid input changes into one event.
   var trackTimer;
   function scheduleTrack(dose, rule) {
+    if (!userTouched) return;
     clearTimeout(trackTimer);
     trackTimer = setTimeout(function () {
       if (typeof trackEvent === 'function') {
@@ -90,6 +94,7 @@
     els.drinkText.textContent = bev.product;
     els.sizeOptions.textContent = '';
     renderSizeOptions(els.sizeOptions, bev, function (index, text) {
+      userTouched = true;
       var s = bev.servings[index];
       var dose = s.caffeine_mg != null ? s.caffeine_mg : Math.round((s.caffeine_mg_low + s.caffeine_mg_high) / 2);
       selectSize(index, text, dose);
@@ -99,6 +104,11 @@
     var s = bev.servings[index];
     var dose = s.caffeine_mg != null ? s.caffeine_mg : Math.round((s.caffeine_mg_low + s.caffeine_mg_high) / 2);
     selectSize(index, els.sizeOptions.children[index].dataset.short, dose);
+  }
+
+  function hashDrinkSlug() {
+    var match = /^#drink=([A-Za-z0-9-]+)$/.exec(window.location.hash || '');
+    return match ? match[1] : null;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -117,10 +127,17 @@
     if (!dataSelect) return;
     var beverages = [];
     for (var i = 0; i < dataSelect.options.length; i++) {
-      try { beverages.push(JSON.parse(dataSelect.options[i].dataset.bev)); } catch (e) { }
+      try {
+        var bev = JSON.parse(dataSelect.options[i].dataset.bev);
+        beverages.push(bev);
+        beveragesBySlug[bev.slug] = bev;
+      } catch (e) { }
     }
 
-    renderBeverageOptions(els.drinkOptions, beverages, function (bev) { selectDrink(bev); });
+    renderBeverageOptions(els.drinkOptions, beverages, function (bev) {
+      userTouched = true;
+      selectDrink(bev);
+    });
     els.drinkButton.disabled = false;
     els.drinkText.textContent = 'Select drink';
 
@@ -131,15 +148,18 @@
     if (window.renderIcons) window.renderIcons();
 
     els.halfLife.addEventListener('input', function () {
+      userTouched = true;
       els.halfLifeValue.textContent = els.halfLife.value.replace('.5', '.5') + ' h';
       update();
     });
     ['qty', 'bedtime', 'weight'].forEach(function (k) {
-      els[k].addEventListener('input', update);
-      els[k].addEventListener('change', update);
+      var touched = function () { userTouched = true; update(); };
+      els[k].addEventListener('input', touched);
+      els[k].addEventListener('change', touched);
     });
     document.querySelectorAll('[data-cc-unit]').forEach(function (b) {
       b.addEventListener('click', function () {
+        userTouched = true;
         selected.weightUnit = b.dataset.ccUnit;
         document.querySelectorAll('[data-cc-unit]').forEach(function (x) {
           var on = x === b;
@@ -149,5 +169,8 @@
         update();
       });
     });
+
+    var linkedDrink = beveragesBySlug[hashDrinkSlug()];
+    if (linkedDrink) selectDrink(linkedDrink);
   });
 })();

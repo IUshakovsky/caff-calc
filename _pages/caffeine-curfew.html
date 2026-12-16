@@ -2,18 +2,18 @@
 layout: page
 title: "Caffeine Curfew Calculator"
 seo_title: "Caffeine Curfew Calculator: When to Stop Coffee for Sleep"
-subtitle: "The latest time you can finish a drink and still sleep on schedule"
-description: "Pick your drink and bedtime: get the exact cutoff time after which caffeine will still be circulating when you try to sleep. Based on half-life decay and the EFSA sleep threshold."
+subtitle: "Work backwards from bedtime to plan your last caffeinated drink"
+description: "Pick your drink and bedtime: estimate when to finish caffeine for sleep, using half-life decay, the six-hour minimum and the EFSA sleep threshold."
 permalink: /caffeine-curfew/
 wide: true
 web_app_name: "CaffCalc Caffeine Curfew Calculator"
 faq:
   - question: "What time should I stop drinking coffee?"
-    answer: "For a standard cup at 95 mg, finish by about 5 pm for an 11 pm bedtime: the six-hour minimum covers it. Strong coffee is different: a 16 oz Starbucks Pike Place at 310 mg or more needs to be finished by early afternoon, around 2 pm, because the dose itself, not the clock, becomes the limiting factor. The calculator above adjusts both rules to your bedtime and your caffeine half-life."
+    answer: "Under this calculator's minimum rule, a standard cup at 95 mg gives a 5 pm finish time for an 11 pm bedtime. That is the latest time under the six-hour minimum. The stricter dose-timing evidence points to an 8 to 10 hour buffer for drinks around 100 mg, which means finishing around 1 to 3 pm when protecting sleep is the priority. Strong coffee is different: a 16 oz Starbucks Pike Place at 310 mg or more needs to be finished by early afternoon because the dose itself becomes the limiting factor."
   - question: "Why do energy drinks have an earlier curfew than coffee?"
     answer: "Purely because of dose size. A 300 mg energy drink at 5 pm leaves roughly 150 mg circulating at 11 pm on an average five-hour half-life, which is above the level EFSA links to measurable sleep disturbance in some adults. A 95 mg cup of coffee at the same time leaves under 50 mg. Same clearance rate, different starting amount, so the strong drink must start earlier."
   - question: "Is the six-hour rule enough for everyone?"
-    answer: "No. It comes from a 2013 Drake study using 400 mg doses, and it is a floor, not a guarantee. Slow metabolizers, pregnancy and oral contraceptives all stretch caffeine half-life well beyond five hours, which is why the calculator lets you set your own half-life. If you sleep badly despite respecting six hours, try a seven or eight-hour half-life setting and see how much earlier the cutoff moves."
+    answer: "No. It comes from a 2013 Drake study using 400 mg doses, and it is a floor, not a guarantee. A 2023 systematic review estimated stricter buffers for avoiding measurable sleep loss: about 8.8 hours for a 107 mg coffee and 13.2 hours for a 217.5 mg energy drink. Slow metabolizers, pregnancy and oral contraceptives also stretch caffeine half-life. If sleep is fragile, finish earlier than the minimum the calculator shows."
   - question: "What if it is already past my cutoff time?"
     answer: "Then the question flips from when to how much. A smaller or weaker drink can still fit: espresso-based drinks and brewed coffee span 60 to 300 mg, and the curfew moves later as the dose shrinks. Decaf at 2 to 15 mg has no meaningful curfew at all. The forward version of this problem, how much will be left at bedtime from a drink you already had, is what the half-life calculator answers."
   - question: "Does caffeine tolerance protect my sleep?"
@@ -24,7 +24,8 @@ faq:
   <div class="row">
     <div class="col-12">
 
-      <p class="lead mb-4"><strong>For a typical 95 mg cup of coffee and an 11 pm bedtime, stop by 5 pm.</strong> Stronger drinks move the curfew far earlier: a 300 mg energy drink has a cutoff around 2-3 pm because the dose needs hours to clear below the level that disturbs sleep. The exact time depends on your drink, your bedtime and how fast you metabolize caffeine &mdash; set all three below.</p>
+      <p class="lead mb-3"><strong>For a typical 95 mg cup of coffee and an 11 pm bedtime, a six-hour minimum buffer puts the latest finish time at 5 pm.</strong> If you want the stricter 8-10 hour buffer supported by dose-timing research for drinks around 100 mg, finish around 1-3 pm. Stronger drinks move the cutoff earlier on their own: a 300 mg energy drink's cutoff falls around 2-3 pm because the dose needs hours to clear below the level that may disturb sleep.</p>
+      <p class="small text-muted mb-4">The <a href="{{ '/' | relative_url }}">main caffeine calculator</a> answers how much caffeine fits your daily limit. This page answers when to finish a drink before bed.</p>
 
       <section class="panel panel-wide mb-4 curfew-tool" aria-labelledby="cc-tool-heading">
         <div class="panel-title">
@@ -110,18 +111,30 @@ faq:
           <div class="safe-limit-display text-center">
             <div class="safe-limit-label">Finish your drink by</div>
             <div id="ccCutoffTime" class="safe-limit-value">5:00 pm</div>
-            <div class="small text-muted mt-1">to be asleep-ready by <span id="ccBedtimeEcho">11:00 pm</span></div>
+            <div class="small text-muted mt-1">latest finish time for <span id="ccBedtimeEcho">11:00 pm</span> bedtime</div>
           </div>
           <p id="ccDetail" class="small text-muted mt-2 mb-0"></p>
+          <p class="small mt-2 mb-0">The result is the latest finish time under the minimum rules. For drinks around 100 mg, stricter dose-timing research often points to an 8-10 hour buffer; higher doses or slower metabolism can require an earlier finish.</p>
         </div>
       </section>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="h5 mb-2">Daily limit, remaining caffeine, or finish time?</h2>
+          <ul class="mb-0">
+            <li><strong>Daily limit:</strong> use the <a href="{{ '/' | relative_url }}">main caffeine calculator</a> to total the day against your weight, age and sensitivity.</li>
+            <li><strong>Finish time:</strong> stay here when the question is when to stop drinking before bed.</li>
+            <li><strong>Remaining caffeine:</strong> use the <a href="{{ '/half-life/' | relative_url }}">half-life calculator</a> when the drink is already in your system and you want to know what is left at bedtime.</li>
+          </ul>
+        </div>
+      </div>
 
       <section class="panel panel-wide mb-4" aria-labelledby="cc-table-heading">
         <div class="panel-title">
           <i data-lucide="table" class="me-2" aria-hidden="true"></i>
           <span id="cc-table-heading">Cutoff times for popular drinks</span>
         </div>
-        <p class="small text-muted">Latest finish time for an 11 pm bedtime, average five-hour half-life, 100 mg sleep threshold. Sorted strongest first. Ranged figures use the midpoint.</p>
+        <p class="small text-muted">Latest finish time under the minimum rules for an 11 pm bedtime, average five-hour half-life, 100 mg sleep threshold. Sorted strongest first. Ranged figures use the midpoint.</p>
         <div class="table-responsive">
           <table class="table table-sm table-hover">
             <thead>
@@ -139,14 +152,26 @@ faq:
             </tbody>
           </table>
         </div>
-        <p class="small text-muted mb-0">* Variable-caffeine drink shown at its midpoint. Times shift about 40 minutes earlier per additional hour of half-life for threshold-limited drinks.</p>
+        <p class="small text-muted mb-0">* Variable-caffeine drink shown at its midpoint. Times shift about 40 minutes earlier per additional hour of half-life for threshold-limited drinks. For drinks near 100 mg, an 8-10 hour buffer is the stricter evidence-based target.</p>
       </section>
 
       <section class="mb-4">
         <h2>Where the curfew comes from</h2>
-        <p>Two rules compete, and the stricter one wins. The first is behavioral: in a 2013 study by Drake and colleagues, 400 mg of caffeine taken even six hours before bed measurably disrupted sleep, so six hours is the floor for any caffeinated drink. The second is pharmacological: caffeine decays by half every half-life, roughly five hours in a healthy adult, and EFSA puts the sleep-relevant level at 100 mg, about 1.4 mg per kilogram of body weight. For drinks stronger than roughly 230 mg, the decay math bites harder than the six-hour floor, and the curfew moves earlier, sometimes into the early afternoon for a large chain coffee.</p>
-        <p>Personal factors stretch the clock. Pregnancy roughly doubles caffeine half-life, oral contraceptives extend it by about half, and slow metabolizers run seven hours or longer, all of which pulls the curfew earlier. Smoking shortens it. If you know you are sensitive, drag the half-life slider up and watch the cutoff time move.</p>
-        <p>For the forward question &mdash; you already had the drink and want to know what is left at bedtime &mdash; use the <a href="{{ '/half-life/' | relative_url }}">half-life calculator</a>, which draws the full decay curve. For how much caffeine your day totals against a safe limit, use the <a href="{{ '/' | relative_url }}">main caffeine calculator</a>.</p>
+        <p>Two rules compete, and the stricter one wins. The first is behavioral: in a
+          <a href="https://pubmed.ncbi.nlm.nih.gov/24235903/" target="_blank" rel="noopener">2013 study by Drake and colleagues</a>,
+          400 mg of caffeine taken even six hours before bed measurably disrupted sleep, so this calculator uses six hours as the floor.
+          The second is pharmacological: caffeine decays by half every half-life, roughly five hours in a healthy adult, and
+          <a href="https://www.efsa.europa.eu/en/topics/topic/caffeine" target="_blank" rel="noopener">EFSA</a>
+          says a single dose of 100 mg, about 1.4 mg per kilogram of body weight, may affect sleep in some adults when taken close to bedtime.
+          For drinks stronger than roughly 230 mg at an average half-life, the decay math bites harder than the six-hour floor, and the curfew moves earlier,
+          sometimes into the early afternoon for a large chain coffee.</p>
+        <p><strong>The result uses a minimum buffer.</strong> The six-hour finding shows that disruption can persist at six hours; it does not prove six hours is enough.
+          A <a href="https://pubmed.ncbi.nlm.nih.gov/36870101/" target="_blank" rel="noopener">2023 systematic review and meta-analysis</a>
+          estimated longer buffers for avoiding a measurable reduction in total sleep time: about 8.8 hours for a 107 mg coffee and 13.2 hours for a 217.5 mg energy drink.
+          Use this calculator's answer as the latest finish time, then move earlier if you want that more conservative buffer.</p>
+        <p>Personal factors stretch the clock. Pregnancy roughly doubles caffeine half-life, oral contraceptives extend it by about half, and slow metabolizers run seven hours or longer,
+          all of which pull the curfew earlier for stronger drinks. Smoking shortens it. The half-life slider has the largest effect where decay time already exceeds the six-hour floor.</p>
+        <p>For practical buffer ranges by dose, see <a href="{{ '/blog/caffeine-sleep-timing/' | relative_url }}">caffeine and sleep timing</a>.</p>
       </section>
 
     </div>

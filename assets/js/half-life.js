@@ -352,6 +352,11 @@
     }
   }
 
+  function hashDrinkSlug() {
+    var match = /^#drink=([A-Za-z0-9-]+)$/.exec(window.location.hash || '');
+    return match ? match[1] : null;
+  }
+
   // Prefill weight from the calculator's saved settings, if any
   function prefillWeight() {
     try {
@@ -419,7 +424,7 @@
       els[k].addEventListener('change', touched);
     });
     window.addEventListener('resize', update);
-    selectDrink(beverages['brewed-coffee'] || list[0]);
+    selectDrink(beverages[hashDrinkSlug()] || beverages['brewed-coffee'] || list[0]);
   }
 
   document.addEventListener('DOMContentLoaded', init);

@@ -10,6 +10,7 @@ image: "/assets/images/blog/caffeine-sleep-timing.jpg"
 redirect_from: /2026/02/14/caffeine-sleep-timing/
 drinks: [decaf-coffee, brewed-coffee, green-tea]
 related_posts: [caffeine-circadian-rhythms-timing, caffeine-memory-consolidation, caffeine-apnea-sleep-quality]
+curfew_cta: true
 ---
 
 ## Why timing is as important as dose
@@ -52,7 +53,7 @@ Deep sleep is the stage most commonly affected by late caffeine. You may spend t
 ## How to set your personal curfew
 
 1. **Estimate your dose, not just your drink.** A 16 oz drip coffee often contains 150–250 mg, not 100 mg. Use [CaffCalc]({{ '/' | relative_url }}) to total your sources.
-2. **Work backwards from your bedtime.** For a 10:30 PM bedtime, a 100 mg coffee should finish by 12:30–2:30 PM.
+2. **Work backwards from your bedtime.** For a 10:30 PM bedtime, a 100 mg coffee should finish by 12:30–2:30 PM. The [caffeine curfew calculator]({{ '/caffeine-curfew/' | relative_url }}) does the backward calculation for a specific drink and bedtime; treat its result as the latest finish time under the minimum rules and move earlier if you want the 8–10 hour buffer above.
 3. **Move it earlier if sleep is off.** If you take 30 minutes or more to fall asleep, wake frequently, or feel unrested, shift your last dose earlier by one hour each week until sleep improves.
 4. **Front-load your caffeine.** Strongest dose in the morning; any afternoon dose should be smaller and earlier.
 5. **Use the half-life calculator.** [CaffCalc's half-life tool]({{ '/half-life/' | relative_url }}) can estimate how much caffeine remains in your system at your planned bedtime for different drinks and dose modifiers.
