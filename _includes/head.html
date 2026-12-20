@@ -18,8 +18,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('set', { content_group: {{ cg | jsonify }} });
-    gtag('config', '{{ site.google_analytics }}');
+    gtag('config', '{{ site.google_analytics }}', { content_group: {{ cg | jsonify }} });
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% assign page_description = page.description

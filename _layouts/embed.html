@@ -25,8 +25,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('set', { content_group: 'embed' });
-    gtag('config', '{{ site.google_analytics }}');
+    gtag('config', '{{ site.google_analytics }}', { content_group: 'embed' });
   </script>
   <script>window.SITE_BASEURL = '{{ site.baseurl }}';</script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>

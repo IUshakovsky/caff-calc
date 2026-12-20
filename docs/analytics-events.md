@@ -42,10 +42,10 @@ tracking, so they never double-count.
 Every page sets GA4's built-in `content_group` dimension to a page-type label,
 so reports can be split by calculator, half-life, drink pages, blog and so on
 without URL regexes. The value is computed in Liquid in `_includes/head.html`
-and sent with `gtag('set', { content_group: … })` between `gtag('js', …)` and
-`gtag('config', …)`. Because it is set before `config`, it is attached to the
-first `page_view` and to every custom event after it on the page. Nothing needs
-registering in the GA4 UI.
+and sent in the `content_group` field of the `gtag('config', …)` call. Because
+it is scoped to the GA4 stream config, it is attached to the first `page_view`
+and to every custom event after it on the page. Nothing needs registering in
+the GA4 UI.
 
 These strings are GA4 data: **never rename them**, or the history splits in two.
 A `content_group:` value in a page's front matter overrides the rules. Rules are
