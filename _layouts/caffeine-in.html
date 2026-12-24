@@ -321,9 +321,11 @@ layout: default
             <li><a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.name }}</a></li>
             {%- endfor %}
           </ul>
-          <p class="text-muted mb-0">Written by <a href="{{ '/pages/about/' | relative_url }}">{{ site.author.name }}</a>, not
+          <p class="text-muted">Written by <a href="{{ '/pages/about/' | relative_url }}">{{ site.author.name }}</a>, not
             reviewed by a clinician.{% if page.last_modified_at %} Last updated
             <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d %B %Y" }}</time>.{% endif %}</p>
+          <p class="text-muted mb-0">Every figure on this site can also be downloaded as one database:
+            <a href="{{ '/data/' | relative_url }}">CSV or JSON, free under CC BY 4.0</a>.</p>
         </div>
       </section>
 

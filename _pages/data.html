@@ -1,0 +1,195 @@
+---
+layout: page
+title: "Caffeine Database Download"
+seo_title: "Caffeine Database Download: CSV & JSON, Every Figure Sourced"
+subtitle: "Every drink, every serving size, every figure linked to its source - free under CC BY 4.0"
+description: "Download the full CaffCalc caffeine database as CSV or JSON. Every drink and serving size with its source and verification date. Free to reuse under CC BY 4.0."
+permalink: /data/
+---
+
+{%- comment -%}
+  Open-data hub (competitor sprint, December 2026). Documents the two generated
+  exports (_pages/beverages-json.html and _pages/beverages-csv.html), the
+  sourcing rules behind them and the changelog. All headline numbers are
+  computed from site.data.beverages at build time, so they never go stale when
+  a drink is added. Dataset JSON-LD is emitted by _includes/schema.html.
+{%- endcomment -%}
+{%- assign total_servings = 0 -%}
+{%- assign ranged_servings = 0 -%}
+{%- for bev in site.data.beverages -%}
+  {%- assign total_servings = total_servings | plus: bev.servings.size -%}
+  {%- for s in bev.servings -%}
+    {%- if s.caffeine_mg_low -%}{%- assign ranged_servings = ranged_servings | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign branded = site.data.beverages | where_exp: "b", "b.brand" -%}
+{%- assign unique_brands = branded | map: "brand" | uniq -%}
+{%- assign categories = site.data.beverages | map: "category" | uniq -%}
+{%- assign sorted_by_check = site.data.beverages | sort: "verified" -%}
+{%- assign latest_check = sorted_by_check | last -%}
+
+<div class="content-page">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <p>The same database that powers the <a href="{{ '/' | relative_url }}">caffeine calculator</a> and every
+            drink page on this site, available as a flat download. Each record carries the source the figure came
+            from and the date it was last checked, so any number can be verified against the original document.</p>
+          <div class="row text-center mt-3">
+            <div class="col-6 col-md-3 mb-2">
+              <div class="fs-3 fw-bold">{{ site.data.beverages.size }}</div>
+              <div class="small text-muted">drinks, foods and tablets</div>
+            </div>
+            <div class="col-6 col-md-3 mb-2">
+              <div class="fs-3 fw-bold">{{ total_servings }}</div>
+              <div class="small text-muted">listed servings</div>
+            </div>
+            <div class="col-6 col-md-3 mb-2">
+              <div class="fs-3 fw-bold">{{ unique_brands.size }}</div>
+              <div class="small text-muted">brands covered</div>
+            </div>
+            <div class="col-6 col-md-3 mb-2">
+              <div class="fs-3 fw-bold">{{ categories.size }}</div>
+              <div class="small text-muted">categories</div>
+            </div>
+          </div>
+          <p class="small text-muted mb-0 mt-2">Most recent source check in the dataset:
+            {{ latest_check.verified | date: "%-d %B %Y" }}. Figures are reference values for the named serving,
+            not measurements of the cup in your hand.</p>
+        </div>
+      </div>
+
+      <section class="card mb-4" aria-labelledby="download-heading">
+        <div class="card-body">
+          <h2 id="download-heading" class="card-title h5 mb-3">Download the data</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="border rounded p-3 h-100">
+                <h3 class="h6 mb-2"><i data-lucide="braces" class="me-1 text-secondary" aria-hidden="true"></i>JSON</h3>
+                <p class="small mb-2">One object per drink: all serving sizes nested inside, plus source name, source
+                  URL and verification date. Best for developers and data pipelines.</p>
+                <a href="{{ '/data/beverages.json' | relative_url }}" class="btn btn-calculate btn-sm" download>
+                  <i data-lucide="download" class="me-1" aria-hidden="true"></i>beverages.json
+                </a>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="border rounded p-3 h-100">
+                <h3 class="h6 mb-2"><i data-lucide="table" class="me-1 text-secondary" aria-hidden="true"></i>CSV</h3>
+                <p class="small mb-2">One row per serving size, flat. Best for spreadsheets: open in Excel, Google
+                  Sheets or import into a database as-is.</p>
+                <a href="{{ '/data/beverages.csv' | relative_url }}" class="btn btn-calculate btn-sm" download>
+                  <i data-lucide="download" class="me-1" aria-hidden="true"></i>beverages.csv
+                </a>
+              </div>
+            </div>
+          </div>
+          <p class="small text-muted mt-3 mb-0">Both files regenerate when the dataset changes. The URLs are stable:
+            scripts can poll them, and the JSON carries its own <code>generated</code> date so you can tell whether
+            it moved since your last pull.</p>
+        </div>
+      </section>
+
+      <section class="card mb-4" aria-labelledby="fields-heading">
+        <div class="card-body">
+          <h2 id="fields-heading" class="card-title h5 mb-3">What each field means</h2>
+          <div class="table-content">
+            <table class="table table-bordered align-middle mb-0">
+              <thead class="table-light">
+                <tr><th scope="col">Field</th><th scope="col">Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>slug</code></td><td>Stable identifier. The drink's page on this site is <code>https://caffcalc.com/caffeine-in/{slug}/</code>, also repeated in the <code>page</code> field.</td></tr>
+                <tr><td><code>brand</code> / <code>product</code></td><td>Brand for chain and packaged products, <code>null</code> for generic drinks such as brewed coffee. <code>product</code> is the display name used across the site.</td></tr>
+                <tr><td><code>category</code></td><td>One of coffee, tea, energy-drink, energy-shot, soda, chocolate, supplement, preworkout, medicine, pouch, other.</td></tr>
+                <tr><td><code>servings[].size_oz</code> / <code>size_ml</code></td><td>Serving volume in US fluid ounces and millilitres.</td></tr>
+                <tr><td><code>servings[].label</code></td><td>Optional serving name where the size alone is ambiguous: "Single shot", "Grande", "1 pouch".</td></tr>
+                <tr><td><code>servings[].caffeine_mg</code></td><td>Point caffeine figure in milligrams for that serving, as stated or derived from the source.</td></tr>
+                <tr><td><code>servings[].caffeine_mg_low</code> / <code>caffeine_mg_high</code></td><td>Present instead of <code>caffeine_mg</code> when the source publishes a range. The range is kept as published - it is never collapsed into a midpoint. {{ ranged_servings }} of the {{ total_servings }} servings are ranged.</td></tr>
+                <tr><td><code>servings[].default</code></td><td>Marks the serving shown first on the drink's page and in the calculator.</td></tr>
+                <tr><td><code>source_name</code> / <code>source_url</code></td><td>The document the figure came from: manufacturer nutrition pages, USDA FoodData Central, FDA publications or official drug labels.</td></tr>
+                <tr><td><code>verified</code></td><td>The date the source was last checked against the record. It is not a promise that the product recipe has not changed since - treat older dates with more caution.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mb-4" aria-labelledby="method-heading">
+        <div class="card-body">
+          <h2 id="method-heading" class="card-title h5 mb-3">How the figures are chosen</h2>
+          <ul>
+            <li><strong>Manufacturer first.</strong> For branded products the figure comes from the brand's own
+              nutrition or product pages. Where the brand publishes nothing usable, the drink is left out rather
+              than padded with a guess.</li>
+            <li><strong>USDA for generic drinks.</strong> Brewed coffee, espresso, tea and similar unbranded drinks
+              use <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>
+              reference values. Real cups vary with preparation, and each drink page says so where it matters.</li>
+            <li><strong>Labels for medicines and supplements.</strong> Caffeine tablets, combination painkillers and
+              pre-workout powders use the official drug facts label or the maker's stated figure.</li>
+            <li><strong>Ranges stay ranges.</strong> Where caffeine content is naturally variable - decaf coffee,
+              chocolate, some chain drinks - the published low and high are both kept. No invented averages.</li>
+            <li><strong>Every record is dated.</strong> Sources are re-checked over time; the changelog below records
+              what changed and when.</li>
+          </ul>
+          <p class="small text-muted mb-0">Something wrong or missing? Email
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a> with the product and the source document - the most
+            recent addition to the database arrived exactly that way.</p>
+        </div>
+      </section>
+
+      <section class="card mb-4" aria-labelledby="license-heading">
+        <div class="card-body">
+          <h2 id="license-heading" class="card-title h5 mb-3">Licence and attribution</h2>
+          <p>The dataset is released under
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons
+            Attribution 4.0 (CC BY 4.0)</a>. You can copy it, redistribute it and build on it, commercially or not,
+            as long as you credit CaffCalc and link back.</p>
+          <p>When you reuse the figures, include a line like:</p>
+          <pre class="bg-light border rounded p-3 small" style="white-space: pre-wrap;">Caffeine figures from the CaffCalc caffeine database (https://caffcalc.com/data/), CC BY 4.0.</pre>
+          <p class="mb-0">Suggested citation for articles and research: Ushakovsky, Ivan. "CaffCalc caffeine content
+            database." CaffCalc, dataset of {{ latest_check.verified | date: "%-d %B %Y" }}.
+            https://caffcalc.com/data/</p>
+        </div>
+      </section>
+
+      <section class="card mb-4" aria-labelledby="changelog-heading">
+        <div class="card-body">
+          <h2 id="changelog-heading" class="card-title h5 mb-3">Changelog</h2>
+          <div class="table-content">
+            <table class="table table-sm align-middle mb-0">
+              <thead class="table-light">
+                <tr><th scope="col" style="width: 8rem">Date</th><th scope="col">What changed</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>15 Dec 2026</td><td>Added Cyclone Focus Pouches after the maker asked to be included, with figures verified against the brand's published data.</td></tr>
+                <tr><td>14 Dec 2026</td><td>New pre-workout category: 7 powders with maker-verified caffeine figures.</td></tr>
+                <tr><td>11 Dec 2026</td><td>New caffeine pouch category: 7 brands. JSON and CSV exports published for the first time, alongside <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>.</td></tr>
+                <tr><td>10 Dec 2026</td><td>Added 8 high-volume drinks, including Mountain Dew variants and Prime Energy.</td></tr>
+                <tr><td>4 Nov 2026</td><td>Added the Coca-Cola 500 ml bottle size.</td></tr>
+                <tr><td>19 Sep 2026</td><td>Database first published: sourced figures begin powering the calculator and the drink pages.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mb-4" aria-labelledby="more-heading">
+        <div class="card-body">
+          <h2 id="more-heading" class="card-title h5 mb-3">Use the data without downloading it</h2>
+          <ul class="mb-0">
+            <li><a href="{{ '/caffeine-in/' | relative_url }}">Browse the caffeine in drinks index</a> - every record
+              with its source, grouped by category.</li>
+            <li><a href="{{ '/embed/' | relative_url }}">Embed the calculator on your own site</a> - free, with
+              automatic resizing, no signup.</li>
+            <li>Building an AI assistant? <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> documents these same
+              endpoints in machine-readable form.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>

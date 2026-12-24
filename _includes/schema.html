@@ -149,3 +149,53 @@
 }
 </script>
 {%- endif %}
+
+{%- comment -%} Dataset markup for the open-data hub (Google Dataset Search eligible) {%- endcomment -%}
+{%- if page.url == '/data/' %}
+{%- assign ds_sorted = site.data.beverages | sort: "verified" -%}
+{%- assign ds_latest = ds_sorted | last -%}
+{%- assign ds_servings = 0 -%}
+{%- for bev in site.data.beverages -%}
+  {%- assign ds_servings = ds_servings | plus: bev.servings.size -%}
+{%- endfor -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "CaffCalc caffeine content database",
+  "description": {{ "Caffeine content of " | append: site.data.beverages.size | append: " drinks, foods and tablets across " | append: ds_servings | append: " listed servings. Every figure carries its source and the date it was last checked." | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "dateModified": {{ ds_latest.verified | date: "%Y-%m-%d" | jsonify }},
+  "creator": {
+    "@type": "Person",
+    "@id": {{ person_id | jsonify }},
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ site.author.url | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title_short | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "logo": { "@type": "ImageObject", "url": {{ '/assets/images/image.svg' | absolute_url | jsonify }} }
+  },
+  "keywords": ["caffeine", "caffeine content", "coffee", "energy drinks", "tea", "soda", "drink nutrition"],
+  "variableMeasured": "caffeine content (mg per serving)",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "beverages.json",
+      "encodingFormat": "application/json",
+      "contentUrl": {{ '/data/beverages.json' | absolute_url | jsonify }}
+    },
+    {
+      "@type": "DataDownload",
+      "name": "beverages.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": {{ '/data/beverages.csv' | absolute_url | jsonify }}
+    }
+  ]
+}
+</script>
+{%- endif %}
