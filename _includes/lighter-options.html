@@ -1,0 +1,81 @@
+{%- comment -%}
+  "Lighter options" swap strip for a drink page: up to 3 drinks from the same
+  group (energy shots count as energy drinks, medicines as tablets) with
+  strictly less caffeine in the default serving, same brand first, then
+  closest in mg — the easiest swaps first. Rendered only when the drink
+  carries a meaningful dose and at least one candidate cuts it by a quarter.
+  Usage: include lighter-options.html bev=bev
+{%- endcomment -%}
+{%- assign this = include.bev -%}
+{%- assign group_map = "energy-shot:energy-drink|medicine:supplement" | split: "|" -%}
+{%- assign this_group = this.category -%}
+{%- for pair in group_map -%}{%- assign p = pair | split: ":" -%}{%- if p[0] == this.category -%}{%- assign this_group = p[1] -%}{%- endif -%}{%- endfor -%}
+{%- assign this_serving = this.servings | where: "default", true | first | default: this.servings.first -%}
+{%- assign this_mg = this_serving.caffeine_mg | default: this_serving.caffeine_mg_high | default: 0 -%}
+{%- assign this_brand = this.brand | default: "-" -%}
+
+{%- if this_mg >= 80 -%}
+{%- comment -%} Sortable keys: "mg|slug" zero-padded; less caffeine only, so the
+    key sorts biggest-first when flipped. Liquid sorts ascending, so invert by
+    subtracting from a constant. {%- endcomment -%}
+{%- assign brand_keys = '' -%}
+{%- assign other_keys = '' -%}
+{%- for other in site.data.beverages -%}
+  {%- if other.slug == this.slug -%}{%- continue -%}{%- endif -%}
+  {%- assign other_group = other.category -%}
+  {%- for pair in group_map -%}{%- assign p = pair | split: ":" -%}{%- if p[0] == other.category -%}{%- assign other_group = p[1] -%}{%- endif -%}{%- endfor -%}
+  {%- if other_group != this_group -%}{%- continue -%}{%- endif -%}
+  {%- assign other_page = site.caffeine_in | where: "slug", other.slug | first -%}
+  {%- unless other_page -%}{%- continue -%}{%- endunless -%}
+  {%- assign s = other.servings | where: "default", true | first | default: other.servings.first -%}
+  {%- assign mg = s.caffeine_mg | default: s.caffeine_mg_high | default: 0 -%}
+  {%- assign cut_share = this_mg | minus: mg | times: 100.0 | divided_by: this_mg -%}
+  {%- if cut_share < 20 -%}{%- continue -%}{%- endif -%}
+  {%- assign inv = 99999 | minus: mg -%}
+  {%- assign key = inv | append: '|' | append: other.slug | append: ',' -%}
+  {%- assign other_brand = other.brand | default: "-" -%}
+  {%- if other_brand == this_brand -%}
+    {%- assign brand_keys = brand_keys | append: key -%}
+  {%- else -%}
+    {%- assign other_keys = other_keys | append: key -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign brand_sorted = brand_keys | split: ',' | sort -%}
+{%- assign other_sorted = other_keys | split: ',' | sort -%}
+{%- assign picked_slugs = '' -%}
+{%- assign picked_count = 0 -%}
+{%- for key in brand_sorted -%}
+  {%- if picked_count >= 3 -%}{%- break -%}{%- endif -%}
+  {%- assign slug = key | split: '|' | last -%}
+  {%- assign picked_slugs = picked_slugs | append: slug | append: ',' -%}
+  {%- assign picked_count = picked_count | plus: 1 -%}
+{%- endfor -%}
+{%- for key in other_sorted -%}
+  {%- if picked_count >= 3 -%}{%- break -%}{%- endif -%}
+  {%- assign slug = key | split: '|' | last -%}
+  {%- unless picked_slugs contains slug -%}
+    {%- assign picked_slugs = picked_slugs | append: slug | append: ',' -%}
+    {%- assign picked_count = picked_count | plus: 1 -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign picked = picked_slugs | split: ',' -%}
+{%- if picked.size > 0 and picked[0] != '' -%}
+{%- assign first_slug = picked[0] -%}
+{%- assign first_bev = site.data.beverages | where: "slug", first_slug | first -%}
+{%- assign first_serving = first_bev.servings | where: "default", true | first | default: first_bev.servings.first -%}
+{%- assign first_mg = first_serving.caffeine_mg | default: first_serving.caffeine_mg_high | default: 0 -%}
+{%- assign best_cut = this_mg | minus: first_mg | times: 100.0 | divided_by: this_mg | round -%}
+{%- if best_cut >= 20 -%}
+<p class="small mt-2 mb-0">Looking for less caffeine?   {% for slug in picked limit: 3 -%}
+    {%- if slug == '' -%}{%- continue -%}{%- endif -%}
+    {%- assign alt = site.data.beverages | where: "slug", slug | first -%}
+    {%- assign alt_serving = alt.servings | where: "default", true | first | default: alt.servings.first -%}
+    {%- assign alt_mg = alt_serving.caffeine_mg | default: alt_serving.caffeine_mg_high | default: 0 -%}
+    {%- assign cut = this_mg | minus: alt_mg | times: 100.0 | divided_by: this_mg | round -%}
+  <a href="{{ '/caffeine-in/' | append: slug | append: '/' | relative_url }}">{{ alt.product }}</a>
+  ({{ alt_mg }} mg, {{ cut }}% less){%- unless forloop.last -%}, {% endunless -%}
+  {%- endfor -%}
+</p>
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}
