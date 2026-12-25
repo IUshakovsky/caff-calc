@@ -3,7 +3,7 @@ layout: page
 title: "Caffeine Half-Life Calculator"
 seo_title: "Caffeine Half-Life Calculator: How Much Is Left at Bedtime?"
 subtitle: "How much caffeine is still in your system at bedtime, and when to have your last one"
-description: "Pick a drink and when you had it: see how much caffeine is left at bedtime on a decay curve, and the latest time to have it. Every figure sourced."
+description: "Add every drink of the day and see how much caffeine is left in your system at bedtime on a decay curve, plus the latest time for your last one. Every figure sourced."
 permalink: /half-life/
 wide: true
 web_app_name: "CaffCalc Caffeine Half-Life Calculator"
@@ -39,22 +39,23 @@ faq:
           <span id="hl-tool-heading">What's left at bedtime</span>
         </div>
 
-        <div class="row g-2 mb-2">
-          <div class="col-md-5">
-            <label for="hlDrinkButton" class="form-label small">
+        <h2 class="h6 text-muted mb-2">Add what you drank, or plan to drink</h2>
+        <div class="row g-2 mb-2 align-items-end">
+          <div class="col-12 col-md-4">
+            <label for="hlpDrinkButton" class="form-label small">
               <i data-lucide="coffee" class="me-1 text-secondary" aria-hidden="true"></i>
               Drink
             </label>
             <div class="custom-select-container">
-              <button type="button" id="hlDrinkButton" class="form-select form-select-sm custom-select-button" disabled>
-                <span id="hlDrinkButtonText">Loading drinks&hellip;</span>
+              <button type="button" id="hlpDrinkButton" class="form-select form-select-sm custom-select-button" disabled>
+                <span id="hlpDrinkButtonText">Loading drinks&hellip;</span>
                 <i data-lucide="chevron-down" aria-hidden="true"></i>
               </button>
               <div class="custom-select-dropdown">
                 <div class="custom-select-search">
                   <input type="text" class="form-control form-control-sm" placeholder="Search..." aria-label="Search drinks">
                 </div>
-                <div id="hlDrinkOptions" class="custom-select-options"></div>
+                <div id="hlpDrinkOptions" class="custom-select-options"></div>
                 <select id="beverageData" hidden>
                   {%- for bev in site.data.beverages %}
                   <option value="{{ bev.slug }}" data-bev="{{ bev | jsonify | escape }}">{{ bev.product }}</option>
@@ -63,34 +64,47 @@ faq:
               </div>
             </div>
           </div>
-          <div class="col-9 col-md-5">
-            <label for="hlSizeButton" class="form-label small">
+          <div class="col-5 col-md-3">
+            <label for="hlpSizeButton" class="form-label small">
               <i data-lucide="ruler" class="me-1 text-secondary" aria-hidden="true"></i>
               Size
             </label>
             <div class="custom-select-container">
-              <button type="button" id="hlSizeButton" class="form-select form-select-sm custom-select-button" disabled>
-                <span id="hlSizeButtonText">Size</span>
+              <button type="button" id="hlpSizeButton" class="form-select form-select-sm custom-select-button" disabled>
+                <span id="hlpSizeButtonText">Size</span>
                 <i data-lucide="chevron-down" aria-hidden="true"></i>
               </button>
               <div class="custom-select-dropdown">
-                <div id="hlSizeOptions" class="custom-select-options"></div>
+                <div id="hlpSizeOptions" class="custom-select-options"></div>
               </div>
             </div>
           </div>
-          <div class="col-3 col-md-2">
-            <label for="hlQty" class="form-label small">
+          <div class="col-3 col-md-1">
+            <label for="hlpQty" class="form-label small">
               <i data-lucide="hash" class="text-secondary" aria-hidden="true"></i> Qty
             </label>
-            <input type="number" id="hlQty" class="form-control form-control-sm" value="1" min="1" max="10">
+            <input type="number" id="hlpQty" class="form-control form-control-sm" value="1" min="1" max="10">
           </div>
-          <div class="col-6 col-md-3">
-            <label for="hlTime" class="form-label small">
+          <div class="col-4 col-md-2">
+            <label for="hlpTime" class="form-label small">
               <i data-lucide="clock" class="me-1 text-secondary" aria-hidden="true"></i>
-              Had it at
+              Time
             </label>
-            <input type="time" id="hlTime" class="form-control form-control-sm" value="15:00">
+            <input type="time" id="hlpTime" class="form-control form-control-sm" value="15:00">
           </div>
+          <div class="col-12 col-md-2">
+            <button type="button" id="hlpAdd" class="btn btn-primary btn-sm w-100 hlp-add-btn">
+              <i data-lucide="plus" aria-hidden="true"></i> Add
+            </button>
+          </div>
+        </div>
+
+        <h2 class="h6 text-muted mb-1 mt-3">Your drinks</h2>
+        <div id="hlpList" class="hlp-list mb-2"></div>
+        <p class="small text-muted mb-2" id="hlpEmpty" hidden>No drinks yet — pick one above and it joins the plan.</p>
+
+        <h2 class="h6 text-muted mb-2 mt-3">Your night</h2>
+        <div class="row g-2 mb-2">
           <div class="col-6 col-md-3">
             <label for="hlBedtime" class="form-label small">
               <i data-lucide="moon" class="me-1 text-secondary" aria-hidden="true"></i>
@@ -145,25 +159,43 @@ faq:
           <p class="hl-figure mb-0" id="hlResultMg">&ndash;</p>
           <p class="mb-2" id="hlResultWhen"></p>
           <p class="small text-muted mb-2" id="hlResultDetail"></p>
+          <div class="hlp-stats mb-2">
+            <div class="hlp-stat">
+              <span class="hlp-stat-value" id="hlpNowMg">&ndash;</span>
+              <span class="hlp-stat-label">in your body now</span>
+            </div>
+            <div class="hlp-stat">
+              <span class="hlp-stat-value" id="hlpTotalMg">&ndash;</span>
+              <span class="hlp-stat-label">total across your drinks</span>
+            </div>
+          </div>
           <p class="mb-1" id="hlResultSleep"></p>
           <p class="mb-1"><strong id="hlResultCutoff"></strong></p>
           <p class="small text-muted mb-0" id="hlResultCutoffWhy"></p>
         </div>
 
         <figure class="hl-chart-wrap mt-3 mb-0">
-          <figcaption class="small text-muted mb-1">Caffeine remaining (mg) over time</figcaption>
+          <figcaption class="small text-muted mb-1">Caffeine in your system (mg) over time — every drink added up</figcaption>
           <svg id="hlChart" class="hl-chart" role="img" tabindex="0"></svg>
           <div id="hlTooltip" class="hl-tooltip" hidden>
             <span class="hl-tip-value"></span>
             <span class="hl-tip-label"></span>
           </div>
         </figure>
+        <ul class="hlp-contrib" id="hlpContrib"></ul>
+
+        <div class="hlp-share mt-2">
+          <button type="button" id="hlpShare" class="btn btn-outline-secondary btn-sm">
+            <i data-lucide="link" class="me-1" aria-hidden="true"></i>
+            <span id="hlpShareText">Copy a link to this plan</span>
+          </button>
+        </div>
 
         <details class="mt-2">
           <summary class="small">Show as a table</summary>
           <div class="table-content mt-2">
             <table class="table table-sm mb-0">
-              <thead class="table-light"><tr><th scope="col">Time</th><th scope="col">Caffeine left</th></tr></thead>
+              <thead class="table-light"><tr><th scope="col">Time</th><th scope="col">Caffeine in your system</th></tr></thead>
               <tbody id="hlTable"></tbody>
             </table>
           </div>
@@ -197,6 +229,10 @@ faq:
             overstates the level for the first hour or so; after the peak, the curve follows the same decay.</p>
           <p>A worked example: 200 mg at 3 pm on a 5-hour half-life. By 11 pm, 8 hours or 1.6 half-lives have
             passed, and about 66 mg remains. It takes until 1 am, two full half-lives, to reach 50 mg.</p>
+          <p>Every drink you add gets its own decay curve starting at the time you had it, and the chart adds them
+            up: the bold line is the total in your system, the thin lines each drink's share. That is what makes it
+            a caffeine-left-in-your-system calculator rather than a one-drink estimate — a morning coffee, an
+            afternoon cola and an evening energy drink all count toward what is left when you lie down.</p>
           <p class="mb-0">The default is 5 hours. The same review puts the average half-life in healthy adults at
             roughly 3 to 6 hours, and individual measurements from 2.3 to 9.9 hours. The slider spans that
             individual range; if you know caffeine stays with you for a long time, or wears off fast, move it
@@ -243,8 +279,10 @@ faq:
             when taken close to bedtime.</p>
           <p class="mb-0">The calculator gives the earlier of the two: six hours before bed, or the time your drink
             needs to fall below that EFSA level, which for a large coffee can be much longer. A drink that starts
-            below the level gets no cut-off, though light sleepers may still want one. It works one drink at a time;
-            to add up a whole day against your limit, use the
+            below the level gets no cut-off, though light sleepers may still want one. With several drinks in the
+            plan, the cut-off applies to the last one and counts what the earlier drinks still contribute at
+            bedtime: a cup that is harmless on its own can be too much on top of a caffeinated afternoon. To add up
+            a whole day against your limit, use the
             <a href="{{ '/' | relative_url }}">main caffeine calculator</a>, and see
             <a href="{{ '/caffeine-in/' | relative_url }}">caffeine in drinks</a> for every figure and its source.</p>
         </div>
@@ -307,3 +345,4 @@ faq:
 </div>
 
 <script src="{{ '/assets/js/half-life.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/half-life-planner.js' | relative_url }}" defer></script>

@@ -114,10 +114,16 @@ result 1.2 s after the last input, only once the visitor has changed something
 | Event | Parameter | Type | Allowed values | Fires when | Frequency | Where |
 |---|---|---|---|---|---|---|
 | `hl_start` | `entry_point` | string | `blog` \| `drinks` \| `home` \| `direct` | First click on a button or beverage option, or first `input`/`change` inside `.half-life-tool`. | Once per page load | `analytics-events.js`, "Half-life calculator start" |
-| `hl_complete` | `drink` | string | The `slug` from `_data/beverages.yml` | 1.2 s after the visitor's last input, with the result that was on screen | Every settled result | `half-life.js`, `scheduleTrack()` |
-| | `dose_mg` | number | Integer mg for the selected size × quantity | | | |
+| `hl_complete` | `drink` | string | The `slug` from `_data/beverages.yml`, or `multiple` when the plan has several drinks | 1.2 s after the visitor's last input, with the result that was on screen | Every settled result | `half-life-planner.js`, `scheduleTrack()` |
+| | `drinks_count` | number | How many drinks are in the plan | | | |
+| | `dose_mg` | number | Integer mg summed across all drinks in the plan | | | |
 | | `bedtime_mg` | number | Integer mg remaining at bedtime | | | |
 | | `sleep_status` | string | `above` \| `below` the sleep threshold (100 mg, or 1.4 mg/kg when weight is entered). Weight itself is never sent. | | | |
+| `hl_share_click` | `drinks_count` | number | How many drinks were in the shared plan | Click on "Copy a link to this plan" that successfully reaches the clipboard | Every time | `half-life-planner.js`, `copyLink()` |
+
+The single-drink embed at `/embed/half-life/` keeps the old instrumentation in
+`half-life.js`: same `hl_complete` parameters minus `drinks_count`, no share
+event.
 
 ### Curfew calculator (`/caffeine-curfew/`)
 

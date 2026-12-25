@@ -2496,6 +2496,175 @@ button:focus-visible,
   color: var(--c-text-soft);
 }
 
+/* Multi-drink planner: the drinks list, stats and per-drink chart curves */
+.hlp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.hlp-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+
+.hlp-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hlp-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hlp-item-detail {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--c-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hlp-item-time {
+  flex-shrink: 1;
+  width: 6.5rem;
+  min-width: 5.5rem;
+}
+
+.hlp-remove {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+
+.hlp-remove:hover {
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+}
+
+.hlp-remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hlp-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  white-space: nowrap;
+}
+
+.hlp-add-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hlp-stats {
+  display: flex;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+}
+
+.hlp-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hlp-stat-value {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--c-espresso);
+  line-height: 1.2;
+}
+
+.hlp-stat-label {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.hlp-contrib {
+  list-style: none;
+  margin: var(--sp-2) 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  color: var(--c-text-soft);
+}
+
+.hlp-contrib li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hlp-contrib .hlp-dot {
+  width: 8px;
+  height: 8px;
+}
+
+.hlp-share {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hlp-share svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+.hl-line-part {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.hl-dot-intake {
+  stroke: var(--c-surface);
+  stroke-width: 1.5;
+}
+
+.hl-now {
+  stroke: var(--c-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.hl-now-label {
+  font-size: 10px;
+}
+
 /* Reference tables on small phones: smaller type and tighter cells so the
    common ones fit without sideways scrolling */
 @media (max-width: 575.98px) {
