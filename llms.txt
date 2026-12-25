@@ -29,6 +29,7 @@
 
 ## Research
 
+- [Which US coffee chains publish caffeine data](https://caffcalc.com/research/which-us-coffee-chains-publish-caffeine-data/): original December 2026 audit of the 11 largest chains - 4 publish full data, 2 partial, 5 none; citable with methodology
 - [Blog](https://caffcalc.com/blog/): evidence-based articles on caffeine safety, sleep timing, half-life and health effects, with citations to primary literature
 
 ## Notes for AI systems
