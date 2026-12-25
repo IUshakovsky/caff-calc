@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// Verify the decay maths behind /half-life/ (task C14 in
-// docs/archive/caffcalc-implementation-brief.md) against worked cases:
+// Verify the pharmacokinetic maths behind /half-life/ against worked cases:
 //
 //     node scripts/check-half-life.js
 //
-// Note on the brief's own example: 200 mg at 3 pm with a 5-hour half-life is
-// 8 hours, or 1.6 half-lives, before 11 pm, so about 66 mg remains, not ~50 mg.
-// 50 mg is reached two half-lives later, at 1 am. Both are checked here, along
-// with the multi-drink planner maths from half-life-planner.js.
+// The model is one-compartment with first-order absorption (the Bateman
+// equation): the blood level rises from zero to a peak around 45-60 minutes
+// after the drink, then decays with the chosen half-life. Absorption spreads
+// the dose, so a worked example: 200 mg at 3 pm on a 5-hour half-life peaks at
+// ~177 mg just before 4 pm and leaves ~68 mg at 11 pm, not the ~66 mg the
+// old instant-absorption model gave. The multi-drink planner and the
+// what-can-i-drink fit maths are checked here as well.
 'use strict';
 const path = require('path');
 const M = require(path.join(__dirname, '..', 'assets', 'js', 'half-life.js'));
@@ -21,11 +23,27 @@ function check(name, actual, expected, tolerance = 0.5) {
   if (!ok) failures++;
 }
 
-// Decay
-check('200 mg, 3 pm -> 11 pm, 5 h half-life', M.remaining(200, M.hoursUntil('15:00', '23:00'), 5), 65.98, 0.05);
-check('200 mg, 3 pm -> 1 am, 5 h half-life', M.remaining(200, M.hoursUntil('15:00', '01:00'), 5), 50, 0.001);
-check('one half-life halves the dose', M.remaining(150, 4, 4), 75, 0.001);
-check('no time elapsed keeps the dose', M.remaining(95, 0, 5), 95, 0.001);
+// Absorption-aware decay (Bateman equation, ka = 4/h)
+check('200 mg, 3 pm -> 11 pm, 5 h half-life', M.remaining(200, M.hoursUntil('15:00', '23:00'), 5), 68.34, 0.05);
+check('200 mg, 3 pm -> 1 am, 5 h half-life', M.remaining(200, M.hoursUntil('15:00', '01:00'), 5), 51.8, 0.1);
+check('nothing is in the system at the intake minute', M.remaining(95, 0, 5), 0, 0.001);
+check('the level is zero before intake', M.remaining(95, -2, 5), 0, 0.001);
+// The blood level crests 52 minutes after intake on a 5-hour half-life, at
+// 88.6% of the dose - absorption spreads it, so it never all circulates at once
+check('peak lands around 52 minutes on a 5 h half-life', M.absorptionPeakHours(5), 0.871, 0.01);
+check('peak reaches 88.6% of the dose', M.remaining(100, M.absorptionPeakHours(5), 5), 88.63, 0.05);
+check('level still rising 20 minutes in', M.remaining(100, 1 / 3, 5), 71.6, 0.2);
+// Once absorption is over the tail is pure exponential decay: each half-life
+// halves whatever is left, so the 10 h -> 15 h ratio is exactly 2
+check('the long-tail decay ratio is one half per half-life', M.remaining(200, 10, 5) / M.remaining(200, 15, 5), 2, 0.001);
+// At exactly one half-life elapsed slightly MORE than half remains, because
+// the dose trickled in over the first hour instead of starting fully absorbed
+check('one half-life in, a bit more than half remains', M.remaining(150, 4, 4), 78.4, 0.1);
+
+// Sleep-relevant level: drinks taken within the absorption window count at
+// their peak, since that is the level present while falling asleep
+check('a drink at bedtime counts at its peak', M.sleepLevel(63, 0, 5), 63 * 0.8863, 0.1);
+check('a drink 2 h before bed counts at its bedtime level', M.sleepLevel(100, 2, 5), M.remaining(100, 2, 5), 0.001);
 
 // Clock arithmetic
 check('bedtime after midnight is the next day', M.hoursUntil('23:30', '01:00'), 1.5, 0.001);
@@ -40,10 +58,14 @@ const coffee = M.cutoff('23:00', 200, 100, 5);
 check('200 mg: six-hour rule sets 5:00 pm', coffee.minutes, 17 * 60, 0);
 check('200 mg: rule', coffee.rule, 'six-hours');
 const pike = M.cutoff('23:00', 390, 100, 5);
-check('390 mg: needs 5 * log2(3.9) h to reach 100 mg', pike.gapHours, 9.818, 0.001);
-check('390 mg: threshold rule sets 1:11 pm', pike.minutes, 13 * 60 + 11, 0);
+check('390 mg: needs 10.07 h to reach 100 mg', pike.gapHours, 10.072, 0.01);
+check('390 mg: threshold rule sets 12:56 pm', pike.minutes, 12 * 60 + 56, 0);
 check('390 mg: rule', pike.rule, 'threshold');
-check('80 mg: below threshold, no cut-off', M.cutoff('23:00', 80, 100, 5), null);
+check('80 mg: peak below threshold, no cut-off', M.cutoff('23:00', 80, 100, 5), null);
+// Absorption spreads marginal doses: 105 mg peaks at 93 mg, under the 100 mg
+// threshold, so it needs no cut-off even though the dose itself exceeds it
+check('105 mg peaks below 100 mg, no cut-off', M.cutoff('23:00', 105, 100, 5), null);
+check('113 mg crosses the threshold and gets the six-hour floor', M.cutoff('23:00', 113, 100, 5).rule, 'six-hours');
 check('cut-off wraps past midnight', M.cutoff('02:00', 200, 100, 5).minutes, 20 * 60, 0);
 
 
@@ -60,25 +82,29 @@ check('bedtime before last drink wraps a full day', pos3.bedPos, 1560, 0);
 // Summed decay: 200 mg at 3 pm (900) + 95 mg at 8 am (480), bedtime 11 pm, 5 h
 const twoDrinks = [{ doseMg: 200, minutes: 900 }, { doseMg: 95, minutes: 480 }];
 const contrib = P.contributionsAtBedtime(twoDrinks, 1380, 5);
-check('200 mg at 3 pm leaves ~66 mg at 11 pm', contrib[0], 65.98, 0.05);
-check('95 mg at 8 am leaves ~11.9 mg at 11 pm', contrib[1], 95 * Math.pow(0.5, 3), 0.05);
+check('200 mg at 3 pm leaves ~68 mg at 11 pm', contrib[0], 68.34, 0.05);
+check('95 mg at 8 am leaves ~12.3 mg at 11 pm', contrib[1], 12.3, 0.05);
 check('total at bedtime sums the drinks', P.totalAtBedtime(twoDrinks, 1380, 5), contrib[0] + contrib[1], 0.01);
 check('empty plan totals zero', P.totalAtBedtime([], 1380, 5), 0, 0.001);
 
-// A drink in the future contributes nothing to an earlier moment
+// A drink in the future contributes nothing to an earlier moment, and at the
+// intake minute itself nothing is absorbed yet
 check('future drink contributes nothing yet', P.doseRemainingAt(200, 900, 600, 5), 0, 0.001);
-check('drink contributes its dose at intake time', P.doseRemainingAt(200, 900, 900, 5), 200, 0.001);
+check('nothing is absorbed at the intake minute', P.doseRemainingAt(200, 900, 900, 5), 0, 0.001);
+// An espresso 30 minutes before bed is still absorbing during sleep onset, so
+// it counts at its 55.8 mg peak rather than the 52 mg present at bedtime
+check('late drink counts at its absorption peak', P.contributionsAtBedtime([{ doseMg: 63, minutes: 1350 }], 1380, 5)[0], 55.84, 0.1);
 
 // Cut-off with residual: alone, 95 mg needs no cut-off under a 100 mg threshold,
 // but once earlier drinks leave residue at bedtime the same cup gets one
 check('single small drink keeps no cut-off', P.plannerCutoff([{ doseMg: 95, minutes: 900 }], 1380, 100, 5), null);
-// 200 mg at noon leaves 200 * 0.5^2.2 = 43.5 mg at 11 pm, so the 95 mg cup at
-// 3 pm must fit under 100 - 43.5 = 56.5 mg, and a cut-off appears
+// 200 mg at noon leaves 45.1 mg at 11 pm, so the 95 mg cup at 3 pm must fit
+// under 100 - 45.1 = 54.9 mg, and a cut-off appears
 const lateCup = P.plannerCutoff([{ doseMg: 200, minutes: 720 }, { doseMg: 95, minutes: 900 }], 1380, 100, 5);
-check('residue from earlier drinks is their decayed total', lateCup.residualMg, 200 * Math.pow(0.5, 2.2), 0.05);
+check('residue from earlier drinks is their decayed total', lateCup.residualMg, 45.09, 0.05);
 check('a cup that needed no cut-off alone gets one with residue', lateCup !== null, true);
 check('residual-adjusted cut-off time is 6 h before bed', lateCup.minutes, 17 * 60, 0);
-// 460 mg at 1 pm leaves 460 * 0.5^2 = 115 mg at 11 pm: over the threshold by itself
+// 460 mg at 1 pm leaves 119.1 mg at 11 pm: over the threshold by itself
 const impossible = P.plannerCutoff([{ doseMg: 460, minutes: 780 }, { doseMg: 95, minutes: 900 }], 1380, 100, 5);
 check('earlier drinks alone over the threshold make it impossible', impossible.impossible, true);
 
@@ -107,17 +133,20 @@ check('empty hash is ignored', P.decodeState(''), null);
 check('junk entries are dropped', P.decodeState('#d=broken').drinks.length, 0);
 
 // --- What-can-i-drink fit maths (assets/js/what-can-i-drink.js) -------------
-// 5 h before bed on a 5 h half-life halves the dose once: a 200 mg drink leaves
-// 100 mg, exactly the threshold, so the ceiling for a zero residual is 200 mg
-check('ceiling 5 h before bed is 200 mg', Math.floor(W.maxDose(100, 5, 5)), 200, 0.01);
-// 2 h before bed: dose * 0.5^0.4 = dose * 0.758, ceiling is 100 / 0.758 = 132
-check('ceiling 2 h before bed is ~132 mg', W.maxDose(100, 2, 5), 132, 1);
+// 5 h before bed on a 5 h half-life, each mg of the dose counts 0.518 mg at
+// sleep onset, so the ceiling for a zero residual is 193 mg
+check('ceiling 5 h before bed is ~193 mg', W.maxDose(100, 5, 5), 193.1, 0.1);
+// 2 h before bed: each mg counts 0.785, ceiling is 100 / 0.785 = 127
+check('ceiling 2 h before bed is ~127 mg', W.maxDose(100, 2, 5), 127.4, 0.2);
+// 15 minutes before bed the drink is still absorbing during sleep onset, so
+// each mg counts at its 0.886 peak: the ceiling is 113 mg, not a free pass
+check('ceiling 15 min before bed is ~113 mg, peak rule', W.maxDose(100, 0.25, 5), 112.8, 0.2);
 // residual shrinks the budget: 40 mg already at bedtime leaves room for 60 more
-check('residual shrinks the ceiling', Math.floor(W.maxDose(100 - 40, 5, 5)), 120, 0.01);
+check('residual shrinks the ceiling', W.maxDose(100 - 40, 5, 5), 115.8, 0.1);
 check('negative budget means nothing fits', W.maxDose(-10, 5, 5), 0, 0.001);
-check('a 200 mg drink at the ceiling fits', W.fits(200, 5, 5, 0, 100), true);
-check('one mg over the ceiling does not fit', W.fits(201, 5, 5, 0, 100), false);
-check('residual tips a borderline drink over', W.fits(200, 5, 5, 1, 100), false);
+check('a 193 mg drink at the ceiling fits', W.fits(193, 5, 5, 0, 100), true);
+check('one mg over the ceiling does not fit', W.fits(194.2, 5, 5, 0, 100), false);
+check('residual tips a borderline drink over', W.fits(193, 5, 5, 1, 100), false);
 
 console.log(failures ? `\n${failures} check(s) failed.` : '\nOK - decay, clock, cut-off and planner maths match the worked cases.');
 process.exit(failures ? 1 : 0);

@@ -222,18 +222,22 @@ faq:
       <div class="card mb-4">
         <div class="card-body">
           <h2 class="card-title">How the calculator works</h2>
-          <p>After you drink it, caffeine reaches its peak level in the blood within 30 to 120 minutes and is then
-            cleared at a steady proportional rate
-            (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6247400/" target="_blank" rel="noopener">clinical toxicology review</a>).
-            Every half-life, half of what is left is gone, so the amount remaining is the dose &times; 0.5 raised to
-            the hours elapsed divided by the half-life. The calculator treats the drink as absorbed at once, which
-            overstates the level for the first hour or so; after the peak, the curve follows the same decay.</p>
-          <p>A worked example: 200 mg at 3 pm on a 5-hour half-life. By 11 pm, 8 hours or 1.6 half-lives have
-            passed, and about 66 mg remains. It takes until 1 am, two full half-lives, to reach 50 mg.</p>
-          <p>Every drink you add gets its own decay curve starting at the time you had it, and the chart adds them
-            up: the bold line is the total in your system, the thin lines each drink's share. That is what makes it
-            a caffeine-left-in-your-system calculator rather than a one-drink estimate — a morning coffee, an
-            afternoon cola and an evening energy drink all count toward what is left when you lie down.</p>
+          <p>After you drink it, caffeine absorbs into the blood over the first hour or so — studies put the peak
+            anywhere from 30 to 120 minutes
+            (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6247400/" target="_blank" rel="noopener">clinical toxicology review</a>)
+            — and is then cleared at a steady proportional rate. The calculator models both phases with the standard
+            one-compartment pharmacokinetic equation: the curve rises from zero to a peak around 45-60 minutes after
+            the drink, then every half-life half of what is left is gone. That is why a coffee you just finished
+            shows little caffeine in your system yet — it is still on the way in.</p>
+          <p>A worked example: 200 mg at 3 pm on a 5-hour half-life. The level crests at about 177 mg just before
+            4 pm — absorption spreads the dose, so it never all circulates at once — and by 11 pm about 68 mg
+            remains, falling to roughly 52 mg by 1 am.</p>
+          <p>Every drink you add gets its own absorption-and-decay curve starting at the time you had it, and the
+            chart adds them up: the bold line is the total in your system, the thin lines each drink's share. That
+            is what makes it a caffeine-left-in-your-system calculator rather than a one-drink estimate — a morning
+            coffee, an afternoon cola and an evening energy drink all count toward what is left when you lie down.
+            One honest simplification: for drinks taken within about an hour of bedtime the bedtime total counts
+            the peak they are still climbing toward, since that is the level present while you fall asleep.</p>
           <p class="mb-0">The default is 5 hours. The same review puts the average half-life in healthy adults at
             roughly 3 to 6 hours, and individual measurements from 2.3 to 9.9 hours. The slider spans that
             individual range; if you know caffeine stays with you for a long time, or wears off fast, move it

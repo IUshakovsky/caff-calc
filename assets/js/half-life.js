@@ -1,9 +1,11 @@
 // Caffeine half-life calculator (task C14), /half-life/.
 //
-// Model: the dose is treated as absorbed at once and cleared by first-order
-// (exponential) decay, remaining = dose * 0.5^(hours / halfLife). The pure
-// functions are exported for Node so scripts/check-half-life.js can verify the
-// maths without a browser.
+// Model: one-compartment pharmacokinetics with first-order absorption and
+// elimination (the Bateman equation). The level in the system t hours after a
+// dose is dose * ka/(ka-ke) * (e^(-ke*t) - e^(-ka*t)), so the curve rises for
+// the first hour instead of assuming the drink is absorbed at once, then
+// decays with the chosen half-life. The pure functions are exported for Node
+// so scripts/check-half-life.js can verify the maths without a browser.
 (function (root) {
   'use strict';
 
@@ -13,9 +15,34 @@
   var SLEEP_MG_DEFAULT = 100;
   // Drake et al. 2013: refrain from substantial caffeine for at least 6 h before bed
   var MIN_GAP_HOURS = 6;
+  // First-order absorption rate constant, per hour. Oral caffeine absorbs fast:
+  // plasma peaks land around 40-60 minutes across the half-life range with this
+  // value, matching the 30-120 minute window pharmacokinetic studies report.
+  var KA = 4.0;
 
+  function eliminationKe(halfLife) {
+    return Math.LN2 / halfLife;
+  }
+
+  // Hours after intake when the blood level crests, for this half-life.
+  function absorptionPeakHours(halfLife) {
+    var ke = eliminationKe(halfLife);
+    return Math.log(KA / ke) / (KA - ke);
+  }
+
+  // Bateman equation: milligrams in the system hours after the dose. Zero at
+  // intake, rising to the peak, then exponential decay with the half-life.
   function remaining(doseMg, hours, halfLife) {
-    return doseMg * Math.pow(0.5, hours / halfLife);
+    if (hours <= 0) return 0;
+    var ke = eliminationKe(halfLife);
+    return doseMg * (KA / (KA - ke)) * (Math.exp(-ke * hours) - Math.exp(-KA * hours));
+  }
+
+  // What a dose does to sleep is not the level at the bedtime instant: a drink
+  // taken shortly before bed is still absorbing while its victim falls asleep,
+  // so for gaps shorter than the absorption peak the peak level is what counts.
+  function sleepLevel(doseMg, gapHours, halfLife) {
+    return remaining(doseMg, Math.max(gapHours, absorptionPeakHours(halfLife)), halfLife);
   }
 
   // Minutes since midnight from "HH:MM"
@@ -34,16 +61,30 @@
     return weightKg > 0 ? SLEEP_MG_PER_KG * weightKg : SLEEP_MG_DEFAULT;
   }
 
+  // Hours after intake until the level drops back below the threshold on the
+  // way down. No closed form exists for the descending limb of the Bateman
+  // equation, so this inverts it by bisection. Zero when even the peak never
+  // reaches the threshold - absorption spreads the dose, so a drink slightly
+  // above the threshold on paper can genuinely stay under it in the blood.
   function hoursToFallBelow(doseMg, thresholdMg, halfLife) {
-    return doseMg <= thresholdMg ? 0 : halfLife * Math.log2(doseMg / thresholdMg);
+    if (doseMg <= 0) return 0;
+    var peak = absorptionPeakHours(halfLife);
+    if (remaining(doseMg, peak, halfLife) <= thresholdMg) return 0;
+    var lo = peak, hi = Math.max(peak * 2, halfLife * 20);
+    while (remaining(doseMg, hi, halfLife) > thresholdMg) hi *= 2;
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      if (remaining(doseMg, mid, halfLife) > thresholdMg) lo = mid; else hi = mid;
+    }
+    return (lo + hi) / 2;
   }
 
   // Latest clock time (minutes since midnight) to have this dose before bed:
   // the earlier of Drake's 6-hour gap and the time the dose needs to fall below
-  // the sleep threshold. Doses already below the threshold get no cut-off.
+  // the sleep threshold. Doses whose peak stays under the threshold get no cut-off.
   function cutoff(bedtimeHHMM, doseMg, thresholdMg, halfLife) {
-    if (doseMg <= thresholdMg) return null;
     var decayHours = hoursToFallBelow(doseMg, thresholdMg, halfLife);
+    if (decayHours <= 0) return null;
     var gapHours = Math.max(MIN_GAP_HOURS, decayHours);
     return {
       minutes: ((toMinutes(bedtimeHHMM) - Math.round(gapHours * 60)) % 1440 + 1440) % 1440,
@@ -54,11 +95,14 @@
 
   var model = {
     remaining: remaining,
+    sleepLevel: sleepLevel,
+    absorptionPeakHours: absorptionPeakHours,
     toMinutes: toMinutes,
     hoursUntil: hoursUntil,
     sleepThreshold: sleepThreshold,
     hoursToFallBelow: hoursToFallBelow,
     cutoff: cutoff,
+    KA: KA,
     SLEEP_MG_DEFAULT: SLEEP_MG_DEFAULT,
     MIN_GAP_HOURS: MIN_GAP_HOURS
   };
@@ -168,7 +212,7 @@
     clearTimeout(trackTimer);
     trackTimer = setTimeout(function () {
       var i = inputs();
-      var left = M.remaining(i.dose, M.hoursUntil(i.time, i.bedtime), i.halfLife);
+      var left = M.sleepLevel(i.dose, M.hoursUntil(i.time, i.bedtime), i.halfLife);
       var threshold = M.sleepThreshold(i.weightKg);
       if (typeof trackEvent === 'function') {
         trackEvent('hl_complete', {
@@ -185,7 +229,9 @@
     if (!selected.slug) return;
     var i = inputs();
     var hours = M.hoursUntil(i.time, i.bedtime);
-    var left = M.remaining(i.dose, hours, i.halfLife);
+    // Sleep-relevant level: for drinks taken within the absorption window the
+    // peak is what the drinker falls asleep with, not the near-zero bedtime instant
+    var left = M.sleepLevel(i.dose, hours, i.halfLife);
     var threshold = M.sleepThreshold(i.weightKg);
     var cut = M.cutoff(i.bedtime, i.dose, threshold, i.halfLife);
     var bedMinutes = M.toMinutes(i.bedtime);
@@ -199,6 +245,7 @@
       Math.round(left / i.dose * 100) + '% of the ' + i.dose + ' mg you had at ' +
       clock(M.toMinutes(i.time)) + ', ' + hoursText(hours) + ' earlier, on ' + (/^8/.test(String(i.halfLife)) ? 'an ' : 'a ') +
       i.halfLife + '-hour half-life.' +
+      (hours < M.absorptionPeakHours(i.halfLife) ? ' Still absorbing - that is the peak level you will be falling asleep with.' : '') +
       (i.ranged ? ' The dose counts the top of the published range.' : '');
 
     var basis = i.weightKg > 0
@@ -222,7 +269,7 @@
       els.resultCutoffWhy.textContent = '';
     } else {
       els.resultCutoff.textContent = 'No cut-off needed for this drink.';
-      els.resultCutoffWhy.textContent = 'At ' + i.dose + ' mg it is already below ' + Math.round(threshold) +
+      els.resultCutoffWhy.textContent = 'At ' + i.dose + ' mg its peak stays below ' + Math.round(threshold) +
         ' mg, the dose EFSA flags for sleep. Sensitive sleepers may still want a gap.';
     }
 

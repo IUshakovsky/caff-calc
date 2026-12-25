@@ -1,12 +1,13 @@
 // Caffeine curfew calculator: reverse half-life logic. Given bedtime and dose,
-// when is the latest you can finish the drink. Pure math mirrors the half-life
-// model: gap = max(6h, halfLife * log2(dose / threshold)), cutoff = bedtime - gap.
-// Self-contained; uses the shared custom-dropdown helpers from script.js
+// when is the latest you can finish the drink. The maths comes from the shared
+// absorption-aware model in half-life.js (window.CaffHalfLife, loaded ahead of
+// this file); the dropdown helpers come from script.js
 // (renderSizeOptions, renderBeverageOptions, initSelectDropdown).
 (function () {
   'use strict';
   if (typeof document === 'undefined') return;
 
+  var M = window.CaffHalfLife;
   var SLEEP_MG_DEFAULT = 100;
   var SLEEP_MG_PER_KG = 1.4;
   var MIN_GAP_HOURS = 6;
@@ -48,7 +49,16 @@
     var hl = Number(els.halfLife.value);
     var threshold = thresholdMg();
     var bedtime = parseHHMM(els.bedtime.value);
-    var decay = dose <= threshold ? 0 : hl * (Math.log(dose / threshold) / Math.log(2));
+    var decay = M.hoursToFallBelow(dose, threshold, hl);
+    if (decay <= 0) {
+      // Even at its absorption peak this dose stays under the threshold
+      els.cutoffTime.textContent = 'any time';
+      els.bedtimeEcho.textContent = clock(bedtime);
+      els.detail.textContent = 'At ' + Math.round(dose) + ' mg the dose peaks below ' + Math.round(threshold) + ' mg in your system, under the level EFSA links to sleep disturbance - no cut-off needed. The six-hour habit is still a reasonable buffer if sleep matters tonight.';
+      els.result.classList.remove('d-none');
+      scheduleTrack(dose, 'no-cutoff');
+      return;
+    }
     var gap = Math.max(MIN_GAP_HOURS, decay);
     var rule = decay > MIN_GAP_HOURS ? 'threshold' : 'six-hours';
     var cutoffMin = bedtime - gap * 60;
@@ -56,7 +66,7 @@
     els.cutoffTime.textContent = clock(cutoffMin);
     els.bedtimeEcho.textContent = clock(bedtime);
 
-    var remainingAtBed = dose * Math.pow(0.5, Math.max(0, (bedtime - cutoffMin) / 60) / hl);
+    var remainingAtBed = M.remaining(dose, Math.max(0, (bedtime - cutoffMin) / 60), hl);
     els.detail.textContent = rule === 'six-hours'
       ? 'The six-hour rule governs here: at ' + Math.round(dose) + ' mg the dose is modest enough that the Drake et al. six-hour minimum is what matters. About ' + Math.round(remainingAtBed) + ' mg would still be circulating at bedtime.'
       : 'Your dose needs ' + gap.toFixed(1).replace('.0', '') + ' hours to fall below ' + Math.round(threshold) + ' mg, the level EFSA links to sleep disturbance. Finish by ' + clock(cutoffMin) + ' and about ' + Math.round(threshold) + ' mg remains at bedtime.';

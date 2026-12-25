@@ -4,8 +4,10 @@
 // a half-life plan saved, the drinks already in it count toward the total,
 // which is the piece the competitors' version of this tool does not have.
 //
-// Fit rule, straight from the decay model: a dose taken gap hours before bed
-// leaves dose * 0.5^(gap/halfLife) at bedtime, and it fits when that plus the
+// Fit rule, straight from the absorption-aware model: a dose taken gap hours
+// before bed counts against the threshold at its sleep-relevant level - the
+// bedtime level, or the absorption peak for drinks taken so late that they are
+// still rising while their drinker falls asleep. It fits when that plus the
 // residual from earlier drinks stays under the sleep threshold.
 (function (root) {
   'use strict';
@@ -14,15 +16,16 @@
     ? require('./half-life.js')
     : root.CaffHalfLife;
 
-  // Milligrams a dose leaves at bedtime when taken gapHours before it.
+  // Milligrams a dose counts for at sleep onset when taken gapHours before bed.
   function bedtimeLeft(doseMg, gapHours, halfLife) {
-    return M.remaining(doseMg, gapHours, halfLife);
+    return M.sleepLevel(doseMg, gapHours, halfLife);
   }
 
   // The largest dose that keeps residual + remainder at or under the threshold.
+  // The sleep level is linear in the dose, so the inversion stays a division.
   function maxDose(budgetMg, gapHours, halfLife) {
     if (budgetMg <= 0) return 0;
-    return budgetMg / Math.pow(0.5, gapHours / halfLife);
+    return budgetMg / M.sleepLevel(1, gapHours, halfLife);
   }
 
   function fits(doseMg, gapHours, halfLife, residualMg, thresholdMg) {

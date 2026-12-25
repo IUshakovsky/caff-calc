@@ -40,20 +40,27 @@
     return { anchor: anchor, bedPos: bedPos };
   }
 
-  // entries: [{ doseMg, minutes }]. Milligrams of one drink left when the clock
-  // shows atMinutes on the linear timeline (a position from positions()).
+  // entries: [{ doseMg, minutes }]. Milligrams of one drink in the system when
+  // the clock shows atMinutes on the linear timeline (a position from
+  // positions()). At the intake minute itself this is zero - the drink is
+  // still being absorbed, which the curve in the chart shows honestly.
   function doseRemainingAt(doseMg, intakeMinutes, atMinutes, halfLife) {
     var elapsed = (atMinutes - intakeMinutes) / 60;
-    if (elapsed <= 0) return elapsed === 0 ? doseMg : 0;
+    if (elapsed <= 0) return 0;
     return M.remaining(doseMg, elapsed, halfLife);
   }
 
-  // Per-drink contributions at bedtime, same order as entries.
+  // Per-drink contributions at bedtime, same order as entries. These use the
+  // sleep-relevant level: a drink taken shortly before bed is still absorbing
+  // during sleep onset, so its peak - not its near-zero bedtime level - is
+  // what counts against the threshold.
   function contributionsAtBedtime(entries, bedtimeMinutes, halfLife) {
     if (!entries.length) return [];
     var pos = positions(entries.map(function (e) { return e.minutes; }), bedtimeMinutes);
     return entries.map(function (e) {
-      return doseRemainingAt(e.doseMg, e.minutes, pos.bedPos, halfLife);
+      var gapHours = (pos.bedPos - e.minutes) / 60;
+      if (gapHours < 0) return 0;
+      return M.sleepLevel(e.doseMg, gapHours, halfLife);
     });
   }
 
