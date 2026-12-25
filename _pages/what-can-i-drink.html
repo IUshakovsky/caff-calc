@@ -1,0 +1,200 @@
+---
+layout: page
+title: "What Can I Drink Now?"
+seo_title: "What Can I Drink Now? Drinks That Fit Your Bedtime"
+subtitle: "Work backwards from bedtime to the drinks that still fit tonight"
+description: "Set your bedtime and the time you want a drink: see which coffees, teas and energy drinks still fit under the caffeine level that may affect sleep. Counts what is already in your system."
+permalink: /what-can-i-drink/
+wide: true
+web_app_name: "CaffCalc What Can I Drink Now"
+faq:
+  - question: "What can I drink in the evening without ruining my sleep?"
+    answer: "Drinks small enough that what remains at bedtime stays under about 100 mg, the single dose EFSA says may affect sleep in some adults. How much room you have depends on the hours left: five hours before bed on a typical five-hour half-life, a drink around 200 mg still fits; two hours before bed the ceiling drops to about 75 mg, which means tea, a small coffee or a decaf rather than an energy drink."
+  - question: "Can I drink coffee at night if I have had caffeine all day?"
+    answer: "The totals add up. Caffeine from a morning coffee is mostly gone by evening, but an afternoon drink still contributes at bedtime, and the evening cup sits on top of it. If you keep your drinks in the half-life planner, this calculator counts what they leave at bedtime before suggesting anything, so the ceiling it shows is the room actually left."
+  - question: "What is the latest I can drink an energy drink?"
+    answer: "Strong drinks need long gaps. A 300 mg energy drink on a five-hour half-life leaves about 150 mg eight hours later, so even an early-afternoon can lingers past the level that may affect sleep for an 11 pm bedtime. Ten hours before bed it leaves about 75 mg and fits. Use the caffeine curfew calculator for the exact finish time of a specific drink."
+  - question: "Does decaf coffee affect sleep?"
+    answer: "Barely. Decaf typically carries 2 to 15 mg per cup, so even right before bed what remains is a small fraction of the level EFSA flags. Caffeine-free drinks like herbal tea fit at any hour, which is why they always appear in this calculator's list."
+---
+
+{%- comment -%}
+  Reverse half-life tool: given bedtime and drink time, which drinks fit the
+  sleep threshold. The logic is assets/js/what-can-i-drink.js on top of the
+  planner maths in half-life-planner.js (exported as CaffHalfLifePlanner) and
+  the decay model in half-life.js. When a half-life plan exists in
+  localStorage, its bedtime residual counts against the budget.
+{%- endcomment -%}
+
+<div class="content-page">
+  <div class="row">
+    <div class="col-12">
+
+      <p class="lead mb-3"><strong>Five hours before bed, a drink up to about 200 mg of caffeine still fits under the level that may affect sleep. Two hours before bed the ceiling is closer to 75 mg</strong> — tea or a small coffee, not an energy drink. The calculator below works out your exact ceiling and lists the drinks that fit it.</p>
+      <p class="small text-muted mb-4">The <a href="{{ '/half-life/' | relative_url }}">half-life calculator</a> answers the forward question — what is left at bedtime from drinks you already had. This one answers the reverse. If you use both, the suggestions here count what your earlier drinks still contribute.</p>
+
+      <section class="panel panel-wide mb-4 wcid-tool" aria-labelledby="wc-tool-heading">
+        <div class="panel-title">
+          <i data-lucide="cup-soda" class="me-2" aria-hidden="true"></i>
+          <span id="wc-tool-heading">What fits tonight</span>
+        </div>
+
+        <div class="row g-2 mb-2">
+          <div class="col-6 col-md-3">
+            <label for="wcTime" class="form-label small">
+              <i data-lucide="clock" class="me-1 text-secondary" aria-hidden="true"></i>
+              Drinking it at
+            </label>
+            <input type="time" id="wcTime" class="form-control form-control-sm" value="15:00">
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="wcBedtime" class="form-label small">
+              <i data-lucide="moon" class="me-1 text-secondary" aria-hidden="true"></i>
+              Bedtime
+            </label>
+            <input type="time" id="wcBedtime" class="form-control form-control-sm" value="23:00">
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="wcWeight" class="form-label small">
+              <i data-lucide="weight" class="me-1 text-secondary" aria-hidden="true"></i>
+              Weight (optional)
+            </label>
+            <div class="d-flex gap-1">
+              <input type="number" id="wcWeight" class="form-control form-control-sm" min="20" max="300" inputmode="decimal">
+              <div class="btn-group hl-unit" role="group" aria-label="Weight unit">
+                <button type="button" class="btn btn-outline-secondary btn-xs py-0 active" data-hl-unit="kg" aria-pressed="true">kg</button>
+                <button type="button" class="btn btn-outline-secondary btn-xs py-0" data-hl-unit="lbs" aria-pressed="false">lb</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <label for="wcHalfLife" class="form-label small">
+              <i data-lucide="timer" class="me-1 text-secondary" aria-hidden="true"></i>
+              Half-life: <strong id="wcHalfLifeValue">5 h</strong>
+            </label>
+            <input type="range" id="wcHalfLife" class="form-range" min="2" max="10" step="0.5" value="5">
+          </div>
+          <div class="col-12">
+            <label for="wcModifierButton" class="form-label small">
+              <i data-lucide="pill" class="me-1 text-secondary" aria-hidden="true"></i>
+              Anything that changes how fast you clear caffeine?
+            </label>
+            <div class="custom-select-container">
+              <button type="button" id="wcModifierButton" class="form-select form-select-sm custom-select-button">
+                <span id="wcModifierButtonText">No, use the half-life slider</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="custom-select-dropdown">
+                <div id="wcModifierOptions" class="custom-select-options">
+                  <div class="custom-select-option" data-value="">No, use the half-life slider</div>
+                  <div class="custom-select-option" data-value="oral-contraceptives" data-half-life="7.9">Oral contraceptives (7.9 h in a 1985 study)</div>
+                  <div class="custom-select-option" data-value="ciprofloxacin" data-half-life="8.2">Ciprofloxacin (8.2 h in a 1989 study)</div>
+                  <div class="custom-select-option" data-value="pregnancy" data-half-life="8.3">Pregnant (8.3 h average in a 1981 study)</div>
+                  <div class="custom-select-option" data-value="smoking" data-half-life="3.5">I smoke (3.5 h in a 2025 review)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12" id="wcPlanRow" hidden>
+            <div class="form-check form-switch small">
+              <input class="form-check-input" type="checkbox" role="switch" id="wcPlanToggle" checked>
+              <label class="form-check-label" for="wcPlanToggle">
+                Count what is already in my system — <span id="wcPlanNote"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="hl-result" aria-live="polite">
+          <p class="hl-figure mb-0" id="wcResultMax">&ndash;</p>
+          <p class="small text-muted mb-0" id="wcResultExplain"></p>
+        </div>
+
+        <select id="beverageData" hidden>
+          {%- for bev in site.data.beverages %}
+          <option value="{{ bev.slug }}" data-bev="{{ bev | jsonify | escape }}">{{ bev.product }}</option>
+          {%- endfor %}
+        </select>
+
+        <h2 class="h6 text-muted mb-1 mt-3">Drinks that fit <span class="fw-normal" id="wcCount"></span></h2>
+        <ul class="wcid-list" id="wcList"></ul>
+        <p class="small text-muted" id="wcMoreNote" hidden></p>
+
+        <noscript><p class="mt-3 mb-0">This calculator needs JavaScript. The figures it uses are listed on
+          <a href="{{ '/caffeine-in/' | relative_url }}">caffeine in drinks</a>.</p></noscript>
+      </section>
+
+      <p class="small text-muted mb-2">Want the finish time for one specific drink instead? The
+        <a href="{{ '/caffeine-curfew/' | relative_url }}">caffeine curfew calculator</a> works backwards from bedtime for exactly that.</p>
+      <p class="small text-muted mb-4">Every figure comes with its source on the
+        <a href="{{ '/caffeine-in/' | relative_url }}">caffeine in drinks</a> pages.</p>
+
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="card-title">How the fit is calculated</h2>
+          <p>Caffeine clears at a steady proportional rate: every half-life, half of what is left is gone. A drink
+            taken a certain number of hours before bed leaves its dose times 0.5 raised to the gap divided by the
+            half-life still circulating at bedtime. The calculator turns that around: the strongest drink that fits
+            is the one whose remainder, added to whatever earlier drinks still contribute, lands exactly on the
+            sleep threshold.</p>
+          <p>The threshold is the single dose of 100 mg, about 1.4 mg per kg of body weight, that
+            <a href="https://www.efsa.europa.eu/en/topics/topic/caffeine" target="_blank" rel="noopener">EFSA</a>
+            says may affect sleep in some adults when taken close to bedtime. Enter your weight and the threshold
+            scales to you; pick a slower or faster half-life and the whole list reshapes, because slow clearance
+            means a drink leaves more behind.</p>
+          <p class="mb-0">The list uses each drink's standard serving, and where a source publishes a range it
+            counts the top of it — this is a safety tool, so it does not under-report. Drinks with no caffeine fit
+            at any hour by definition.</p>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="card-title">Why earlier drinks count</h2>
+          <p>A 3 pm coffee and a 9 pm drink are not independent decisions. On a five-hour half-life the coffee still
+            has a quarter of its dose circulating six hours later, and the evening drink stacks on top of what is
+            left. Most calculators ignore this; the result is a ceiling that looks safe until the night is not.</p>
+          <p class="mb-0">Keep your drinks in the <a href="{{ '/half-life/' | relative_url }}">half-life planner</a>
+            and this tool subtracts their bedtime remainder before suggesting anything — the ceiling it shows is the
+            room genuinely left, not the room you would have had on a caffeine-free day. Nothing is uploaded; the
+            plan lives in your browser only.</p>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="card-title">When nothing fits</h2>
+          <p>If the calculator shows a ceiling of zero, the caffeine already in your system crosses the sleep mark on
+            its own. More caffeine at that point only adds to the problem, but the day is not lost: what remains
+            still falls by half every half-life, so bedtime itself is the lever. A later bedtime, or cutting the
+            afternoon drink earlier tomorrow, moves the number more than anything you can drink now.</p>
+          <p class="mb-0">Caffeine-free drinks still fit — they cannot add to the total. Decaf coffee at 2 to 15 mg
+            is close enough to free that it appears in the list at any hour.</p>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h2 class="card-title">Common questions</h2>
+          {% for item in page.faq %}
+          <div class="faq-item{% if forloop.last %} mb-0{% endif %}">
+            <h3 class="h5"><i data-lucide="circle-help" class="me-2 text-primary" aria-hidden="true"></i>{{ item.question }}</h3>
+            <p>{{ item.answer }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/half-life.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/half-life-planner.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/what-can-i-drink.js' | relative_url }}" defer></script>

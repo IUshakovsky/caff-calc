@@ -104,6 +104,18 @@
     ['click', 'input', 'change'].forEach(function (t) { curfewTool.addEventListener(t, onCurfewStart, true); });
   }
 
+  // --- What-can-i-drink start -------------------------------------------------
+  // Same recompute-on-input model as the other tools.
+  var wcidTool = document.querySelector('.wcid-tool');
+  if (wcidTool) {
+    var onWcidStart = function (e) {
+      if (fired.wcidStart || (e.type === 'click' && !e.target.closest('button, .custom-select-option'))) return;
+      fired.wcidStart = true;
+      track('wcid_start', { entry_point: entryPoint() });
+    };
+    ['click', 'input', 'change'].forEach(function (t) { wcidTool.addEventListener(t, onWcidStart, true); });
+  }
+
   // --- Overdose checker start -------------------------------------------------
   // The checker answers on every input; first interaction is the start and the
   // settled assessment is sent as od_complete from caffeine-overdose.js. Privacy:

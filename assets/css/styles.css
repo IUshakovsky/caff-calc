@@ -2665,6 +2665,37 @@ button:focus-visible,
   font-size: 10px;
 }
 
+/* What-can-i-drink fit list */
+.wcid-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.wcid-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+}
+
+.wcid-item a {
+  font-weight: 500;
+}
+
+.wcid-item-detail {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
 /* Reference tables on small phones: smaller type and tighter cells so the
    common ones fit without sideways scrolling */
 @media (max-width: 575.98px) {

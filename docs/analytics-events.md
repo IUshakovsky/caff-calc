@@ -125,6 +125,19 @@ The single-drink embed at `/embed/half-life/` keeps the old instrumentation in
 `half-life.js`: same `hl_complete` parameters minus `drinks_count`, no share
 event.
 
+### What-can-i-drink (`/what-can-i-drink/`)
+
+Same start/settled-result shape as the half-life tool: `wcid_start` on first
+interaction, `wcid_complete` 1.2 s after the last input once the visitor has
+changed something.
+
+| Event | Parameter | Type | Allowed values | Fires when | Frequency | Where |
+|---|---|---|---|---|---|---|
+| `wcid_start` | `entry_point` | string | `blog` \| `drinks` \| `home` \| `direct` | First click on a button or custom-select option, or first `input`/`change` inside `.wcid-tool`. | Once per page load | `analytics-events.js`, "What-can-i-drink start" |
+| `wcid_complete` | `fits_count` | number | How many drinks fit the bedtime budget | 1.2 s after the visitor's last input | Every settled result | `what-can-i-drink.js`, `scheduleTrack()` |
+| | `counts_plan` | string | `yes` \| `no` — whether the half-life planner's residual counted | | | |
+| | `sleep_status` | string | `open` \| `already_over` — whether earlier drinks alone cross the threshold | | | |
+
 ### Curfew calculator (`/caffeine-curfew/`)
 
 Mirrors the half-life instrumentation exactly: recompute-on-input means first

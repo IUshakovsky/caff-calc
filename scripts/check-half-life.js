@@ -12,6 +12,7 @@
 const path = require('path');
 const M = require(path.join(__dirname, '..', 'assets', 'js', 'half-life.js'));
 const P = require(path.join(__dirname, '..', 'assets', 'js', 'half-life-planner.js'));
+const W = require(path.join(__dirname, '..', 'assets', 'js', 'what-can-i-drink.js'));
 
 let failures = 0;
 function check(name, actual, expected, tolerance = 0.5) {
@@ -104,6 +105,19 @@ check('legacy drink links decode', JSON.stringify(P.decodeState('#drink=espresso
 check('unrelated hashes are ignored', P.decodeState('#xyzzy'), null);
 check('empty hash is ignored', P.decodeState(''), null);
 check('junk entries are dropped', P.decodeState('#d=broken').drinks.length, 0);
+
+// --- What-can-i-drink fit maths (assets/js/what-can-i-drink.js) -------------
+// 5 h before bed on a 5 h half-life halves the dose once: a 200 mg drink leaves
+// 100 mg, exactly the threshold, so the ceiling for a zero residual is 200 mg
+check('ceiling 5 h before bed is 200 mg', Math.floor(W.maxDose(100, 5, 5)), 200, 0.01);
+// 2 h before bed: dose * 0.5^0.4 = dose * 0.758, ceiling is 100 / 0.758 = 132
+check('ceiling 2 h before bed is ~132 mg', W.maxDose(100, 2, 5), 132, 1);
+// residual shrinks the budget: 40 mg already at bedtime leaves room for 60 more
+check('residual shrinks the ceiling', Math.floor(W.maxDose(100 - 40, 5, 5)), 120, 0.01);
+check('negative budget means nothing fits', W.maxDose(-10, 5, 5), 0, 0.001);
+check('a 200 mg drink at the ceiling fits', W.fits(200, 5, 5, 0, 100), true);
+check('one mg over the ceiling does not fit', W.fits(201, 5, 5, 0, 100), false);
+check('residual tips a borderline drink over', W.fits(200, 5, 5, 1, 100), false);
 
 console.log(failures ? `\n${failures} check(s) failed.` : '\nOK - decay, clock, cut-off and planner maths match the worked cases.');
 process.exit(failures ? 1 : 0);
