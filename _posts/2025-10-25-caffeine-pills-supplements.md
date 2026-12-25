@@ -69,7 +69,7 @@ Pills generally reach peak blood levels within 30–60 minutes when taken with w
 Caffeine can slightly increase energy expenditure and fat oxidation, but the effect is small and does not cause meaningful weight loss on its own. Relying on pills for weight loss is not supported by evidence.
 
 **Q: What are the signs of too much caffeine?**  
-Jitters, rapid heartbeat, anxiety, nausea, headache, insomnia and restlessness are common early signs. Severe overdose can cause vomiting, seizures or dangerous heart rhythms and requires emergency medical care.
+Jitters, rapid heartbeat, anxiety, nausea, headache, insomnia and restlessness are common early signs. Severe overdose can cause vomiting, seizures or dangerous heart rhythms and requires emergency medical care. If you have just taken a large dose, the [caffeine overdose calculator]({{ '/pages/overdose-symptoms/' | relative_url }}) assesses it against your body weight and says what to do next.
 
 **Q: Is it safe to take caffeine pills before a workout?**  
 Doses of 3–6 mg/kg taken 30–60 minutes before exercise are supported by research for performance. [For a 70 kg adult, 3 mg/kg is 210 mg]({{ '/blog/caffeine-weight-sensitivity-guide/' | relative_url }}), so one 200 mg pill is at the low end of that range. Higher doses increase side effects without reliable additional benefit.
