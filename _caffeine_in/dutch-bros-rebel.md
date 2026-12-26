@@ -30,7 +30,7 @@ last_modified_at: 2026-12-26
 
 The Rebel is Dutch Bros' answer to Red Bull: a caffeinated energy base the chain makes itself, poured over ice and flavored with whatever combination of syrups you order. Because it is built by hand rather than canned, the caffeine depends on the cup size, not the flavor - the syrups are caffeine-free, and every recipe scales off the same base.
 
-Across the dozen-plus flavors in Dutch Bros' published nutrition guide, the iced figures cluster tightly: 75 to 80 mg in a small (16 oz), 114 to 115 mg in a medium (24 oz), and 145 to 151 mg in a large (32 oz). Aftershock and Electric Berry publish 76 mg in a small, Dragon Slayer 75 mg - real differences, but small enough that they change nothing in practice.
+Across the dozen-plus flavors in Dutch Bros' published nutrition guide, the iced figures cluster tightly: 75 to 80 mg in a small (16 oz), 114 to 115 mg in a medium (24 oz), and 145 to 151 mg in a large (32 oz). Aftershock and Electric Berry publish 76 mg in a small, Dragon Slayer 75 mg - real differences, but small enough that they change nothing in practice. The guide itself is unusually thorough: Dutch Bros is one of the [four big US chains that publish complete caffeine data]({{ '/research/which-us-coffee-chains-publish-caffeine-data/' | relative_url }}).
 
 ## Essentially Red Bull strength, in bigger cups
 

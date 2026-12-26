@@ -30,7 +30,7 @@ last_modified_at: 2026-12-26
 
 Biggby Best is the Midwest chain's house drip coffee, and its caffeine sits in an interesting middle position. At roughly 12 mg per ounce - 190 mg in a 16 oz cup, 238 mg in the 20 oz, 285 mg in the 24 oz - it brews almost exactly at the USDA reference strength for home [drip coffee]({{ '/caffeine-in/brewed-coffee/' | relative_url }}), which runs about 189 mg per 16 oz. That makes it a reliable stand-in for a strong home brew.
 
-What it is not is Starbucks-strength. A Grande [Pike Place Roast]({{ '/caffeine-in/starbucks-pike-place-roast/' | relative_url }}) at 315 to 390 mg carries roughly sixty percent more caffeine in the same 16 ounces, one of the widest gaps between two chains selling the same style of coffee. If you switch between the two, your habitual order is not the same dose at both counters.
+What it is not is Starbucks-strength. A Grande [Pike Place Roast]({{ '/caffeine-in/starbucks-pike-place-roast/' | relative_url }}) at 315 to 390 mg carries roughly sixty percent more caffeine in the same 16 ounces, one of the widest gaps between two chains selling the same style of coffee. If you switch between the two, your habitual order is not the same dose at both counters. Both at least publish exact figures, which [few big chains do]({{ '/research/which-us-coffee-chains-publish-caffeine-data/' | relative_url }}).
 
 ## The decaf is worth knowing about
 

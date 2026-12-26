@@ -28,7 +28,7 @@ last_modified_at: 2026-12-26
 
 ## The ice is doing more work than the recipe
 
-Panera's nutrition guide quietly documents something most chains never spell out: how much of your iced coffee is ice. Served the standard way, the 20 fl oz cup carries 92 mg of caffeine. Order the identical drink with no ice and the same cup holds 186 mg - exactly double, because the space the ice occupied is now coffee. The 30 fl oz cup scales the same way: 147 mg with ice, 279 mg without.
+Panera's nutrition guide quietly documents something most chains never spell out: how much of your iced coffee is ice. Served the standard way, the 20 fl oz cup carries 92 mg of caffeine. Order the identical drink with no ice and the same cup holds 186 mg - exactly double, because the space the ice occupied is now coffee. The 30 fl oz cup scales the same way: 147 mg with ice, 279 mg without. That level of detail is rare: Panera is one of [only four major US chains]({{ '/research/which-us-coffee-chains-publish-caffeine-data/' | relative_url }}) publishing complete caffeine data.
 
 That makes the ice question at Panera effectively a dose question. Two customers can order the same drink at the same counter and walk away with caffeine doses differing by a factor of two, purely based on a preference most people never think about.
 
