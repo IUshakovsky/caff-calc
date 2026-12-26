@@ -2604,3 +2604,261 @@
   notes: 200 mg of caffeine anhydrous per scoop in a creatine-free formula.
     Same brand family as the higher-stim Woke AF and Bamf lines, which are
     separate products.
+- slug: dutch-bros-rebel
+  brand: Dutch Bros
+  product: Dutch Bros Rebel Energy Drink
+  category: energy-drink
+  featured: true
+  servings:
+  - label: Small, iced
+    size_oz: 16
+    size_ml: 473
+    caffeine_mg_low: 75
+    caffeine_mg_high: 80
+  - label: Medium, iced
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg_low: 114
+    caffeine_mg_high: 115
+    default: true
+  - label: Large, iced
+    size_oz: 32
+    size_ml: 946
+    caffeine_mg_low: 145
+    caffeine_mg_high: 151
+  source_name: Dutch Bros Coffee Nutritional Guide
+  source_url: https://www.dutchbros.com/website/menu/nutritional-guide.pdf
+  verified: 2026-12-26
+  notes: Dutch Bros' house energy drink, flavored to order. Caffeine varies a few
+    milligrams by flavor - Aftershock and Electric Berry sit at 76/114/151 mg by
+    size, Dragon Slayer at 75/115/145 mg - so ranges are shown. Blended Rebels are
+    slightly stronger at the same size because the larger frozen cup holds more base.
+- slug: dutch-bros-911
+  brand: Dutch Bros
+  product: Dutch Bros 911
+  category: coffee
+  featured: true
+  servings:
+  - label: Small, iced
+    size_oz: 16
+    size_ml: 473
+    caffeine_mg: 290
+  - label: Medium, iced
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg: 290
+    default: true
+  - label: Large, iced
+    size_oz: 32
+    size_ml: 946
+    caffeine_mg: 290
+  source_name: Dutch Bros Coffee Nutritional Guide
+  source_url: https://www.dutchbros.com/website/menu/nutritional-guide.pdf
+  verified: 2026-12-26
+  notes: Six shots of espresso with Irish cream syrup and half-and-half, so the
+    caffeine is 290 mg whether you order small, medium or large, hot or iced - the
+    bigger cup only adds more milk. Hot cups are smaller (12/16/20 oz) than the
+    iced cups listed here.
+- slug: dutch-bros-cold-brew
+  brand: Dutch Bros
+  product: Dutch Bros Cold Brew
+  category: coffee
+  featured: true
+  servings:
+  - label: Small
+    size_oz: 16
+    size_ml: 473
+    caffeine_mg: 151
+  - label: Medium
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg: 226
+    default: true
+  - label: Large
+    size_oz: 32
+    size_ml: 946
+    caffeine_mg: 301
+  source_name: Dutch Bros Coffee Nutritional Guide
+  source_url: https://www.dutchbros.com/website/menu/nutritional-guide.pdf
+  verified: 2026-12-26
+  notes: Plain cold brew over ice; the nitrogen-infused Nitro Cold Brew comes in
+    one size at 295 mg. Flavored cold brews like the Caramelizer Cold Brew start
+    from the same base, so the caffeine scales with size the same way.
+- slug: dutch-bros-annihilator
+  brand: Dutch Bros
+  product: Dutch Bros Annihilator
+  category: coffee
+  featured: true
+  servings:
+  - label: Small, iced
+    size_oz: 16
+    size_ml: 473
+    caffeine_mg: 96
+  - label: Medium, iced
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg: 96
+    default: true
+  - label: Large, iced
+    size_oz: 32
+    size_ml: 946
+    caffeine_mg: 192
+  source_name: Dutch Bros Coffee Nutritional Guide
+  source_url: https://www.dutchbros.com/website/menu/nutritional-guide.pdf
+  verified: 2026-12-26
+  notes: Chocolate macadamia nut breve - espresso with half-and-half instead of
+    milk. Follows the Dutch Bros espresso pattern of one double shot in small and
+    medium, two in a large. The same 96/96/192 mg structure applies to the
+    Caramelizer, Golden Eagle, Kicker and plain lattes and mochas.
+- slug: dutch-bros-mocha-freeze
+  brand: Dutch Bros
+  product: Dutch Bros Mocha Freeze
+  category: coffee
+  featured: true
+  servings:
+  - label: Small
+    size_oz: 16
+    size_ml: 473
+    caffeine_mg: 165
+  - label: Medium
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg: 260
+    default: true
+  - label: Large
+    size_oz: 32
+    size_ml: 946
+    caffeine_mg: 355
+  source_name: Dutch Bros Coffee Nutritional Guide
+  source_url: https://www.dutchbros.com/website/menu/nutritional-guide.pdf
+  verified: 2026-12-26
+  notes: Blended coffee drink, the Dutch Bros answer to a Frappuccino. Because the
+    Freeze mix itself is caffeinated, a large carries far more caffeine than any
+    large hot espresso drink on the menu; the Picture Perfect Freeze reaches 380 mg.
+- slug: biggby-best
+  brand: Biggby
+  product: Biggby Best Brewed Coffee
+  category: coffee
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 190
+  - size_oz: 20
+    size_ml: 591
+    caffeine_mg: 238
+    default: true
+  - size_oz: 24
+    size_ml: 710
+    caffeine_mg: 285
+  source_name: Biggby nutritional information (official PDF)
+  source_url: https://biggby.com/wp-content/uploads/2026/11/BIGGBY_Website_Nurtition_11.2.26.pdf
+  verified: 2026-12-26
+  notes: Biggby's house drip coffee, a stronger brew than most chain drip at about
+    12 mg per ounce. The French Roast publishes identical figures. Decaf Biggby
+    Best is unusually caffeinated for decaf at 20-30 mg depending on size.
+- slug: biggby-caramel-marvel
+  brand: Biggby
+  product: Biggby Caramel Marvel Latte
+  category: coffee
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 126
+  - size_oz: 20
+    size_ml: 591
+    caffeine_mg: 126
+    default: true
+  - size_oz: 24
+    size_ml: 710
+    caffeine_mg: 189
+  source_name: Biggby nutritional information (official PDF)
+  source_url: https://biggby.com/wp-content/uploads/2026/11/BIGGBY_Website_Nurtition_11.2.26.pdf
+  verified: 2026-12-26
+  notes: Biggby's signature caramel latte. The caffeine comes from espresso alone,
+    so every flavored latte on the menu - Teddy Bear, Mocha Mocha, White Lightning -
+    publishes the same 126/126/189 mg ladder for hot, iced and frozen versions.
+- slug: biggby-red-eye
+  brand: Biggby
+  product: Biggby Red Eye
+  category: coffee
+  featured: true
+  servings:
+  - label: Hot
+    size_oz: 16
+    size_ml: 473
+    caffeine_mg: 292
+  - label: Hot
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 340
+    default: true
+  - label: Hot
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg: 438
+  source_name: Biggby nutritional information (official PDF)
+  source_url: https://biggby.com/wp-content/uploads/2026/11/BIGGBY_Website_Nurtition_11.2.26.pdf
+  verified: 2026-12-26
+  notes: Brewed coffee with espresso shots added on top, so the caffeine of the
+    drip base and the shots stacks. The 24 oz hot version at 438 mg exceeds the
+    FDA's entire 400 mg daily reference for healthy adults in a single cup.
+- slug: panera-light-roast-coffee
+  brand: Panera
+  product: Panera Cafe Blend Light Roast Coffee
+  category: coffee
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 189
+    default: true
+  - size_oz: 20
+    size_ml: 591
+    caffeine_mg: 237
+  source_name: Panera Bread nutrition guide (official PDF)
+  source_url: https://www.panerabread.com/content/dam/panerabread/documents/c10-26-nutrition-guide.pdf
+  verified: 2026-12-26
+  notes: Panera's standard drip coffee; the Dark Roast publishes identical caffeine
+    figures. Panera's unlimited Sip Club subscription covers drip coffee, which
+    makes daily multi-cup caffeine totals easy to underestimate.
+- slug: panera-caffe-latte
+  brand: Panera
+  product: Panera Caffe Latte
+  category: coffee
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 126
+    default: true
+  - size_oz: 20
+    size_ml: 591
+    caffeine_mg: 126
+  source_name: Panera Bread nutrition guide (official PDF)
+  source_url: https://www.panerabread.com/content/dam/panerabread/documents/c10-26-nutrition-guide.pdf
+  verified: 2026-12-26
+  notes: Two shots of espresso in both sizes - the 20 oz cup just holds more milk.
+    The cappuccino, caramel latte and most flavored lattes publish the same 126 mg.
+- slug: panera-iced-coffee
+  brand: Panera
+  product: Panera Cafe Blend Iced Coffee
+  category: coffee
+  featured: true
+  servings:
+  - label: with ice
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 92
+    default: true
+  - label: with ice
+    size_oz: 30
+    size_ml: 887
+    caffeine_mg: 147
+  source_name: Panera Bread nutrition guide (official PDF)
+  source_url: https://www.panerabread.com/content/dam/panerabread/documents/c10-26-nutrition-guide.pdf
+  verified: 2026-12-26
+  notes: As served with ice, which is how Panera portions the coffee. Ordered with
+    no ice the same cups hold nearly double the coffee - 186 mg in the 20 oz and
+    279 mg in the 30 oz - so the ice question is effectively a dose question.
