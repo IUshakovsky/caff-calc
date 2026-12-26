@@ -25,7 +25,7 @@ layout: default
 {%- assign redbull_serving = redbull.servings | where: "default", true | first -%}
 {%- if drink_mg > daily_cap -%}{%- assign scale = drink_mg -%}{%- else -%}{%- assign scale = daily_cap -%}{%- endif -%}
 {%- comment -%} Category/brand hub pages with a sorted comparison table (Phase 5.1) {%- endcomment -%}
-{%- assign category_hubs = "coffee:Coffee:/caffeine-in/coffee/|tea:Tea:/caffeine-in/tea/|energy-drink:Energy drinks:/caffeine-in/energy-drinks/|soda:Soda:/caffeine-in/sodas/|pouch:Caffeine pouches:/caffeine-in/pouches/" | split: "|" -%}
+{%- assign category_hubs = "coffee:Coffee:/caffeine-in/coffee/|tea:Tea:/caffeine-in/tea/|energy-drink:Energy drinks:/caffeine-in/energy-drinks/|soda:Soda:/caffeine-in/sodas/|pouch:Caffeine pouches:/caffeine-in/pouches/|chocolate:Chocolate:/caffeine-in/chocolate/" | split: "|" -%}
 {%- assign category_hub = category_hubs | where_exp: "h", "h contains bev.category" | first -%}
 {%- comment -%}
   "Useful articles": page.article, then page.articles, then these per-category

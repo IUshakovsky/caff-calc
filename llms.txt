@@ -24,6 +24,7 @@
 - [Caffeine in coffee](https://caffcalc.com/caffeine-in/coffee/)
 - [Caffeine in sodas](https://caffcalc.com/caffeine-in/sodas/)
 - [Caffeine in tea](https://caffcalc.com/caffeine-in/tea/)
+- [Caffeine in chocolate](https://caffcalc.com/caffeine-in/chocolate/)
 - [Caffeine in pre-workout](https://caffcalc.com/caffeine-in/pre-workout/)
 - [Caffeine pouches](https://caffcalc.com/caffeine-in/pouches/): caffeine per pouch by brand
 

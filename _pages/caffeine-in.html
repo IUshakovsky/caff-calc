@@ -15,7 +15,7 @@ excerpt_separator: ""
 {%- endcomment -%}
 {%- assign categories = "coffee:Coffee|tea:Tea|energy-drink:Energy drinks|energy-shot:Energy shots|soda:Soda|other:Other drinks|chocolate:Chocolate|supplement:Caffeine tablets|preworkout:Pre-workout|medicine:Medicines|pouch:Caffeine pouches" | split: "|" -%}
 {%- comment -%} Category/brand hub pages with their own sorted table (Phase 5.1) {%- endcomment -%}
-{%- assign hub_urls = "coffee:/caffeine-in/coffee/|tea:/caffeine-in/tea/|energy-drink:/caffeine-in/energy-drinks/|soda:/caffeine-in/sodas/|preworkout:/caffeine-in/pre-workout/|pouch:/caffeine-in/pouches/" | split: "|" -%}
+{%- assign hub_urls = "coffee:/caffeine-in/coffee/|tea:/caffeine-in/tea/|energy-drink:/caffeine-in/energy-drinks/|soda:/caffeine-in/sodas/|preworkout:/caffeine-in/pre-workout/|pouch:/caffeine-in/pouches/|chocolate:/caffeine-in/chocolate/" | split: "|" -%}
 
 <div class="content-page">
   <div class="row">
@@ -40,6 +40,7 @@ excerpt_separator: ""
           <p class="mb-0">See every drink in a category sorted from strongest to weakest:
             <a href="{{ '/caffeine-in/coffee/' | relative_url }}">Coffee</a>,
             <a href="{{ '/caffeine-in/tea/' | relative_url }}">Tea</a>,
+            <a href="{{ '/caffeine-in/chocolate/' | relative_url }}">Chocolate</a>,
             <a href="{{ '/caffeine-in/energy-drinks/' | relative_url }}">Energy drinks</a>,
             <a href="{{ '/caffeine-in/sodas/' | relative_url }}">Soda</a>,
             <a href="{{ '/caffeine-in/pre-workout/' | relative_url }}">Pre-workout</a>, or
