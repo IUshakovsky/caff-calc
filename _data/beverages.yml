@@ -1437,6 +1437,30 @@
   verified: 2026-09-19
   notes: 'The reference point most people misjudge: a standard can has less caffeine
     than a cup of drip coffee.'
+- slug: red-bull-sugarfree
+  brand: Red Bull
+  product: Red Bull Sugarfree
+  category: energy-drink
+  featured: true
+  servings:
+  - size_oz: 8.4
+    size_ml: 250
+    caffeine_mg: 80
+    default: true
+  - size_oz: 12
+    size_ml: 355
+    caffeine_mg: 114
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 151
+  - size_oz: 20
+    size_ml: 591
+    caffeine_mg: 198
+  source_name: Red Bull product Q&A
+  source_url: https://www.redbull.com/us-en/energydrink/questions/how-much-caffeine-is-in-a-can-of-red-bull-sugarfree
+  verified: 2026-12-30
+  notes: Caffeine is identical to regular Red Bull at every can size; only the sugar
+    and calories change, replaced by aspartame and acesulfame K.
 - slug: monster-energy-original
   brand: Monster
   product: Monster Energy Original
@@ -1451,6 +1475,22 @@
   verified: 2026-09-18
   notes: Also contains guarana, which is itself a caffeine source; the 160 mg is the
     all-sources figure on the label.
+- slug: monster-zero-ultra
+  brand: Monster
+  product: Monster Zero Ultra
+  category: energy-drink
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 150
+    default: true
+  source_name: Monster Energy product page
+  source_url: https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/zero-ultra/
+  verified: 2026-12-30
+  notes: The white-can Ultra is slightly weaker than original green Monster - 150 mg
+    against 160 mg per 16 oz - despite the rumor that zero sugar means more caffeine.
+    Also sold in 12, 19.2 and 24 oz cans; Monster publishes only the 16 oz figure.
 - slug: celsius-original
   brand: Celsius
   product: Celsius Energy Drink
@@ -2862,3 +2902,58 @@
   notes: As served with ice, which is how Panera portions the coffee. Ordered with
     no ice the same cups hold nearly double the coffee - 186 mg in the 20 oz and
     279 mg in the 30 oz - so the ice question is effectively a dose question.
+- slug: dunkin-coffee
+  brand: Dunkin'
+  product: Dunkin' Hot Coffee
+  category: coffee
+  featured: true
+  servings:
+  - label: Small
+    size_oz: 10
+    size_ml: 296
+    caffeine_mg: 180
+  - label: Medium
+    size_oz: 14
+    size_ml: 414
+    caffeine_mg: 210
+    default: true
+  - label: Large
+    size_oz: 20
+    size_ml: 591
+    caffeine_mg: 270
+  - label: Extra Large
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg: 330
+  source_name: Dunkin' official blog (approximate figures)
+  source_url: https://news.dunkindonuts.com/blog/top-coffee-questions-national-coffee-day
+  verified: 2026-12-30
+  notes: Dunkin' publishes only approximate ranges in blog posts, not systematic per-size
+    data. The endpoints are official - 180 mg for a small, 330 mg for an extra large -
+    while the sizes in between are third-party interpolations consistent with those
+    endpoints. Real cups vary with the brew batch.
+- slug: dunkin-iced-coffee
+  brand: Dunkin'
+  product: Dunkin' Iced Coffee
+  category: coffee
+  featured: true
+  servings:
+  - label: Small
+    size_oz: 16
+    size_ml: 473
+    caffeine_mg: 198
+  - label: Medium
+    size_oz: 24
+    size_ml: 710
+    caffeine_mg: 297
+    default: true
+  - label: Large
+    size_oz: 32
+    size_ml: 946
+    caffeine_mg: 398
+  source_name: Dunkin' official blog (approximate figures)
+  source_url: https://news.dunkindonuts.com/blog/top-coffee-questions-national-coffee-day
+  verified: 2026-12-30
+  notes: Dunkin's official range runs from 198 mg for a small to 398 mg for a large;
+    the medium figure is a third-party interpolation consistent with those endpoints.
+    A large is effectively the entire 400 mg daily guideline in one cup.

@@ -61,6 +61,7 @@ Test it for one week. If sleep onset, depth or morning grogginess improves, keep
 3. **Split the total.** Two or three smaller doses usually produce steadier alertness than one large dose and reduce the chance of jitters or sleep disruption.
 4. **Adjust for exercise.** Use 3–6 mg/kg before key workouts, but do not use the top of that range every day.
 5. **Run a one-week test.** Keep a simple log: energy (1–10), sleep quality (1–10), anxiety (1–10), GI comfort (1–10). If any score worsens, reduce by 25–50 mg and reassess.
+6. **Watch for creeping tolerance.** If the dose that used to work stops working, the answer is a [structured tolerance reset]({{ '/blog/caffeine-tolerance-reset-guide/' | relative_url }}), not a bigger dose.
 
 ## Frequently Asked Questions
 

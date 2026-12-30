@@ -26,6 +26,14 @@ rows:
   gap_hours: 9.0
   gap_rule: threshold
   cutoff: 1:58 pm
+- slug: biggby-red-eye
+  product: Biggby Red Eye
+  label: Hot
+  dose_mg: 340
+  ranged: false
+  gap_hours: 8.8
+  gap_rule: threshold
+  cutoff: 2:10 pm
 - slug: dark-chocolate-covered-coffee-beans
   product: Dark chocolate-covered coffee beans
   label: 28 pieces
@@ -50,6 +58,22 @@ rows:
   gap_hours: 7.9
   gap_rule: threshold
   cutoff: 3:05 pm
+- slug: dunkin-iced-coffee
+  product: Dunkin' Iced Coffee
+  label: Medium
+  dose_mg: 297
+  ranged: false
+  gap_hours: 7.9
+  gap_rule: threshold
+  cutoff: 3:09 pm
+- slug: dutch-bros-911
+  product: Dutch Bros 911
+  label: Medium, iced
+  dose_mg: 290
+  ranged: false
+  gap_hours: 7.7
+  gap_rule: threshold
+  cutoff: 3:19 pm
 - slug: starbucks-nitro-cold-brew
   product: Starbucks Nitro Cold Brew
   label: Grande
@@ -66,6 +90,14 @@ rows:
   gap_hours: 7.2
   gap_rule: threshold
   cutoff: 3:50 pm
+- slug: dutch-bros-mocha-freeze
+  product: Dutch Bros Mocha Freeze
+  label: Medium
+  dose_mg: 260
+  ranged: false
+  gap_hours: 6.9
+  gap_rule: threshold
+  cutoff: 4:06 pm
 - slug: starbucks-iced-brown-sugar-oatmilk-shaken-espresso
   product: Starbucks Iced Brown Sugar Oatmilk Shaken Espresso
   label: Grande
@@ -74,6 +106,14 @@ rows:
   gap_hours: 6.8
   gap_rule: threshold
   cutoff: 4:15 pm
+- slug: biggby-best
+  product: Biggby Best Brewed Coffee
+  label: ''
+  dose_mg: 238
+  ranged: false
+  gap_hours: 6.3
+  gap_rule: threshold
+  cutoff: 4:45 pm
 - slug: starbucks-cortado
   product: Starbucks Cortado
   label: Short
@@ -81,6 +121,14 @@ rows:
   ranged: false
   gap_hours: 6.0
   gap_rule: threshold
+  cutoff: 5:00 pm
+- slug: dutch-bros-cold-brew
+  product: Dutch Bros Cold Brew
+  label: Medium
+  dose_mg: 226
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
   cutoff: 5:00 pm
 - slug: starbucks-caffe-americano
   product: Starbucks Caffè Americano
@@ -94,6 +142,14 @@ rows:
   product: Starbucks Iced Shaken Espresso
   label: Grande
   dose_mg: 225
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: dunkin-coffee
+  product: Dunkin' Hot Coffee
+  label: Medium
+  dose_mg: 210
   ranged: false
   gap_hours: 6.0
   gap_rule: six-hours
@@ -214,6 +270,14 @@ rows:
   product: Starbucks Flat White
   label: Grande
   dose_mg: 195
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: panera-light-roast-coffee
+  product: Panera Cafe Blend Light Roast Coffee
+  label: ''
+  dose_mg: 189
   ranged: false
   gap_hours: 6.0
   gap_rule: six-hours
@@ -354,6 +418,14 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: monster-zero-ultra
+  product: Monster Zero Ultra
+  label: ''
+  dose_mg: 150
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: starbucks-doubleshot-energy
   product: Starbucks Doubleshot Energy, Coffee
   label: Can
@@ -402,6 +474,22 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: biggby-caramel-marvel
+  product: Biggby Caramel Marvel Latte
+  label: ''
+  dose_mg: 126
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: panera-caffe-latte
+  product: Panera Caffe Latte
+  label: ''
+  dose_mg: 126
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: starbucks-strawberry-acai-energy-refresher
   product: Starbucks Strawberry Açaí Energy Refresher
   label: Grande
@@ -442,6 +530,14 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: dutch-bros-rebel
+  product: Dutch Bros Rebel Energy Drink
+  label: Medium, iced
+  dose_mg: 114
+  ranged: true
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: iced-coffee
   product: Iced coffee
   label: Small
@@ -470,6 +566,14 @@ rows:
   product: Wip Energy Pouches
   label: 1 pouch, 100 mg line
   dose_mg: 100
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: dutch-bros-annihilator
+  product: Dutch Bros Annihilator
+  label: Medium, iced
+  dose_mg: 96
   ranged: false
   gap_hours: 6.0
   gap_rule: six-hours
@@ -514,6 +618,14 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: panera-iced-coffee
+  product: Panera Cafe Blend Iced Coffee
+  label: with ice
+  dose_mg: 92
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: starbucks-caramel-frappuccino
   product: Starbucks Caramel Frappuccino
   label: Grande
@@ -532,6 +644,14 @@ rows:
   cutoff: 5:00 pm
 - slug: red-bull
   product: Red Bull Energy Drink
+  label: ''
+  dose_mg: 80
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: red-bull-sugarfree
+  product: Red Bull Sugarfree
   label: ''
   dose_mg: 80
   ranged: false

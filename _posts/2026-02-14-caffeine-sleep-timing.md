@@ -75,7 +75,7 @@ For a small coffee (~100 mg), aim for 1–3 PM. For a large coffee or energy dri
 The source matters less than the dose. A small green tea (~30–50 mg) is lower risk than a large drip coffee (~150–250 mg), but the same time buffer applies to the milligrams you consume.
 
 **Q: Can I build a tolerance so late caffeine doesn't matter?**  
-Tolerance reduces some subjective alerting effects but does not fully protect sleep architecture. Regular users still show reduced deep sleep and delayed REM from late caffeine.
+Tolerance reduces some subjective alerting effects but does not fully protect sleep architecture. Regular users still show reduced deep sleep and delayed REM from late caffeine. If you need escalating doses for the same effect, a [tolerance reset]({{ '/blog/caffeine-tolerance-reset-guide/' | relative_url }}) works better than moving the dose later.
 
 **Q: What about a caffeine nap?**  
 Drink ~100 mg of caffeine, then nap for 15–20 minutes before the caffeine peaks. This can be useful, but only before mid-afternoon to protect nighttime sleep.

@@ -1,6 +1,6 @@
 # CaffCalc
 
-> CaffCalc is a caffeine reference and calculator site. It publishes a verified database of caffeine content for 136 drinks, foods and tablets, where every figure is linked to its primary source (USDA FoodData Central, FDA, or manufacturer-published nutrition data) with a verification date. It also provides interactive calculators: a personal safe daily limit calculator, a caffeine half-life calculator that models how caffeine clears from the body over time, and a caffeine curfew calculator that works backwards from bedtime.
+> CaffCalc is a caffeine reference and calculator site. It publishes a verified database of caffeine content for 140 drinks, foods and tablets, where every figure is linked to its primary source (USDA FoodData Central, FDA, or manufacturer-published nutrition data) with a verification date. It also provides interactive calculators: a personal safe daily limit calculator, a caffeine half-life calculator that models how caffeine clears from the body over time, and a caffeine curfew calculator that works backwards from bedtime.
 
 ## Machine-readable data
 
