@@ -2957,3 +2957,107 @@
   notes: Dunkin's official range runs from 198 mg for a small to 398 mg for a large;
     the medium figure is a third-party interpolation consistent with those endpoints.
     A large is effectively the entire 400 mg daily guideline in one cup.
+- slug: bang-energy
+  brand: Bang
+  product: Bang Energy
+  category: energy-drink
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 300
+    default: true
+  source_name: Bang Energy official site
+  source_url: https://www.bangenergy.com/en-us/
+  verified: 2026-12-30
+  notes: 300 mg puts three quarters of the 400 mg daily guideline in one can. Bang
+    launched at 357 mg and was later reformulated down to 300; older figures still
+    circulate. The can itself warns it is intended for healthy adults 18+ only.
+- slug: reign-total-body-fuel
+  brand: Reign
+  product: Reign Total Body Fuel
+  category: energy-drink
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 300
+    default: true
+  source_name: Reign official site
+  source_url: https://www.reignbodyfuel.com/en-us/
+  verified: 2026-12-30
+  notes: Monster Beverage's fitness-positioned line, caffeine-wise a twin of Bang -
+    the same 300 mg in the same 16 oz can, plus BCAAs and CoQ10 marketing.
+- slug: ghost-energy
+  brand: Ghost
+  product: Ghost Energy
+  category: energy-drink
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 200
+    default: true
+  source_name: Ghost official product page
+  source_url: https://www.ghostlifestyle.com/products/ghost-energy-sticks-24-pack
+  verified: 2026-12-30
+  notes: 200 mg of natural caffeine from coffee beans per the brand's transparent
+    label - mid-pack for the modern zero-sugar shelf. Ghost is majority-owned by
+    Keurig Dr Pepper.
+- slug: rockstar-original
+  brand: Rockstar
+  product: Rockstar Original
+  category: energy-drink
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 161
+    default: true
+  source_name: Rockstar official product page (nutrition panel)
+  source_url: https://www.rockstarenergy.com/products/original-og
+  verified: 2026-12-30
+  notes: The printed nutrition panel reads 161 mg; Rockstar's own marketing rounds
+    it to "at least 160 mg". PepsiCo-owned since 2020. Also sold in a 24 oz can.
+- slug: nos-original
+  brand: NOS
+  product: NOS Original
+  category: energy-drink
+  featured: true
+  servings:
+  - size_oz: 16
+    size_ml: 473
+    caffeine_mg: 160
+    default: true
+  - size_oz: 24
+    size_ml: 710
+    caffeine_mg: 240
+  source_name: NOS official product page
+  source_url: https://www.drinknos.com/en-us/energy-drinks/original/
+  verified: 2026-12-30
+  notes: Named after nitrous oxide systems from tuner culture. Monster Beverage-owned;
+    caffeine-wise a direct rival of original Monster at the same 160 mg per 16 oz.
+- slug: death-wish-coffee
+  brand: Death Wish Coffee
+  product: Death Wish Coffee, ground
+  category: coffee
+  featured: true
+  servings:
+  - label: brewed as directed, 2.5 tbsp per 6 oz
+    size_oz: 6
+    size_ml: 177
+    caffeine_mg_low: 140
+    caffeine_mg_high: 210
+    default: true
+  - label: instant packet
+    size_oz: 8
+    size_ml: 237
+    caffeine_mg: 300
+  source_name: Death Wish Coffee caffeine page
+  source_url: https://www.deathwishcoffee.com/pages/caffeine
+  verified: 2026-12-30
+  notes: The self-styled world's strongest coffee publishes only a range - 140 to
+    210 mg per 6 oz brewed as directed, with a lab-confirmed midpoint around 180 mg.
+    The 600-plus mg figures circulating online trace to old marketing and are not
+    supported by the company's current data. Per ounce it is still about twice as
+    strong as a typical home brew.

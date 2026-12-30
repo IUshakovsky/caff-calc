@@ -58,6 +58,22 @@ rows:
   gap_hours: 7.9
   gap_rule: threshold
   cutoff: 3:05 pm
+- slug: bang-energy
+  product: Bang Energy
+  label: ''
+  dose_mg: 300
+  ranged: false
+  gap_hours: 7.9
+  gap_rule: threshold
+  cutoff: 3:05 pm
+- slug: reign-total-body-fuel
+  product: Reign Total Body Fuel
+  label: ''
+  dose_mg: 300
+  ranged: false
+  gap_hours: 7.9
+  gap_rule: threshold
+  cutoff: 3:05 pm
 - slug: dunkin-iced-coffee
   product: Dunkin' Iced Coffee
   label: Medium
@@ -266,6 +282,14 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: ghost-energy
+  product: Ghost Energy
+  label: ''
+  dose_mg: 200
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: starbucks-flat-white
   product: Starbucks Flat White
   label: Grande
@@ -322,6 +346,14 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: death-wish-coffee
+  product: Death Wish Coffee, ground
+  label: brewed as directed, 2.5 tbsp per 6 oz
+  dose_mg: 175
+  ranged: true
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: starbucks-blonde-vanilla-latte
   product: Starbucks Blonde Vanilla Latte
   label: Grande
@@ -330,8 +362,24 @@ rows:
   gap_hours: 6.0
   gap_rule: six-hours
   cutoff: 5:00 pm
+- slug: rockstar-original
+  product: Rockstar Original
+  label: ''
+  dose_mg: 161
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
 - slug: monster-energy-original
   product: Monster Energy Original
+  label: ''
+  dose_mg: 160
+  ranged: false
+  gap_hours: 6.0
+  gap_rule: six-hours
+  cutoff: 5:00 pm
+- slug: nos-original
+  product: NOS Original
   label: ''
   dose_mg: 160
   ranged: false
